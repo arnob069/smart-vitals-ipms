@@ -1,0 +1,16 @@
+digraph SmartVitals {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.65", fontname="Arial", labelloc=t, label="Smart Vitals — proposed local prototype architecture", fontsize=18];
+  node [shape=box, style="rounded,filled", color="#cad4e0", fillcolor="#f3f7fb", fontname="Arial", fontsize=11, margin="0.18,0.12"];
+  edge [color="#526579", arrowsize=0.7, fontname="Arial", fontsize=9];
+  subgraph cluster_edge { label="Simulated edge (same laptop)"; color="#97b3cc"; style="rounded"; patients [label="Synthetic patient profiles\nLow / Medium / High risk"]; sensor [label="Python IoT simulator\nheart rate / SpO2 / BP / temp / glucose"]; patients -> sensor [label="profiles + faults"]; }
+  subgraph cluster_services { label="Local backend (FastAPI; container optional)"; color="#97b3cc"; style="rounded"; api [label="POST readings / clinician API\nvalidation + dedup + access control"]; model [label="scikit-learn model\nNormal / Warning / Critical"]; alert [label="Alert + thresholds engine\nroute to assigned clinician"]; api -> model [label="valid features"]; model -> alert [label="classification"]; }
+  db [label="SQLite database\npatients, readings, users, alerts, thresholds", fillcolor="#fff5e8", color="#f0c77a"];
+  dash [label="Streamlit clinician dashboard\nlogin, patients, charts, alerts, thresholds", fillcolor="#e8f6ef", color="#9fc9b0"];
+  sensor -> api [label="timestamped JSON over HTTP"];
+  api -> db [label="persist + query"];
+  alert -> db [label="write Critical alert"];
+  dash -> api [label="authenticated requests", constraint=false];
+  api -> dash [label="authorised results", constraint=false];
+  note [shape=note, label="Educational prototype • Synthetic data only\nNot clinically validated", fillcolor="#fff8e4", color="#f0c77a"];
+  db -> note [style=invis];
+}

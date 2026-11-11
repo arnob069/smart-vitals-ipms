@@ -1,0 +1,35 @@
+{
+  "target": "status",
+  "labels": [
+    "Critical",
+    "Normal",
+    "Warning"
+  ],
+  "features": [
+    "diabetic",
+    "heart_rate",
+    "spo2",
+    "systolic_bp",
+    "diastolic_bp",
+    "temperature",
+    "glucose",
+    "risk_score"
+  ],
+  "risk_mapping": {
+    "Low": 0,
+    "Medium": 1,
+    "High": 2
+  },
+  "example_row": {
+    "diabetic": 0.0,
+    "heart_rate": 70.0,
+    "spo2": 96.0,
+    "systolic_bp": 109.0,
+    "diastolic_bp": 72.0,
+    "temperature": 37.2,
+    "glucose": null,
+    "risk_score": 0.0
+  },
+  "training_data": "ml_readings.csv",
+  "limitations": "Synthetic rule-derived labels; educational prototype, not validated for clinical use"
+}

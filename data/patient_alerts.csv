@@ -1,0 +1,1711 @@
+patient_id,timestamp,heart_rate,spo2,temperature,systolic_bp,diastolic_bp,risk_level,alert_message,alert_priority,alert_required
+P001,2026-11-01T08:00:00,77,94,37.4,125,77,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T09:00:00,78,99,36.4,144,72,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T10:00:00,97,94,36.2,123,77,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T11:00:00,102,98,36.2,122,92,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T12:00:00,104,97,36.6,127,95,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T13:00:00,70,95,37.3,131,78,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-01T14:00:00,79,95,37.7,131,73,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-01T15:00:00,75,97,36.4,132,89,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-01T16:00:00,86,94,37.4,144,73,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T17:00:00,94,94,37.1,133,88,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T18:00:00,82,99,36.3,124,94,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-01T19:00:00,88,94,37.6,116,82,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T20:00:00,87,97,37.2,133,75,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-01T22:00:00,74,98,37.2,144,93,REVIEW,Observation flagged for review,1,True
+P001,2026-11-01T23:00:00,85,95,36.9,127,90,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T00:00:00,105,95,37.3,113,77,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T01:00:00,72,96,36.8,114,76,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T02:00:00,90,95,37.2,135,90,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T03:00:00,99,95,36.6,125,93,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T04:00:00,105,98,36.6,137,88,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T05:00:00,95,96,36.6,118,86,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T06:00:00,101,94,37.4,117,74,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T07:00:00,80,99,36.9,114,82,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T08:00:00,94,98,37.8,143,78,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T09:00:00,105,94,37.3,117,91,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T10:00:00,104,96,37.4,131,73,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T11:00:00,88,97,36.5,110,93,NORMAL,No prototype threshold breach detected,0,False
+P001,2026-11-02T12:00:00,86,98,37.4,142,73,REVIEW,Observation flagged for review,1,True
+P001,2026-11-02T13:00:00,89,99,37.0,122,74,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T08:00:00,83,97,36.8,124,76,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T09:00:00,60,100,36.5,100,63,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T10:00:00,83,98,36.4,107,78,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T11:00:00,65,96,37.1,126,62,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T12:00:00,94,97,36.3,115,77,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T13:00:00,70,98,36.8,119,73,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T14:00:00,73,100,37.1,122,66,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T15:00:00,79,99,37.4,120,71,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T16:00:00,88,100,36.7,107,67,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T17:00:00,64,98,36.1,117,67,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T18:00:00,74,96,36.2,120,61,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T19:00:00,74,96,37.3,127,70,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T20:00:00,64,100,36.4,121,75,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T21:00:00,73,100,36.3,129,78,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T22:00:00,90,97,37.1,125,73,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-01T23:00:00,72,96,36.2,113,71,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T00:00:00,87,99,36.7,123,61,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T01:00:00,66,96,36.6,110,85,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T02:00:00,66,97,36.3,117,74,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T03:00:00,68,99,36.3,114,67,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T04:00:00,64,99,37.2,127,77,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T06:00:00,65,97,36.3,115,75,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T07:00:00,73,99,37.3,105,72,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T09:00:00,89,98,36.6,130,83,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T10:00:00,95,99,36.3,109,66,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T11:00:00,63,100,37.1,101,83,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T12:00:00,80,96,36.2,115,76,NORMAL,No prototype threshold breach detected,0,False
+P002,2026-11-02T13:00:00,93,97,36.2,116,62,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T08:00:00,81,94,37.2,125,82,REVIEW,Observation flagged for review,1,True
+P003,2026-11-01T10:00:00,75,97,37.3,143,80,REVIEW,Observation flagged for review,1,True
+P003,2026-11-01T11:00:00,86,95,37.3,130,77,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T12:00:00,86,97,36.4,129,84,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T14:00:00,104,95,37.0,118,81,REVIEW,Observation flagged for review,1,True
+P003,2026-11-01T15:00:00,74,95,36.8,120,84,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T16:00:00,104,99,36.7,143,70,REVIEW,Observation flagged for review,1,True
+P003,2026-11-01T17:00:00,105,96,37.7,116,74,REVIEW,Observation flagged for review,1,True
+P003,2026-11-01T18:00:00,86,94,37.6,145,74,REVIEW,Observation flagged for review,1,True
+P003,2026-11-01T19:00:00,87,96,37.2,131,76,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T20:00:00,86,98,37.0,113,72,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T21:00:00,97,96,36.3,131,94,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T22:00:00,78,99,37.8,120,93,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-01T23:00:00,98,98,37.3,145,70,REVIEW,Observation flagged for review,1,True
+P003,2026-11-02T00:00:00,77,94,37.7,119,87,REVIEW,Observation flagged for review,1,True
+P003,2026-11-02T01:00:00,72,96,37.1,119,83,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T02:00:00,78,94,36.7,112,81,REVIEW,Observation flagged for review,1,True
+P003,2026-11-02T03:00:00,83,99,36.6,116,81,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T04:00:00,105,97,37.8,119,77,REVIEW,Observation flagged for review,1,True
+P003,2026-11-02T05:00:00,80,95,37.6,111,75,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T06:00:00,91,97,37.5,125,78,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T07:00:00,80,99,36.4,112,85,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T08:00:00,84,95,37.5,139,81,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T09:00:00,89,95,36.6,122,82,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T10:00:00,91,96,37.6,127,81,NORMAL,No prototype threshold breach detected,0,False
+P003,2026-11-02T11:00:00,102,97,37.3,144,80,REVIEW,Observation flagged for review,1,True
+P003,2026-11-02T13:00:00,86,94,36.4,137,81,REVIEW,Observation flagged for review,1,True
+P004,2026-11-01T08:00:00,80,99,36.9,116,63,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T09:00:00,84,100,36.3,101,82,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T10:00:00,87,96,36.8,125,77,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T12:00:00,81,100,36.5,127,63,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T13:00:00,79,100,36.5,113,70,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T14:00:00,85,98,36.8,106,73,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T15:00:00,84,97,36.9,109,72,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T16:00:00,95,96,36.5,106,73,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T17:00:00,80,99,36.7,121,66,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T18:00:00,92,99,37.1,130,85,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T19:00:00,70,96,36.5,121,80,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T20:00:00,81,96,37.2,124,67,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T21:00:00,79,97,37.1,104,60,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T22:00:00,62,97,37.4,119,84,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-01T23:00:00,64,99,36.6,120,78,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T00:00:00,72,99,36.7,107,64,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T01:00:00,60,96,37.1,107,65,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T02:00:00,93,99,36.2,107,63,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T03:00:00,89,97,37.1,121,76,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T04:00:00,95,100,36.5,124,74,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T05:00:00,92,99,37.2,117,74,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T06:00:00,70,99,36.7,124,67,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T07:00:00,77,100,36.7,107,68,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T08:00:00,88,96,37.0,107,68,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T09:00:00,81,98,37.3,102,64,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T10:00:00,69,97,36.6,104,82,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T11:00:00,73,96,36.6,110,77,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T12:00:00,89,99,36.2,126,73,NORMAL,No prototype threshold breach detected,0,False
+P004,2026-11-02T13:00:00,84,100,37.3,100,84,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T08:00:00,84,99,36.1,111,69,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T09:00:00,84,99,36.8,123,77,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T10:00:00,74,99,36.4,113,75,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T11:00:00,61,99,36.5,121,85,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T12:00:00,85,97,37.2,129,64,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T13:00:00,94,96,37.3,118,78,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T14:00:00,61,96,36.9,104,74,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T15:00:00,71,96,36.4,110,66,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T16:00:00,89,98,36.5,128,72,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T17:00:00,77,99,36.4,102,75,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T18:00:00,61,100,36.2,130,71,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T19:00:00,74,96,37.1,120,61,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T20:00:00,61,97,36.4,100,79,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T21:00:00,69,97,36.3,121,63,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T22:00:00,73,99,37.0,124,71,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-01T23:00:00,70,100,36.9,123,82,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T00:00:00,67,97,37.4,103,78,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T01:00:00,61,98,36.8,129,72,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T02:00:00,85,97,36.2,122,80,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T03:00:00,75,96,37.0,109,81,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T04:00:00,67,100,37.1,111,77,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T05:00:00,87,98,36.2,120,70,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T07:00:00,83,99,37.0,113,65,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T08:00:00,93,98,36.9,129,77,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T09:00:00,90,99,36.7,123,78,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T10:00:00,77,98,37.2,126,62,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T11:00:00,77,99,36.4,114,78,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T12:00:00,84,98,36.1,127,70,NORMAL,No prototype threshold breach detected,0,False
+P005,2026-11-02T13:00:00,71,99,36.4,125,68,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T08:00:00,81,98,37.2,122,68,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T09:00:00,95,96,36.8,106,62,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T10:00:00,75,99,36.7,124,67,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T11:00:00,90,99,36.7,100,62,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T12:00:00,78,97,36.6,107,69,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T13:00:00,83,99,36.8,111,73,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T14:00:00,95,98,36.6,114,68,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T15:00:00,79,98,36.4,123,66,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T16:00:00,80,96,37.1,130,84,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T17:00:00,71,97,36.4,115,68,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T18:00:00,93,100,36.5,103,66,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T20:00:00,94,97,36.5,101,77,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T22:00:00,66,96,36.8,115,75,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-01T23:00:00,88,98,36.3,101,68,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T00:00:00,90,96,37.2,112,75,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T01:00:00,64,100,36.9,101,64,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T02:00:00,69,100,37.3,102,67,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T03:00:00,67,100,37.1,119,79,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T04:00:00,74,100,36.6,129,74,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T05:00:00,79,100,37.4,109,78,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T06:00:00,63,100,37.3,103,84,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T07:00:00,73,97,36.4,102,65,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T08:00:00,75,97,36.8,105,60,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T09:00:00,86,99,37.0,115,69,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T10:00:00,62,97,36.5,109,82,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T11:00:00,89,96,37.0,129,68,NORMAL,No prototype threshold breach detected,0,False
+P006,2026-11-02T13:00:00,69,98,37.2,102,61,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T08:00:00,70,98,36.9,126,78,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T09:00:00,78,99,36.3,122,69,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T10:00:00,85,98,36.8,115,74,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T11:00:00,65,100,36.2,113,83,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T12:00:00,80,100,36.4,102,67,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T13:00:00,61,98,36.8,124,84,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T14:00:00,71,99,36.8,114,68,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T15:00:00,71,100,36.7,126,75,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T16:00:00,65,99,36.6,110,70,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T18:00:00,78,99,37.2,117,61,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T20:00:00,85,100,37.2,100,81,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T21:00:00,94,99,36.6,106,76,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T22:00:00,83,100,37.1,120,74,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-01T23:00:00,63,97,36.4,104,69,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T00:00:00,88,99,36.3,120,79,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T01:00:00,75,97,36.5,100,77,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T03:00:00,89,96,36.9,104,75,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T04:00:00,78,100,37.0,113,75,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T05:00:00,90,97,36.7,104,72,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T06:00:00,72,100,36.8,128,64,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T07:00:00,64,98,37.1,127,73,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T08:00:00,81,100,36.4,100,69,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T09:00:00,79,100,36.9,121,75,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T11:00:00,95,100,36.6,129,70,NORMAL,No prototype threshold breach detected,0,False
+P007,2026-11-02T12:00:00,72,97,36.8,107,84,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T08:00:00,94,97,37.8,119,85,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T09:00:00,72,95,37.0,131,73,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T10:00:00,98,94,37.0,139,70,REVIEW,Observation flagged for review,1,True
+P008,2026-11-01T11:00:00,79,97,37.6,119,72,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T12:00:00,100,96,36.7,135,90,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T13:00:00,75,96,37.6,144,82,REVIEW,Observation flagged for review,1,True
+P008,2026-11-01T14:00:00,90,99,37.3,141,87,REVIEW,Observation flagged for review,1,True
+P008,2026-11-01T15:00:00,72,98,36.3,128,77,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T16:00:00,75,97,37.8,116,84,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T17:00:00,80,99,36.7,111,71,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T18:00:00,90,94,36.7,133,83,REVIEW,Observation flagged for review,1,True
+P008,2026-11-01T19:00:00,79,95,37.0,121,75,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T20:00:00,81,94,37.2,134,89,REVIEW,Observation flagged for review,1,True
+P008,2026-11-01T21:00:00,85,97,37.7,119,77,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T22:00:00,99,99,36.6,126,91,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-01T23:00:00,70,97,37.6,144,75,REVIEW,Observation flagged for review,1,True
+P008,2026-11-02T00:00:00,74,97,37.7,129,90,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T01:00:00,97,99,36.6,129,76,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T03:00:00,92,98,36.7,128,70,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T04:00:00,95,96,36.2,113,89,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T05:00:00,101,96,37.4,124,89,REVIEW,Observation flagged for review,1,True
+P008,2026-11-02T06:00:00,92,95,37.2,126,91,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T07:00:00,78,99,36.4,112,79,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T08:00:00,98,94,37.1,118,72,REVIEW,Observation flagged for review,1,True
+P008,2026-11-02T09:00:00,88,96,37.4,121,76,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T10:00:00,78,98,37.6,133,86,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T11:00:00,102,96,37.5,126,85,REVIEW,Observation flagged for review,1,True
+P008,2026-11-02T12:00:00,88,99,37.6,117,84,NORMAL,No prototype threshold breach detected,0,False
+P008,2026-11-02T13:00:00,74,95,37.4,124,91,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T08:00:00,85,100,36.6,125,72,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T09:00:00,60,98,36.8,114,71,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T10:00:00,76,100,36.6,120,71,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T11:00:00,66,97,36.7,119,77,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T12:00:00,80,100,36.4,102,80,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T13:00:00,89,98,36.9,103,64,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T14:00:00,62,96,36.5,115,63,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T15:00:00,66,97,37.3,104,72,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T16:00:00,89,98,37.0,123,82,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T17:00:00,94,99,36.9,123,64,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T18:00:00,86,96,37.2,119,73,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T19:00:00,77,96,37.0,106,74,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T20:00:00,88,97,37.2,103,81,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T21:00:00,83,100,37.3,120,71,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-01T22:00:00,63,99,36.5,130,63,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T00:00:00,61,96,37.1,107,64,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T01:00:00,73,96,37.2,117,66,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T02:00:00,73,97,36.5,104,85,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T03:00:00,60,98,37.2,104,64,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T04:00:00,94,98,37.1,103,81,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T05:00:00,61,97,36.1,125,85,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T06:00:00,75,100,36.5,105,68,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T07:00:00,63,97,37.1,116,63,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T08:00:00,64,99,36.7,111,76,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T09:00:00,66,99,36.8,130,79,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T10:00:00,62,100,36.5,120,60,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T11:00:00,63,99,37.2,113,81,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T12:00:00,66,99,37.0,114,62,NORMAL,No prototype threshold breach detected,0,False
+P009,2026-11-02T13:00:00,65,98,36.9,102,64,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T08:00:00,77,100,36.9,117,82,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T09:00:00,80,99,37.4,116,69,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T10:00:00,89,100,36.9,103,85,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T11:00:00,67,100,37.0,106,73,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T12:00:00,88,97,36.6,126,74,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T13:00:00,85,99,37.0,110,73,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T14:00:00,80,98,36.6,104,81,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T15:00:00,90,96,36.2,102,62,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T16:00:00,87,96,37.1,111,85,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T17:00:00,68,100,36.2,130,77,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T18:00:00,95,98,37.0,113,71,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T19:00:00,87,96,37.4,119,69,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T20:00:00,82,96,36.9,106,64,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T21:00:00,90,97,37.2,111,77,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-01T22:00:00,83,96,37.1,118,67,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T00:00:00,95,96,36.9,121,82,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T01:00:00,77,96,36.3,122,84,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T02:00:00,79,98,36.6,105,64,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T03:00:00,85,96,36.3,120,60,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T04:00:00,65,100,36.4,113,74,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T05:00:00,81,97,36.6,123,70,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T06:00:00,65,96,36.3,124,79,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T07:00:00,63,96,36.5,121,73,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T08:00:00,91,100,36.7,108,66,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T09:00:00,92,96,36.5,103,69,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T10:00:00,91,100,37.0,101,67,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T11:00:00,85,100,36.2,106,69,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T12:00:00,73,97,37.1,109,70,NORMAL,No prototype threshold breach detected,0,False
+P010,2026-11-02T13:00:00,67,96,36.7,113,65,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T08:00:00,68,99,36.8,107,76,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T09:00:00,95,98,36.2,127,83,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T10:00:00,62,99,36.1,129,62,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T11:00:00,80,100,36.7,112,82,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T12:00:00,86,98,36.2,100,70,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T13:00:00,70,100,36.7,122,71,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T14:00:00,65,99,37.2,107,73,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T15:00:00,85,100,36.2,127,69,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T16:00:00,81,97,36.5,105,62,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T17:00:00,92,96,36.8,106,84,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T18:00:00,82,98,37.0,126,80,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T19:00:00,69,97,36.2,108,66,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T20:00:00,71,100,36.3,124,80,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T21:00:00,64,97,37.3,120,75,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T22:00:00,89,100,37.1,114,81,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-01T23:00:00,80,98,36.3,102,75,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T00:00:00,88,98,37.1,118,61,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T01:00:00,82,100,36.2,114,74,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T03:00:00,65,100,36.9,112,74,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T04:00:00,95,96,36.7,125,78,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T05:00:00,72,98,36.9,116,64,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T06:00:00,63,99,36.2,128,70,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T07:00:00,65,100,36.9,101,67,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T08:00:00,88,99,36.8,119,65,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T09:00:00,83,98,37.3,112,73,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T11:00:00,81,96,36.5,117,81,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T12:00:00,84,98,36.4,127,81,NORMAL,No prototype threshold breach detected,0,False
+P011,2026-11-02T13:00:00,69,98,36.2,121,64,NORMAL,No prototype threshold breach detected,0,False
+P012,2026-11-01T08:00:00,107,94,38.4,150,84,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T09:00:00,90,94,37.6,146,84,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T10:00:00,118,91,37.8,152,96,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-01T12:00:00,106,97,36.9,133,84,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T13:00:00,89,94,38.2,131,96,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T14:00:00,119,90,37.8,164,84,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-01T15:00:00,109,92,36.8,164,105,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-01T16:00:00,95,97,36.6,148,101,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T17:00:00,100,97,37.7,153,87,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T18:00:00,119,93,37.1,155,86,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T19:00:00,108,97,37.4,143,104,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T20:00:00,109,96,38.4,137,105,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T21:00:00,93,94,36.6,155,91,REVIEW,Observation flagged for review,1,True
+P012,2026-11-01T22:00:00,120,91,37.9,158,83,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-01T23:00:00,103,91,38.0,142,94,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-02T00:00:00,117,92,38.2,130,87,REVIEW,Observation flagged for review,1,True
+P012,2026-11-02T01:00:00,113,95,38.4,151,81,REVIEW,Observation flagged for review,1,True
+P012,2026-11-02T02:00:00,110,95,37.0,130,91,REVIEW,Observation flagged for review,1,True
+P012,2026-11-02T03:00:00,99,90,37.1,131,102,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-02T04:00:00,106,92,36.8,143,95,REVIEW,Observation flagged for review,1,True
+P012,2026-11-02T05:00:00,93,97,37.4,125,82,NORMAL,No prototype threshold breach detected,0,False
+P012,2026-11-02T06:00:00,86,94,36.9,134,97,REVIEW,Observation flagged for review,1,True
+P012,2026-11-02T07:00:00,118,96,36.7,143,87,REVIEW,Observation flagged for review,1,True
+P012,2026-11-02T08:00:00,104,91,36.6,151,100,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-02T09:00:00,114,91,36.7,156,99,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-02T10:00:00,119,90,37.8,161,87,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-02T11:00:00,94,94,37.4,164,91,HIGHER_CONCERN,Higher-priority observation review,2,True
+P012,2026-11-02T12:00:00,100,96,36.9,130,96,NORMAL,No prototype threshold breach detected,0,False
+P012,2026-11-02T13:00:00,108,91,38.4,159,96,HIGHER_CONCERN,Higher-priority observation review,2,True
+P013,2026-11-01T08:00:00,102,98,36.2,140,71,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T09:00:00,94,96,36.6,111,81,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T10:00:00,74,96,36.6,116,94,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T11:00:00,91,95,36.3,144,80,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T12:00:00,81,99,36.9,140,90,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T13:00:00,81,95,36.3,139,71,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T14:00:00,88,95,36.3,122,71,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T15:00:00,90,96,37.0,144,85,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T16:00:00,86,94,37.4,122,79,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T17:00:00,92,94,37.6,131,78,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T18:00:00,77,96,36.9,135,93,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T19:00:00,98,97,36.7,121,85,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T20:00:00,101,96,37.7,143,78,REVIEW,Observation flagged for review,1,True
+P013,2026-11-01T21:00:00,75,99,36.9,137,89,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T22:00:00,81,98,36.7,116,72,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-01T23:00:00,90,99,36.7,138,89,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T00:00:00,97,95,37.3,132,84,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T01:00:00,72,99,37.6,132,89,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T02:00:00,97,96,37.2,113,72,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T03:00:00,95,96,37.0,120,70,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T04:00:00,79,98,37.3,138,71,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T05:00:00,78,94,36.6,133,81,REVIEW,Observation flagged for review,1,True
+P013,2026-11-02T06:00:00,94,98,36.3,119,91,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T07:00:00,98,96,36.8,114,88,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T08:00:00,78,98,36.8,130,90,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T09:00:00,87,95,37.7,111,93,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T10:00:00,81,97,37.0,145,73,REVIEW,Observation flagged for review,1,True
+P013,2026-11-02T11:00:00,86,96,37.3,123,89,NORMAL,No prototype threshold breach detected,0,False
+P013,2026-11-02T12:00:00,88,99,37.7,141,76,REVIEW,Observation flagged for review,1,True
+P013,2026-11-02T13:00:00,77,95,37.6,138,75,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T08:00:00,88,96,37.2,130,70,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T09:00:00,82,96,36.8,109,69,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T10:00:00,70,97,37.1,116,67,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T12:00:00,91,96,36.6,118,71,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T13:00:00,89,100,36.3,128,62,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T14:00:00,64,98,36.6,122,83,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T15:00:00,90,100,36.6,113,78,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T16:00:00,64,97,37.4,120,62,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T17:00:00,88,99,37.0,111,64,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T18:00:00,95,100,36.3,130,64,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T19:00:00,87,100,37.3,101,63,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T20:00:00,93,97,36.5,105,70,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T21:00:00,74,98,37.3,116,69,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T22:00:00,65,98,36.4,130,77,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-01T23:00:00,77,97,36.9,119,77,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T00:00:00,65,100,36.9,118,78,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T02:00:00,81,100,36.2,127,60,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T03:00:00,65,96,37.3,124,78,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T04:00:00,76,97,37.1,113,79,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T05:00:00,61,99,37.3,117,69,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T06:00:00,79,99,36.4,125,81,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T07:00:00,85,98,36.7,122,61,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T08:00:00,70,99,36.6,114,66,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T09:00:00,81,100,36.3,127,82,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T10:00:00,80,98,37.4,104,84,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T11:00:00,83,100,36.8,110,67,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T12:00:00,89,96,36.4,107,64,NORMAL,No prototype threshold breach detected,0,False
+P014,2026-11-02T13:00:00,66,96,36.5,112,79,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T08:00:00,96,95,37.7,120,80,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T09:00:00,90,95,37.4,141,86,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T10:00:00,99,97,37.6,141,70,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T11:00:00,75,97,37.0,125,76,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T12:00:00,92,94,36.3,141,89,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T13:00:00,100,96,37.1,116,83,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T14:00:00,78,96,37.4,135,81,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T15:00:00,72,97,36.3,145,76,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T16:00:00,93,98,36.7,134,86,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T17:00:00,98,98,36.6,117,74,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T18:00:00,76,97,36.8,131,87,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T19:00:00,93,95,36.5,142,82,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T20:00:00,102,94,36.3,118,92,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T21:00:00,91,97,37.0,119,89,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-01T22:00:00,102,95,36.7,130,75,REVIEW,Observation flagged for review,1,True
+P015,2026-11-01T23:00:00,95,98,37.4,129,88,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T00:00:00,91,98,37.5,144,85,REVIEW,Observation flagged for review,1,True
+P015,2026-11-02T01:00:00,89,97,37.5,133,80,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T02:00:00,77,97,37.1,111,89,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T03:00:00,100,96,37.7,124,93,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T05:00:00,94,95,37.5,125,71,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T06:00:00,77,95,36.2,130,83,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T07:00:00,79,97,37.3,136,86,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T08:00:00,100,99,37.4,118,86,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T09:00:00,83,98,36.7,140,86,REVIEW,Observation flagged for review,1,True
+P015,2026-11-02T10:00:00,94,96,37.7,139,87,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T12:00:00,100,95,37.7,127,87,NORMAL,No prototype threshold breach detected,0,False
+P015,2026-11-02T13:00:00,89,95,37.7,129,94,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T08:00:00,78,97,37.0,115,70,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T10:00:00,77,98,36.3,121,77,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T11:00:00,84,99,37.2,130,84,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T12:00:00,69,98,36.2,130,82,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T13:00:00,65,98,37.3,120,68,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T14:00:00,90,97,36.4,117,68,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T16:00:00,75,97,36.2,128,76,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T17:00:00,74,97,36.2,113,70,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T18:00:00,90,96,37.0,104,60,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T19:00:00,95,97,36.6,129,75,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T20:00:00,90,97,37.1,109,70,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T21:00:00,78,96,37.3,102,80,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T22:00:00,74,100,37.1,127,61,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-01T23:00:00,71,99,37.2,105,61,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T01:00:00,62,96,36.5,119,63,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T02:00:00,81,98,36.7,120,77,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T03:00:00,93,99,37.3,104,76,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T04:00:00,89,98,36.4,103,70,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T05:00:00,70,99,36.9,122,65,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T06:00:00,60,98,37.1,118,81,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T07:00:00,72,97,36.9,120,72,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T08:00:00,87,100,36.5,112,81,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T09:00:00,66,97,37.4,115,70,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T11:00:00,77,98,36.5,123,78,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T12:00:00,60,98,36.9,122,67,NORMAL,No prototype threshold breach detected,0,False
+P016,2026-11-02T13:00:00,63,96,36.7,105,72,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T08:00:00,102,99,37.4,117,90,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T09:00:00,88,96,37.2,124,74,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T10:00:00,100,95,36.9,133,83,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T11:00:00,105,97,37.4,123,94,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T12:00:00,85,99,37.4,115,86,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T13:00:00,98,98,37.3,114,88,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T14:00:00,77,94,37.5,142,76,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T15:00:00,104,95,36.5,143,84,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T16:00:00,77,99,36.5,141,72,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T17:00:00,102,97,37.5,139,74,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T18:00:00,102,97,36.9,113,87,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T19:00:00,99,99,37.5,111,82,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T20:00:00,86,94,37.4,114,71,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T21:00:00,97,96,37.3,144,71,REVIEW,Observation flagged for review,1,True
+P017,2026-11-01T22:00:00,74,97,36.3,136,75,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-01T23:00:00,78,99,37.8,136,81,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T00:00:00,94,97,37.6,134,82,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T01:00:00,75,99,37.7,144,74,REVIEW,Observation flagged for review,1,True
+P017,2026-11-02T02:00:00,92,94,36.5,144,82,REVIEW,Observation flagged for review,1,True
+P017,2026-11-02T03:00:00,103,95,37.4,124,70,REVIEW,Observation flagged for review,1,True
+P017,2026-11-02T04:00:00,71,96,36.9,144,83,REVIEW,Observation flagged for review,1,True
+P017,2026-11-02T06:00:00,92,95,36.6,117,71,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T07:00:00,96,98,37.4,111,77,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T08:00:00,83,94,36.4,112,84,REVIEW,Observation flagged for review,1,True
+P017,2026-11-02T09:00:00,73,95,37.4,135,84,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T10:00:00,84,98,36.5,113,74,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T11:00:00,102,96,36.6,130,88,REVIEW,Observation flagged for review,1,True
+P017,2026-11-02T12:00:00,90,95,36.7,119,91,NORMAL,No prototype threshold breach detected,0,False
+P017,2026-11-02T13:00:00,103,95,36.9,127,71,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T08:00:00,120,92,37.8,152,97,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T09:00:00,116,90,38.4,149,105,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-01T10:00:00,118,95,37.9,151,84,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T11:00:00,104,96,36.9,159,95,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T12:00:00,100,93,37.1,134,105,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T13:00:00,114,90,37.6,151,97,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-01T14:00:00,118,92,37.3,141,86,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T15:00:00,106,91,38.3,148,82,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-01T16:00:00,119,93,36.6,149,101,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T17:00:00,87,91,36.9,162,103,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-01T18:00:00,120,93,37.5,146,89,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T19:00:00,85,93,38.4,132,103,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T20:00:00,115,93,37.9,138,92,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T21:00:00,100,95,38.1,149,94,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T22:00:00,119,95,37.1,148,96,REVIEW,Observation flagged for review,1,True
+P018,2026-11-01T23:00:00,116,97,36.7,155,104,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T00:00:00,105,93,37.2,151,81,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T01:00:00,99,92,36.5,160,98,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T02:00:00,111,94,36.8,146,87,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T03:00:00,109,93,37.5,146,88,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T04:00:00,116,97,37.4,147,85,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T05:00:00,93,97,36.9,159,100,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T06:00:00,88,90,38.2,129,101,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T07:00:00,88,90,37.3,165,87,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T08:00:00,89,92,36.5,157,94,REVIEW,Observation flagged for review,1,True
+P018,2026-11-02T09:00:00,108,90,37.7,164,95,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T10:00:00,116,90,36.5,160,93,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T11:00:00,85,90,37.6,142,97,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T12:00:00,103,90,37.5,152,105,HIGHER_CONCERN,Higher-priority observation review,2,True
+P018,2026-11-02T13:00:00,96,91,38.3,158,84,HIGHER_CONCERN,Higher-priority observation review,2,True
+P019,2026-11-01T08:00:00,75,97,36.9,108,71,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T10:00:00,89,100,36.4,122,67,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T11:00:00,79,96,36.9,127,80,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T12:00:00,62,96,36.6,112,77,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T13:00:00,90,96,36.9,122,65,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T14:00:00,65,99,37.2,120,85,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T15:00:00,81,100,37.4,103,76,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T16:00:00,62,97,36.4,127,82,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T17:00:00,90,98,36.2,102,81,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T18:00:00,77,100,36.8,101,65,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T19:00:00,80,96,37.3,118,64,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T20:00:00,85,96,36.5,118,67,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T21:00:00,84,100,36.5,124,83,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T22:00:00,68,96,36.8,111,61,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-01T23:00:00,66,99,36.4,102,70,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T00:00:00,85,98,36.1,108,85,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T01:00:00,88,99,36.4,117,72,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T02:00:00,87,97,37.0,121,72,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T03:00:00,65,100,36.5,107,82,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T04:00:00,64,96,36.4,112,82,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T05:00:00,69,99,36.5,103,62,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T06:00:00,60,98,36.7,124,68,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T08:00:00,95,100,36.8,103,60,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T09:00:00,65,98,36.8,119,79,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T10:00:00,80,99,36.1,113,72,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T11:00:00,65,100,37.3,107,78,NORMAL,No prototype threshold breach detected,0,False
+P019,2026-11-02T12:00:00,93,97,37.0,105,64,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T08:00:00,70,99,36.5,109,75,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T09:00:00,64,98,36.4,107,83,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T10:00:00,91,100,36.9,114,63,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T11:00:00,68,98,36.1,112,70,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T12:00:00,84,98,36.7,113,80,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T13:00:00,68,98,36.5,130,82,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T14:00:00,72,99,36.5,130,72,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T15:00:00,80,98,37.1,120,75,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T16:00:00,75,98,36.6,126,85,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T17:00:00,85,98,36.2,118,66,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T18:00:00,94,97,37.0,117,60,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T19:00:00,89,97,36.7,109,82,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T20:00:00,64,99,37.0,104,80,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T21:00:00,79,97,36.4,104,82,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T22:00:00,87,99,36.2,119,75,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-01T23:00:00,85,100,36.8,129,82,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T00:00:00,86,100,36.1,130,71,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T01:00:00,94,100,36.9,102,63,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T02:00:00,75,98,36.3,119,61,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T03:00:00,85,98,37.4,113,63,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T04:00:00,60,96,36.4,116,83,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T05:00:00,93,100,36.9,118,67,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T07:00:00,92,97,36.5,100,75,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T08:00:00,66,98,36.6,130,62,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T09:00:00,67,97,36.6,110,74,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T10:00:00,73,100,36.7,115,63,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T11:00:00,88,99,36.5,109,61,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T12:00:00,67,96,37.2,120,63,NORMAL,No prototype threshold breach detected,0,False
+P020,2026-11-02T13:00:00,70,97,36.8,117,65,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T09:00:00,85,97,36.3,121,73,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T10:00:00,85,96,37.1,128,66,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T11:00:00,88,100,36.7,100,82,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T12:00:00,73,97,36.5,122,85,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T13:00:00,64,100,36.2,127,77,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T14:00:00,71,98,36.5,114,63,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T15:00:00,76,99,36.8,120,70,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T16:00:00,84,100,36.6,103,71,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T17:00:00,82,99,36.9,126,81,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T18:00:00,79,100,36.9,121,64,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T19:00:00,80,96,36.4,103,65,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T20:00:00,83,97,36.8,113,79,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T21:00:00,68,100,36.6,105,75,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T22:00:00,94,97,36.8,115,69,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-01T23:00:00,68,97,36.5,114,79,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T00:00:00,63,98,37.3,115,64,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T01:00:00,72,99,37.4,116,80,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T02:00:00,91,99,37.0,113,82,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T03:00:00,88,99,36.3,118,60,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T04:00:00,74,98,36.1,107,77,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T05:00:00,78,97,37.1,118,83,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T06:00:00,91,100,36.8,118,63,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T07:00:00,77,100,37.2,111,77,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T08:00:00,62,99,36.8,113,63,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T09:00:00,75,98,37.2,101,74,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T10:00:00,76,98,37.2,102,74,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T11:00:00,67,97,36.4,123,78,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T12:00:00,82,100,36.9,105,79,NORMAL,No prototype threshold breach detected,0,False
+P021,2026-11-02T13:00:00,68,97,37.2,125,61,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T08:00:00,92,98,36.6,144,75,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T09:00:00,90,99,36.7,127,86,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T10:00:00,76,95,37.7,136,71,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T11:00:00,87,99,36.4,118,77,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T12:00:00,79,99,36.7,125,94,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T13:00:00,95,97,36.4,127,90,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T14:00:00,96,97,36.9,115,82,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T15:00:00,102,99,36.6,133,84,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T16:00:00,101,96,37.1,115,93,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T17:00:00,99,99,37.3,132,72,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T18:00:00,104,97,36.5,137,76,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T19:00:00,101,96,36.7,128,80,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T20:00:00,105,98,36.4,141,95,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T21:00:00,91,99,37.4,112,73,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-01T22:00:00,99,94,36.4,120,84,REVIEW,Observation flagged for review,1,True
+P022,2026-11-01T23:00:00,99,94,37.8,137,76,REVIEW,Observation flagged for review,1,True
+P022,2026-11-02T00:00:00,78,99,36.7,127,72,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T01:00:00,93,96,36.3,120,71,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T02:00:00,95,99,36.7,124,83,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T03:00:00,75,99,36.4,123,85,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T04:00:00,74,95,37.1,143,91,REVIEW,Observation flagged for review,1,True
+P022,2026-11-02T05:00:00,98,94,36.2,131,73,REVIEW,Observation flagged for review,1,True
+P022,2026-11-02T06:00:00,97,99,36.4,114,77,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T07:00:00,94,94,37.4,116,73,REVIEW,Observation flagged for review,1,True
+P022,2026-11-02T08:00:00,90,96,37.6,118,82,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T09:00:00,78,99,37.8,119,72,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T10:00:00,103,98,36.2,120,84,REVIEW,Observation flagged for review,1,True
+P022,2026-11-02T11:00:00,92,99,36.5,119,83,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T12:00:00,98,95,36.3,116,74,NORMAL,No prototype threshold breach detected,0,False
+P022,2026-11-02T13:00:00,77,98,37.4,132,83,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T08:00:00,80,97,36.4,120,62,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T09:00:00,75,100,36.9,123,79,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T10:00:00,78,96,37.2,121,69,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T11:00:00,73,100,36.9,106,83,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T12:00:00,85,98,36.9,125,85,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T13:00:00,75,99,36.6,107,75,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T14:00:00,64,100,37.3,100,71,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T15:00:00,80,97,36.6,126,78,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T16:00:00,86,98,36.8,105,84,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T17:00:00,90,96,36.1,102,60,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T18:00:00,76,97,36.2,101,85,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T19:00:00,85,100,36.5,122,76,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T20:00:00,86,99,37.0,102,80,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T21:00:00,94,100,36.9,108,62,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T22:00:00,79,96,36.8,106,85,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-01T23:00:00,69,100,36.5,118,80,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T00:00:00,64,98,37.0,123,67,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T01:00:00,63,97,36.2,113,63,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T02:00:00,89,100,36.9,109,81,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T03:00:00,71,96,36.1,104,82,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T04:00:00,60,97,36.7,111,76,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T05:00:00,93,98,36.3,104,83,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T06:00:00,77,96,37.1,100,70,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T07:00:00,87,98,36.8,108,82,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T08:00:00,64,99,36.7,111,61,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T09:00:00,91,100,36.3,105,68,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T10:00:00,66,100,37.0,103,67,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T11:00:00,92,96,36.2,127,60,NORMAL,No prototype threshold breach detected,0,False
+P023,2026-11-02T12:00:00,75,96,36.7,112,64,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T08:00:00,96,95,36.7,136,93,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T09:00:00,90,96,37.5,133,73,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T10:00:00,102,99,37.6,121,77,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T11:00:00,103,94,37.7,114,84,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T12:00:00,88,96,36.7,145,84,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T13:00:00,70,96,36.5,129,93,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T15:00:00,82,99,37.6,125,74,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T16:00:00,70,97,36.2,144,81,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T17:00:00,70,96,36.2,134,93,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T18:00:00,89,94,36.5,125,83,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T19:00:00,101,94,37.8,119,92,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T20:00:00,87,94,36.3,124,86,REVIEW,Observation flagged for review,1,True
+P024,2026-11-01T21:00:00,96,99,37.6,139,93,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-01T23:00:00,95,94,37.1,113,83,REVIEW,Observation flagged for review,1,True
+P024,2026-11-02T00:00:00,78,95,36.7,130,95,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T01:00:00,95,99,37.5,130,80,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T02:00:00,98,96,36.6,122,74,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T03:00:00,76,95,36.4,138,84,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T04:00:00,90,97,36.4,132,94,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T05:00:00,83,97,36.7,126,73,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T06:00:00,75,95,37.5,129,92,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T07:00:00,72,95,37.5,130,74,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T08:00:00,75,99,36.6,132,82,NORMAL,No prototype threshold breach detected,0,False
+P024,2026-11-02T09:00:00,102,94,37.3,126,75,REVIEW,Observation flagged for review,1,True
+P024,2026-11-02T10:00:00,71,97,37.6,145,93,REVIEW,Observation flagged for review,1,True
+P024,2026-11-02T11:00:00,105,95,36.4,116,95,REVIEW,Observation flagged for review,1,True
+P024,2026-11-02T12:00:00,78,94,36.2,124,74,REVIEW,Observation flagged for review,1,True
+P024,2026-11-02T13:00:00,82,97,36.8,115,88,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T08:00:00,76,96,36.1,102,66,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T09:00:00,88,97,36.2,127,85,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T10:00:00,81,96,36.2,114,61,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T11:00:00,70,100,36.7,123,72,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T12:00:00,91,96,36.6,113,65,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T13:00:00,82,97,37.3,108,68,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T14:00:00,88,97,36.1,119,79,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T16:00:00,90,96,36.2,112,64,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T17:00:00,86,97,36.9,125,76,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T18:00:00,75,100,37.1,112,85,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T19:00:00,82,99,36.8,115,71,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T20:00:00,92,98,36.6,105,60,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T21:00:00,80,100,36.4,128,85,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-01T22:00:00,77,96,37.2,115,76,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T00:00:00,75,97,36.4,126,85,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T01:00:00,63,97,36.8,125,72,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T02:00:00,82,97,36.3,118,70,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T03:00:00,82,100,36.1,122,71,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T05:00:00,91,100,36.5,115,61,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T06:00:00,65,96,36.4,107,60,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T07:00:00,93,99,36.1,129,79,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T08:00:00,72,97,36.5,105,85,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T09:00:00,80,96,36.1,118,82,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T10:00:00,69,96,37.2,127,71,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T12:00:00,66,98,36.5,104,65,NORMAL,No prototype threshold breach detected,0,False
+P025,2026-11-02T13:00:00,87,99,36.9,105,82,NORMAL,No prototype threshold breach detected,0,False
+P026,2026-11-01T08:00:00,120,95,36.9,162,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-01T09:00:00,109,94,38.0,143,84,REVIEW,Observation flagged for review,1,True
+P026,2026-11-01T10:00:00,96,90,38.4,161,92,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-01T11:00:00,87,92,37.7,164,87,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-01T12:00:00,91,97,36.8,129,87,NORMAL,No prototype threshold breach detected,0,False
+P026,2026-11-01T13:00:00,107,95,36.8,130,102,REVIEW,Observation flagged for review,1,True
+P026,2026-11-01T14:00:00,106,97,36.5,138,87,REVIEW,Observation flagged for review,1,True
+P026,2026-11-01T15:00:00,89,95,37.0,131,103,NORMAL,No prototype threshold breach detected,0,False
+P026,2026-11-01T17:00:00,111,97,38.3,147,97,REVIEW,Observation flagged for review,1,True
+P026,2026-11-01T18:00:00,109,91,38.2,161,100,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-01T19:00:00,99,92,37.4,127,89,REVIEW,Observation flagged for review,1,True
+P026,2026-11-01T20:00:00,86,95,37.0,131,82,NORMAL,No prototype threshold breach detected,0,False
+P026,2026-11-01T21:00:00,106,92,38.3,135,103,REVIEW,Observation flagged for review,1,True
+P026,2026-11-01T22:00:00,89,91,37.2,164,95,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-01T23:00:00,86,96,38.4,135,99,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T00:00:00,112,92,36.6,146,86,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T01:00:00,97,96,37.9,159,88,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T02:00:00,103,94,37.0,128,92,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T03:00:00,120,97,36.8,148,80,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T04:00:00,112,91,37.1,165,99,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-02T05:00:00,115,93,36.7,138,85,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T06:00:00,103,91,37.4,132,89,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-02T07:00:00,110,97,37.5,141,82,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T08:00:00,119,96,36.9,149,91,REVIEW,Observation flagged for review,1,True
+P026,2026-11-02T10:00:00,101,93,38.2,161,81,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-02T11:00:00,94,91,36.7,147,105,HIGHER_CONCERN,Higher-priority observation review,2,True
+P026,2026-11-02T13:00:00,120,90,38.2,158,93,HIGHER_CONCERN,Higher-priority observation review,2,True
+P027,2026-11-01T08:00:00,94,99,36.8,107,75,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T09:00:00,79,96,36.6,127,82,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T10:00:00,62,100,36.8,116,85,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T11:00:00,69,96,37.3,114,65,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T12:00:00,70,97,37.2,104,61,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T13:00:00,87,96,37.4,113,66,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T14:00:00,69,100,36.4,129,83,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T15:00:00,64,96,36.6,112,77,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T16:00:00,80,98,36.8,129,60,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T17:00:00,93,99,36.2,104,64,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T18:00:00,66,96,36.8,103,85,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T19:00:00,78,100,37.2,128,73,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T20:00:00,76,99,37.0,118,79,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T21:00:00,90,96,36.3,112,64,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T22:00:00,85,96,36.6,128,70,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-01T23:00:00,75,96,37.1,129,68,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T00:00:00,83,96,36.5,125,69,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T01:00:00,79,98,37.2,127,82,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T02:00:00,66,97,36.3,123,74,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T03:00:00,80,98,37.0,119,80,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T04:00:00,65,97,36.7,129,73,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T05:00:00,91,100,37.2,126,61,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T06:00:00,92,97,36.2,122,76,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T07:00:00,85,97,37.1,116,78,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T08:00:00,61,97,36.4,126,66,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T09:00:00,63,97,36.1,101,71,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T10:00:00,72,98,36.6,114,76,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T11:00:00,85,96,37.0,107,71,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T12:00:00,91,100,36.7,130,75,NORMAL,No prototype threshold breach detected,0,False
+P027,2026-11-02T13:00:00,95,98,36.5,126,68,NORMAL,No prototype threshold breach detected,0,False
+P028,2026-11-01T08:00:00,90,94,36.6,128,85,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T09:00:00,98,93,37.8,138,88,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T10:00:00,111,90,38.2,125,95,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-01T11:00:00,93,92,37.7,125,87,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T12:00:00,101,94,37.9,142,93,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T13:00:00,109,95,37.4,138,94,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T14:00:00,104,96,37.7,125,96,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T15:00:00,108,94,37.1,131,95,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T16:00:00,89,95,38.5,165,90,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-01T17:00:00,102,94,37.8,144,86,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T18:00:00,94,93,38.3,163,92,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-01T19:00:00,105,92,37.9,156,89,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T20:00:00,101,96,37.3,127,98,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T21:00:00,97,95,38.0,139,101,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T22:00:00,119,97,38.3,147,96,REVIEW,Observation flagged for review,1,True
+P028,2026-11-01T23:00:00,104,92,38.2,160,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-02T00:00:00,103,91,37.4,141,103,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-02T01:00:00,120,92,38.4,146,100,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T02:00:00,90,93,37.2,144,93,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T03:00:00,106,95,37.0,143,94,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T04:00:00,92,97,36.6,165,98,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-02T05:00:00,89,97,38.3,157,83,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T06:00:00,109,94,37.3,134,84,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T07:00:00,97,95,37.3,161,94,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-02T08:00:00,94,95,38.2,136,104,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T09:00:00,90,97,37.2,136,90,NORMAL,No prototype threshold breach detected,0,False
+P028,2026-11-02T10:00:00,88,90,37.4,138,104,HIGHER_CONCERN,Higher-priority observation review,2,True
+P028,2026-11-02T11:00:00,95,92,37.5,130,84,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T12:00:00,112,96,37.3,155,92,REVIEW,Observation flagged for review,1,True
+P028,2026-11-02T13:00:00,85,90,37.6,148,80,HIGHER_CONCERN,Higher-priority observation review,2,True
+P029,2026-11-01T08:00:00,90,98,36.5,110,90,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T09:00:00,85,95,37.3,132,79,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T10:00:00,78,94,36.8,129,75,REVIEW,Observation flagged for review,1,True
+P029,2026-11-01T11:00:00,74,94,36.7,128,84,REVIEW,Observation flagged for review,1,True
+P029,2026-11-01T12:00:00,103,98,37.0,137,91,REVIEW,Observation flagged for review,1,True
+P029,2026-11-01T13:00:00,78,96,37.8,141,81,REVIEW,Observation flagged for review,1,True
+P029,2026-11-01T14:00:00,82,95,37.7,135,70,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T15:00:00,84,95,37.4,118,76,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T16:00:00,71,98,37.0,117,81,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T17:00:00,72,97,37.6,126,94,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T18:00:00,104,98,36.3,113,91,REVIEW,Observation flagged for review,1,True
+P029,2026-11-01T19:00:00,76,99,37.5,113,92,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T20:00:00,77,97,36.9,117,87,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T21:00:00,86,97,37.3,123,92,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T22:00:00,70,96,36.9,116,91,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-01T23:00:00,103,96,37.2,118,83,REVIEW,Observation flagged for review,1,True
+P029,2026-11-02T00:00:00,76,98,37.4,117,79,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-02T01:00:00,77,94,37.0,122,94,REVIEW,Observation flagged for review,1,True
+P029,2026-11-02T02:00:00,86,98,37.8,132,92,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-02T04:00:00,83,99,37.7,131,77,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-02T05:00:00,70,94,37.3,117,88,REVIEW,Observation flagged for review,1,True
+P029,2026-11-02T06:00:00,101,95,37.7,142,72,REVIEW,Observation flagged for review,1,True
+P029,2026-11-02T07:00:00,76,96,37.2,139,79,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-02T10:00:00,77,94,37.6,112,70,REVIEW,Observation flagged for review,1,True
+P029,2026-11-02T11:00:00,78,99,37.2,131,81,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-02T12:00:00,98,98,36.6,115,81,NORMAL,No prototype threshold breach detected,0,False
+P029,2026-11-02T13:00:00,91,95,36.4,135,84,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T08:00:00,77,99,37.0,115,85,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T09:00:00,86,97,36.2,122,83,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T10:00:00,63,97,36.2,129,78,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T11:00:00,90,100,37.0,105,79,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T12:00:00,84,98,36.9,127,81,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T13:00:00,68,99,37.3,103,73,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T14:00:00,88,96,36.2,120,70,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T15:00:00,60,100,37.1,118,83,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T16:00:00,74,98,36.8,122,82,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T17:00:00,66,99,37.0,107,75,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T18:00:00,82,99,36.3,126,77,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T19:00:00,63,96,36.9,105,76,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T20:00:00,90,99,37.2,102,84,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T21:00:00,91,98,36.4,108,61,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T22:00:00,92,97,36.8,112,72,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-01T23:00:00,75,96,36.7,125,78,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T00:00:00,88,96,37.2,114,70,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T01:00:00,67,99,37.1,100,63,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T02:00:00,85,99,36.1,117,60,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T03:00:00,65,100,37.4,120,69,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T04:00:00,92,100,36.4,121,74,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T05:00:00,81,98,37.2,126,67,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T06:00:00,89,98,36.8,119,79,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T07:00:00,90,98,37.0,103,63,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T08:00:00,74,96,36.5,126,80,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T09:00:00,78,100,36.8,122,63,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T10:00:00,62,97,36.7,126,82,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T11:00:00,86,96,36.4,106,66,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T12:00:00,67,99,36.4,126,85,NORMAL,No prototype threshold breach detected,0,False
+P030,2026-11-02T13:00:00,72,98,36.2,113,61,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T08:00:00,67,99,36.7,118,76,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T09:00:00,68,99,36.1,123,61,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T10:00:00,95,99,37.2,115,76,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T11:00:00,71,100,36.3,126,64,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T12:00:00,66,99,37.0,119,70,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T13:00:00,92,99,36.6,119,82,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T14:00:00,75,98,36.6,110,69,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T15:00:00,88,97,36.3,119,82,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T16:00:00,92,98,37.2,117,70,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T17:00:00,95,97,36.4,119,82,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T18:00:00,78,98,37.3,104,82,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T19:00:00,71,100,36.8,120,70,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T20:00:00,67,98,36.8,118,78,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T21:00:00,86,100,36.5,127,73,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T22:00:00,60,100,36.2,112,64,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-01T23:00:00,63,96,36.4,124,85,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T00:00:00,70,98,37.0,104,61,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T01:00:00,78,97,37.1,101,71,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T02:00:00,88,96,36.9,121,83,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T04:00:00,75,100,37.1,125,82,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T05:00:00,78,96,37.3,112,73,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T06:00:00,80,100,36.2,123,68,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T07:00:00,72,100,37.2,127,74,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T08:00:00,74,98,37.1,117,83,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T09:00:00,72,97,36.5,105,81,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T10:00:00,64,97,37.4,123,76,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T11:00:00,67,99,36.2,108,77,NORMAL,No prototype threshold breach detected,0,False
+P031,2026-11-02T13:00:00,60,98,36.7,129,64,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-01T08:00:00,72,95,37.7,113,94,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-01T09:00:00,89,97,37.5,145,81,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T10:00:00,74,99,36.7,124,75,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-01T11:00:00,103,94,37.5,120,83,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T12:00:00,104,98,36.8,132,77,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T13:00:00,83,99,36.7,133,79,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-01T14:00:00,83,98,37.0,145,94,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T15:00:00,70,94,37.3,138,77,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T16:00:00,85,94,37.3,130,82,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T17:00:00,77,97,36.6,128,70,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-01T19:00:00,101,94,36.7,122,80,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T20:00:00,102,94,37.7,120,94,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T21:00:00,104,98,36.2,114,76,REVIEW,Observation flagged for review,1,True
+P032,2026-11-01T22:00:00,83,99,36.9,116,76,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-01T23:00:00,104,99,37.6,137,90,REVIEW,Observation flagged for review,1,True
+P032,2026-11-02T00:00:00,74,99,37.3,111,84,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T01:00:00,91,94,36.3,113,75,REVIEW,Observation flagged for review,1,True
+P032,2026-11-02T02:00:00,86,98,36.3,124,78,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T03:00:00,96,97,36.9,135,83,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T04:00:00,90,94,36.8,117,87,REVIEW,Observation flagged for review,1,True
+P032,2026-11-02T05:00:00,70,99,37.4,114,94,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T06:00:00,72,99,37.6,132,86,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T07:00:00,76,96,37.5,129,89,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T08:00:00,75,96,37.4,138,82,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T09:00:00,95,99,36.2,120,87,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T10:00:00,84,95,37.4,144,79,REVIEW,Observation flagged for review,1,True
+P032,2026-11-02T11:00:00,79,96,37.3,133,70,NORMAL,No prototype threshold breach detected,0,False
+P032,2026-11-02T12:00:00,105,98,36.4,112,70,REVIEW,Observation flagged for review,1,True
+P032,2026-11-02T13:00:00,95,98,37.1,115,79,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T08:00:00,73,98,36.4,128,80,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T09:00:00,92,97,36.3,107,79,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T10:00:00,76,97,36.2,121,85,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T11:00:00,63,100,36.7,117,62,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T12:00:00,78,96,36.4,106,83,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T13:00:00,91,98,36.6,121,80,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T14:00:00,75,96,36.5,102,66,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T15:00:00,80,99,36.7,119,81,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T16:00:00,79,100,36.3,118,71,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T17:00:00,80,99,36.3,110,67,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T18:00:00,74,99,36.5,111,64,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T19:00:00,81,99,36.7,111,84,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T20:00:00,79,99,36.8,105,80,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T21:00:00,65,98,37.2,104,77,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T22:00:00,72,98,37.1,120,62,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-01T23:00:00,64,96,37.2,120,60,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T00:00:00,85,100,36.4,101,77,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T01:00:00,76,100,37.3,117,75,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T02:00:00,69,98,36.6,128,84,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T03:00:00,78,97,36.7,116,62,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T04:00:00,85,98,36.8,121,67,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T05:00:00,70,100,36.3,105,65,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T06:00:00,69,99,37.3,101,67,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T07:00:00,91,97,36.2,111,67,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T08:00:00,62,97,36.8,125,71,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T09:00:00,84,99,37.3,128,61,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T10:00:00,62,98,36.2,130,76,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T11:00:00,77,98,36.9,118,65,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T12:00:00,84,99,36.6,120,62,NORMAL,No prototype threshold breach detected,0,False
+P033,2026-11-02T13:00:00,93,98,36.6,129,67,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T08:00:00,93,99,36.6,127,71,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T09:00:00,91,99,37.3,100,76,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T10:00:00,68,99,36.3,102,76,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T11:00:00,77,97,36.3,105,71,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T12:00:00,67,97,36.6,110,83,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T13:00:00,67,99,37.0,115,66,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T14:00:00,70,99,36.1,101,64,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T15:00:00,70,97,36.9,101,78,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T16:00:00,69,96,36.3,129,65,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T17:00:00,93,99,36.9,118,80,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T18:00:00,61,98,37.3,106,74,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T19:00:00,90,99,36.3,126,73,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T20:00:00,69,100,37.2,105,79,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T21:00:00,92,98,36.3,121,70,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T22:00:00,89,100,36.9,107,72,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-01T23:00:00,84,97,36.2,106,76,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T00:00:00,92,99,37.2,119,63,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T01:00:00,71,99,37.3,119,61,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T02:00:00,94,100,37.1,102,75,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T03:00:00,68,100,36.8,100,84,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T04:00:00,87,100,36.6,127,61,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T05:00:00,93,99,36.4,125,75,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T06:00:00,84,98,36.9,123,84,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T07:00:00,66,99,36.3,115,84,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T08:00:00,74,96,36.5,128,77,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T09:00:00,86,98,36.3,122,83,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T10:00:00,60,100,36.8,116,60,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T11:00:00,84,97,37.0,110,73,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T12:00:00,83,96,36.3,120,78,NORMAL,No prototype threshold breach detected,0,False
+P034,2026-11-02T13:00:00,76,98,37.2,113,78,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T08:00:00,83,100,36.5,121,72,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T09:00:00,73,99,36.8,117,75,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T10:00:00,71,98,36.8,115,68,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T11:00:00,79,100,36.5,122,72,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T12:00:00,68,96,37.1,114,85,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T13:00:00,70,96,36.4,112,85,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T14:00:00,81,100,36.9,121,82,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T15:00:00,63,97,36.6,120,60,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T16:00:00,65,97,36.7,119,73,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T17:00:00,65,96,36.4,111,62,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T18:00:00,62,99,37.3,112,79,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T19:00:00,93,98,37.0,119,61,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T20:00:00,71,99,36.7,106,81,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T21:00:00,93,98,36.4,125,79,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-01T23:00:00,62,98,36.4,100,65,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T00:00:00,65,98,37.1,111,81,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T01:00:00,85,99,36.9,116,60,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T02:00:00,64,96,36.8,123,77,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T03:00:00,82,98,37.4,108,67,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T04:00:00,72,99,37.3,118,60,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T05:00:00,76,97,36.6,103,77,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T06:00:00,64,100,36.5,130,63,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T07:00:00,92,98,37.2,126,85,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T08:00:00,76,99,37.4,118,75,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T09:00:00,75,98,37.3,114,81,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T10:00:00,89,100,37.2,115,63,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T11:00:00,76,96,36.6,125,67,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T12:00:00,74,98,36.6,111,76,NORMAL,No prototype threshold breach detected,0,False
+P035,2026-11-02T13:00:00,94,96,37.0,108,67,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T08:00:00,78,96,36.6,123,70,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T09:00:00,64,100,37.3,115,70,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T10:00:00,82,97,37.3,108,65,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T11:00:00,72,99,37.1,107,83,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T12:00:00,75,98,36.4,106,67,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T13:00:00,82,97,37.1,103,62,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T14:00:00,91,100,36.1,127,77,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T15:00:00,62,99,36.6,110,75,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T16:00:00,77,99,36.3,124,76,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T17:00:00,77,99,36.4,118,64,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T18:00:00,63,100,37.1,115,77,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T19:00:00,62,100,36.6,127,81,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T20:00:00,71,99,37.4,122,76,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T21:00:00,89,98,37.0,100,81,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T22:00:00,73,99,36.9,110,71,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-01T23:00:00,76,97,36.8,107,68,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T00:00:00,90,100,36.5,105,75,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T01:00:00,87,97,36.6,124,71,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T02:00:00,83,99,36.5,105,78,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T03:00:00,68,100,37.0,126,63,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T04:00:00,77,97,36.8,127,72,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T05:00:00,72,97,37.1,123,64,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T06:00:00,90,96,36.3,115,64,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T07:00:00,93,100,37.0,125,75,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T08:00:00,79,98,36.8,118,61,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T09:00:00,85,96,37.0,101,66,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T10:00:00,76,99,37.2,103,74,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T11:00:00,81,98,36.6,117,77,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T12:00:00,76,98,36.1,103,71,NORMAL,No prototype threshold breach detected,0,False
+P036,2026-11-02T13:00:00,72,100,36.8,120,77,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T08:00:00,71,98,36.6,121,76,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T09:00:00,91,99,37.3,112,79,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T10:00:00,78,99,36.9,104,65,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T11:00:00,81,99,36.9,118,72,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T12:00:00,64,96,36.3,107,70,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T13:00:00,80,98,37.0,119,80,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T14:00:00,85,98,37.3,124,71,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T15:00:00,93,99,36.6,105,60,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T16:00:00,68,97,37.0,130,83,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T17:00:00,65,97,36.3,103,63,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T18:00:00,64,99,36.8,100,84,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T19:00:00,85,100,37.1,102,63,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T20:00:00,76,100,36.3,120,72,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T21:00:00,79,97,36.4,109,74,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T22:00:00,68,97,36.8,105,60,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-01T23:00:00,62,98,37.2,110,75,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T00:00:00,89,100,37.3,117,74,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T01:00:00,68,100,36.3,119,74,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T03:00:00,82,99,36.8,125,62,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T04:00:00,88,98,36.6,108,64,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T05:00:00,79,96,36.1,126,84,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T06:00:00,68,98,36.5,117,60,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T07:00:00,91,99,36.5,124,73,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T08:00:00,78,100,36.4,100,77,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T09:00:00,83,97,36.6,117,73,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T10:00:00,85,97,36.3,123,80,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T11:00:00,84,99,36.4,102,73,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T12:00:00,75,100,37.1,129,79,NORMAL,No prototype threshold breach detected,0,False
+P037,2026-11-02T13:00:00,77,98,36.9,117,85,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T08:00:00,77,99,36.3,102,65,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T09:00:00,68,98,36.2,114,79,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T10:00:00,88,98,37.0,115,66,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T11:00:00,80,96,36.3,117,60,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T12:00:00,71,96,36.5,104,82,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T13:00:00,88,96,36.4,104,60,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T15:00:00,91,98,36.7,125,61,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T16:00:00,81,96,37.2,130,64,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T17:00:00,63,98,37.1,102,77,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T18:00:00,90,97,36.3,126,68,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T19:00:00,84,96,36.3,124,82,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T20:00:00,75,99,37.1,114,67,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T21:00:00,62,97,36.7,124,63,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T22:00:00,93,97,36.7,121,69,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-01T23:00:00,80,97,36.9,101,83,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T00:00:00,95,100,36.3,115,80,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T01:00:00,79,97,36.6,101,81,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T02:00:00,73,96,36.4,113,70,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T03:00:00,60,97,37.1,118,63,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T05:00:00,90,100,36.3,124,62,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T06:00:00,75,97,36.7,121,79,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T07:00:00,81,96,36.2,120,64,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T08:00:00,94,96,36.3,107,70,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T09:00:00,95,98,37.1,114,83,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T10:00:00,72,96,37.0,111,83,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T11:00:00,68,98,37.3,115,82,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T12:00:00,88,100,36.5,122,75,NORMAL,No prototype threshold breach detected,0,False
+P038,2026-11-02T13:00:00,72,100,36.3,111,70,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T08:00:00,99,96,37.6,145,75,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T09:00:00,74,98,36.4,128,78,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T10:00:00,104,96,36.9,142,82,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T11:00:00,81,94,37.2,133,94,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T12:00:00,85,96,37.4,144,82,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T13:00:00,82,98,37.3,145,74,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T14:00:00,88,96,36.9,130,73,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T15:00:00,76,98,37.3,112,74,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T16:00:00,81,94,36.5,141,76,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T18:00:00,101,98,37.2,126,71,REVIEW,Observation flagged for review,1,True
+P039,2026-11-01T19:00:00,93,95,37.2,114,70,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T20:00:00,83,99,37.0,115,84,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T21:00:00,73,96,37.1,136,81,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T22:00:00,73,98,36.6,112,93,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-01T23:00:00,74,96,36.3,123,86,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T00:00:00,76,94,37.4,144,82,REVIEW,Observation flagged for review,1,True
+P039,2026-11-02T01:00:00,82,95,37.0,125,88,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T02:00:00,81,98,37.4,136,93,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T03:00:00,76,99,37.1,139,92,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T04:00:00,97,94,36.5,121,87,REVIEW,Observation flagged for review,1,True
+P039,2026-11-02T05:00:00,95,98,36.7,120,87,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T06:00:00,98,96,37.6,145,80,REVIEW,Observation flagged for review,1,True
+P039,2026-11-02T07:00:00,93,97,37.4,137,93,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T08:00:00,90,98,36.6,144,76,REVIEW,Observation flagged for review,1,True
+P039,2026-11-02T09:00:00,94,98,37.7,126,81,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T10:00:00,98,97,37.7,110,93,NORMAL,No prototype threshold breach detected,0,False
+P039,2026-11-02T11:00:00,72,96,37.2,143,74,REVIEW,Observation flagged for review,1,True
+P039,2026-11-02T12:00:00,89,94,36.7,124,76,REVIEW,Observation flagged for review,1,True
+P039,2026-11-02T13:00:00,90,94,37.4,127,87,REVIEW,Observation flagged for review,1,True
+P040,2026-11-01T08:00:00,92,100,36.8,118,64,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T09:00:00,66,96,36.7,104,64,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T10:00:00,76,98,37.3,107,67,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T11:00:00,76,98,36.2,112,78,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T12:00:00,73,96,37.0,125,75,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T13:00:00,71,99,37.2,122,82,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T14:00:00,66,100,36.9,101,83,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T15:00:00,84,96,37.1,129,84,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T16:00:00,81,98,37.2,113,73,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T17:00:00,67,97,37.1,127,79,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T18:00:00,60,99,36.2,116,61,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T19:00:00,80,100,36.8,110,76,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T21:00:00,88,100,36.8,102,67,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T22:00:00,87,98,37.1,104,64,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-01T23:00:00,81,96,36.7,123,61,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T00:00:00,95,99,36.4,112,76,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T01:00:00,87,97,37.1,115,77,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T02:00:00,72,99,36.6,118,66,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T03:00:00,95,100,37.4,116,67,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T04:00:00,75,96,36.4,113,70,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T05:00:00,65,96,37.0,113,71,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T06:00:00,82,97,36.5,119,80,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T07:00:00,61,98,36.3,111,79,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T08:00:00,88,100,36.3,101,67,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T09:00:00,72,98,36.3,123,62,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T10:00:00,67,96,36.4,119,64,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T11:00:00,78,96,36.5,125,63,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T12:00:00,79,99,36.7,110,66,NORMAL,No prototype threshold breach detected,0,False
+P040,2026-11-02T13:00:00,94,97,36.4,116,84,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T08:00:00,76,100,36.7,123,64,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T09:00:00,61,99,36.9,121,76,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T10:00:00,62,98,36.3,109,66,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T11:00:00,77,96,36.7,130,60,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T12:00:00,64,99,37.0,121,81,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T13:00:00,83,96,36.1,127,80,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T15:00:00,66,98,36.7,119,77,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T16:00:00,65,97,36.4,130,74,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T18:00:00,79,98,36.7,123,65,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T19:00:00,61,98,37.0,111,80,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T20:00:00,79,97,37.4,116,68,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T21:00:00,63,98,37.2,128,60,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T22:00:00,95,98,36.4,110,72,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-01T23:00:00,68,96,37.0,116,81,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T00:00:00,74,99,36.4,104,73,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T01:00:00,79,100,36.5,117,64,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T02:00:00,73,97,36.9,121,85,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T03:00:00,72,97,36.5,122,76,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T04:00:00,68,99,37.4,124,64,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T05:00:00,70,98,36.2,117,83,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T06:00:00,67,97,36.5,128,64,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T07:00:00,61,98,37.2,113,73,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T08:00:00,79,99,37.1,126,80,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T09:00:00,77,97,37.1,103,64,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T10:00:00,71,96,37.1,119,79,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T11:00:00,77,100,36.8,107,79,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T12:00:00,74,97,37.0,111,62,NORMAL,No prototype threshold breach detected,0,False
+P041,2026-11-02T13:00:00,90,97,36.8,119,75,NORMAL,No prototype threshold breach detected,0,False
+P042,2026-11-01T08:00:00,108,92,38.2,156,95,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T09:00:00,93,92,36.9,127,93,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T11:00:00,97,93,36.6,153,99,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T12:00:00,116,95,38.2,140,93,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T13:00:00,110,90,37.7,149,103,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-01T15:00:00,119,90,37.5,153,94,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-01T16:00:00,87,93,37.5,150,103,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T17:00:00,87,96,37.5,165,81,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-01T18:00:00,97,94,37.4,144,104,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T19:00:00,103,97,36.8,143,99,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T20:00:00,88,92,37.4,153,82,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T21:00:00,117,91,36.9,162,102,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-01T22:00:00,119,92,37.3,145,94,REVIEW,Observation flagged for review,1,True
+P042,2026-11-01T23:00:00,86,92,37.4,137,94,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T00:00:00,90,94,37.1,135,102,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T01:00:00,92,91,36.7,153,100,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-02T02:00:00,108,91,37.5,149,103,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-02T03:00:00,117,92,37.3,149,81,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T04:00:00,95,95,37.6,134,85,NORMAL,No prototype threshold breach detected,0,False
+P042,2026-11-02T05:00:00,94,92,38.0,128,93,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T06:00:00,104,94,38.0,153,89,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T07:00:00,96,91,38.3,137,80,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-02T08:00:00,101,90,37.4,156,97,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-02T09:00:00,85,97,37.0,162,101,HIGHER_CONCERN,Higher-priority observation review,2,True
+P042,2026-11-02T10:00:00,115,97,37.3,130,99,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T11:00:00,85,93,38.3,142,99,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T12:00:00,120,93,36.6,134,81,REVIEW,Observation flagged for review,1,True
+P042,2026-11-02T13:00:00,107,90,36.8,127,101,HIGHER_CONCERN,Higher-priority observation review,2,True
+P043,2026-11-01T08:00:00,89,96,37.7,113,73,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T09:00:00,96,95,36.5,128,89,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T10:00:00,105,95,37.7,133,71,REVIEW,Observation flagged for review,1,True
+P043,2026-11-01T11:00:00,75,96,36.7,134,72,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T12:00:00,97,98,36.3,140,74,REVIEW,Observation flagged for review,1,True
+P043,2026-11-01T13:00:00,77,99,37.6,131,86,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T15:00:00,73,94,37.1,143,72,REVIEW,Observation flagged for review,1,True
+P043,2026-11-01T16:00:00,100,99,37.3,128,83,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T17:00:00,90,96,37.0,132,74,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T18:00:00,101,98,37.4,141,85,REVIEW,Observation flagged for review,1,True
+P043,2026-11-01T19:00:00,81,98,36.6,128,76,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T20:00:00,70,94,36.2,117,93,REVIEW,Observation flagged for review,1,True
+P043,2026-11-01T21:00:00,83,98,37.8,136,71,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T22:00:00,91,96,37.1,123,70,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-01T23:00:00,82,99,36.7,114,79,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T00:00:00,89,98,37.1,110,73,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T01:00:00,91,96,36.8,111,75,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T02:00:00,82,96,37.5,140,85,REVIEW,Observation flagged for review,1,True
+P043,2026-11-02T03:00:00,72,99,36.4,119,90,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T04:00:00,99,98,37.6,139,95,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T05:00:00,96,99,36.3,143,79,REVIEW,Observation flagged for review,1,True
+P043,2026-11-02T06:00:00,90,98,37.1,123,88,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T07:00:00,91,96,36.3,119,78,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T08:00:00,71,96,37.8,144,75,REVIEW,Observation flagged for review,1,True
+P043,2026-11-02T09:00:00,94,95,37.2,129,92,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T10:00:00,90,99,36.3,136,72,NORMAL,No prototype threshold breach detected,0,False
+P043,2026-11-02T12:00:00,103,96,36.5,133,95,REVIEW,Observation flagged for review,1,True
+P043,2026-11-02T13:00:00,72,95,37.7,138,86,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T08:00:00,61,99,37.3,104,66,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T09:00:00,81,99,37.1,116,69,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T10:00:00,80,97,37.1,103,76,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T11:00:00,68,97,37.0,114,72,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T12:00:00,93,96,36.1,129,61,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T13:00:00,65,98,36.7,101,63,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T14:00:00,93,98,36.1,124,69,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T15:00:00,73,98,36.4,109,68,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T16:00:00,94,98,37.1,121,63,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T17:00:00,77,97,36.3,103,60,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T18:00:00,95,100,36.2,117,71,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T20:00:00,78,100,36.4,102,69,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T21:00:00,81,100,36.7,104,60,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T22:00:00,90,96,36.2,101,62,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-01T23:00:00,87,99,36.3,119,78,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T00:00:00,88,100,36.6,110,66,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T01:00:00,94,96,37.4,124,84,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T02:00:00,89,100,36.3,126,85,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T04:00:00,89,99,36.4,107,64,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T05:00:00,76,98,36.6,122,81,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T06:00:00,81,98,36.7,100,62,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T07:00:00,90,96,36.6,114,65,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T08:00:00,78,98,36.9,104,76,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T09:00:00,66,99,37.2,125,63,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T10:00:00,80,100,36.9,125,69,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T11:00:00,94,99,36.6,113,67,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T12:00:00,75,100,36.3,115,72,NORMAL,No prototype threshold breach detected,0,False
+P044,2026-11-02T13:00:00,64,98,36.4,122,78,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T08:00:00,87,99,36.8,110,77,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T09:00:00,75,97,37.0,102,83,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T10:00:00,91,96,36.9,114,70,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T11:00:00,95,96,37.2,105,69,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T12:00:00,85,96,36.9,121,79,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T13:00:00,84,98,36.7,121,61,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T14:00:00,65,97,37.2,128,78,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T15:00:00,60,97,37.0,114,77,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T16:00:00,78,99,36.9,114,66,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T17:00:00,73,98,36.5,125,81,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T19:00:00,65,100,36.1,116,72,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T20:00:00,68,98,36.2,128,77,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T21:00:00,63,96,37.0,126,71,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T22:00:00,67,98,37.2,107,73,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-01T23:00:00,85,98,37.0,112,72,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T00:00:00,87,100,36.4,105,75,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T01:00:00,68,97,36.8,126,71,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T02:00:00,86,97,36.5,127,81,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T03:00:00,68,97,36.1,120,60,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T04:00:00,69,99,37.0,104,62,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T05:00:00,68,99,37.2,128,85,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T06:00:00,87,100,36.3,116,73,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T07:00:00,95,99,36.6,107,65,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T08:00:00,87,100,36.1,115,83,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T09:00:00,75,100,36.5,129,77,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T10:00:00,83,96,37.4,118,75,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T11:00:00,83,96,36.9,130,82,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T12:00:00,65,97,37.0,116,84,NORMAL,No prototype threshold breach detected,0,False
+P045,2026-11-02T13:00:00,77,99,36.8,116,79,NORMAL,No prototype threshold breach detected,0,False
+P046,2026-11-01T08:00:00,90,93,37.4,129,101,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T09:00:00,119,94,37.7,146,97,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T10:00:00,85,97,37.4,155,98,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T11:00:00,106,96,37.2,143,89,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T13:00:00,104,94,36.6,155,98,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T14:00:00,95,90,37.8,143,105,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-01T15:00:00,86,94,37.5,133,96,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T16:00:00,89,94,37.0,164,88,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-01T17:00:00,102,94,36.5,132,99,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T18:00:00,96,92,37.8,148,105,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T19:00:00,96,94,38.1,140,95,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T20:00:00,96,90,37.2,130,84,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-01T21:00:00,94,97,38.0,151,104,REVIEW,Observation flagged for review,1,True
+P046,2026-11-01T22:00:00,109,93,37.8,165,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-01T23:00:00,98,95,36.6,141,104,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T00:00:00,92,90,36.8,150,95,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-02T01:00:00,104,97,38.0,159,87,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T02:00:00,109,96,37.4,134,96,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T03:00:00,112,90,37.1,153,92,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-02T04:00:00,105,90,36.7,159,100,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-02T05:00:00,107,96,37.7,142,90,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T06:00:00,102,94,38.1,141,100,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T07:00:00,110,97,38.0,140,103,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T08:00:00,97,95,37.9,136,90,NORMAL,No prototype threshold breach detected,0,False
+P046,2026-11-02T09:00:00,120,90,37.8,129,80,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-02T10:00:00,111,91,37.6,153,91,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-02T11:00:00,99,94,37.0,127,80,REVIEW,Observation flagged for review,1,True
+P046,2026-11-02T12:00:00,90,90,38.4,138,99,HIGHER_CONCERN,Higher-priority observation review,2,True
+P046,2026-11-02T13:00:00,92,91,36.7,163,84,HIGHER_CONCERN,Higher-priority observation review,2,True
+P047,2026-11-01T08:00:00,84,100,37.1,105,63,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T09:00:00,71,98,36.5,121,62,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T10:00:00,89,98,37.1,122,81,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T11:00:00,80,98,36.3,102,68,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T12:00:00,63,99,36.6,101,68,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T14:00:00,85,97,36.9,103,64,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T15:00:00,94,99,36.4,120,63,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T16:00:00,88,98,36.2,102,62,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T17:00:00,76,99,36.1,115,64,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T18:00:00,60,96,37.0,108,64,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T19:00:00,81,99,36.8,116,82,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T20:00:00,91,99,36.7,127,83,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T21:00:00,64,100,36.4,112,82,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T22:00:00,90,96,36.8,129,71,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-01T23:00:00,81,98,36.6,120,80,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T00:00:00,65,98,36.8,130,70,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T01:00:00,65,99,37.1,109,80,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T02:00:00,72,97,36.8,130,72,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T03:00:00,72,98,37.0,128,63,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T04:00:00,82,99,36.2,120,74,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T05:00:00,72,97,36.1,100,83,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T06:00:00,75,99,36.6,125,77,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T07:00:00,79,99,36.8,126,85,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T08:00:00,88,96,36.1,101,70,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T09:00:00,62,99,36.3,125,80,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T10:00:00,93,99,37.3,127,77,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T11:00:00,69,100,36.4,102,61,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T12:00:00,69,99,36.9,115,79,NORMAL,No prototype threshold breach detected,0,False
+P047,2026-11-02T13:00:00,62,97,37.0,104,60,NORMAL,No prototype threshold breach detected,0,False
+P048,2026-11-01T08:00:00,96,90,38.3,131,94,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T09:00:00,95,91,38.1,131,83,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T10:00:00,116,93,36.6,137,93,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T11:00:00,106,96,37.1,161,97,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T12:00:00,93,95,38.2,138,104,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T13:00:00,87,92,37.2,132,88,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T14:00:00,94,96,36.8,148,97,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T15:00:00,95,97,37.0,162,81,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T16:00:00,93,91,38.1,165,99,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T17:00:00,109,92,36.5,156,82,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T18:00:00,85,90,36.9,130,102,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T19:00:00,103,96,37.9,155,102,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T20:00:00,93,93,36.8,142,96,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T21:00:00,113,96,37.0,136,99,REVIEW,Observation flagged for review,1,True
+P048,2026-11-01T22:00:00,87,92,37.9,164,82,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-01T23:00:00,104,95,37.3,160,87,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-02T00:00:00,97,91,38.5,131,99,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-02T01:00:00,108,93,37.4,165,101,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-02T02:00:00,98,94,36.6,132,105,REVIEW,Observation flagged for review,1,True
+P048,2026-11-02T04:00:00,87,90,37.8,143,86,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-02T05:00:00,112,94,37.2,154,81,REVIEW,Observation flagged for review,1,True
+P048,2026-11-02T06:00:00,91,90,38.3,136,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P048,2026-11-02T07:00:00,86,97,37.5,129,87,NORMAL,No prototype threshold breach detected,0,False
+P048,2026-11-02T08:00:00,113,95,37.3,145,87,REVIEW,Observation flagged for review,1,True
+P048,2026-11-02T09:00:00,92,95,37.0,140,103,REVIEW,Observation flagged for review,1,True
+P048,2026-11-02T11:00:00,115,97,36.6,152,84,REVIEW,Observation flagged for review,1,True
+P048,2026-11-02T12:00:00,98,97,36.9,148,84,REVIEW,Observation flagged for review,1,True
+P048,2026-11-02T13:00:00,114,93,37.8,142,86,REVIEW,Observation flagged for review,1,True
+P049,2026-11-01T08:00:00,81,97,36.1,118,61,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T09:00:00,77,97,36.2,114,74,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T11:00:00,70,100,37.3,118,77,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T12:00:00,74,96,36.6,116,75,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T13:00:00,73,100,36.7,114,68,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T14:00:00,60,99,37.1,107,67,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T15:00:00,80,99,36.9,128,78,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T16:00:00,69,100,37.3,113,61,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T17:00:00,62,99,37.1,116,61,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T18:00:00,87,100,36.6,125,85,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T19:00:00,66,99,36.7,102,77,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T20:00:00,60,99,37.3,104,71,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T21:00:00,78,97,36.9,102,60,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T22:00:00,90,98,36.3,114,78,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-01T23:00:00,61,99,36.7,104,82,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T00:00:00,85,97,37.1,111,80,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T01:00:00,89,96,37.2,102,72,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T02:00:00,81,100,36.1,113,84,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T03:00:00,77,100,36.8,125,66,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T04:00:00,65,100,37.2,123,61,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T05:00:00,92,98,37.3,103,72,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T06:00:00,83,99,36.9,111,71,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T07:00:00,71,100,37.0,117,82,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T08:00:00,73,97,37.4,107,77,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T09:00:00,67,99,37.1,124,78,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T11:00:00,92,99,36.5,102,71,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T12:00:00,82,99,36.7,116,63,NORMAL,No prototype threshold breach detected,0,False
+P049,2026-11-02T13:00:00,90,100,37.0,117,69,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T08:00:00,98,98,36.8,114,76,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T09:00:00,99,94,36.3,121,79,REVIEW,Observation flagged for review,1,True
+P050,2026-11-01T10:00:00,74,94,36.5,117,92,REVIEW,Observation flagged for review,1,True
+P050,2026-11-01T11:00:00,79,97,36.4,123,86,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T12:00:00,71,96,36.9,144,74,REVIEW,Observation flagged for review,1,True
+P050,2026-11-01T13:00:00,100,96,36.9,111,79,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T14:00:00,82,94,36.2,124,86,REVIEW,Observation flagged for review,1,True
+P050,2026-11-01T15:00:00,91,97,37.1,130,85,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T16:00:00,103,98,36.9,129,88,REVIEW,Observation flagged for review,1,True
+P050,2026-11-01T17:00:00,78,96,36.5,126,77,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T18:00:00,100,96,37.8,113,74,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T19:00:00,92,96,36.9,120,89,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T20:00:00,80,99,37.1,121,75,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T21:00:00,79,95,36.6,112,80,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T22:00:00,78,97,36.6,121,76,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-01T23:00:00,105,99,36.3,130,81,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T00:00:00,79,96,36.9,120,87,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-02T01:00:00,89,94,37.7,135,85,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T02:00:00,79,97,37.7,119,70,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-02T03:00:00,104,98,36.7,128,85,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T04:00:00,88,98,37.3,138,80,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-02T05:00:00,77,99,37.0,112,74,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-02T06:00:00,105,94,36.7,135,89,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T07:00:00,84,97,36.8,130,71,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-02T09:00:00,71,94,37.1,138,91,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T10:00:00,75,98,36.8,141,80,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T11:00:00,102,94,37.7,133,82,REVIEW,Observation flagged for review,1,True
+P050,2026-11-02T12:00:00,79,99,37.6,133,82,NORMAL,No prototype threshold breach detected,0,False
+P050,2026-11-02T13:00:00,93,94,36.7,132,79,REVIEW,Observation flagged for review,1,True
+P051,2026-11-01T08:00:00,98,98,36.3,138,93,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T09:00:00,96,97,36.7,137,93,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T10:00:00,96,95,37.5,115,74,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T11:00:00,83,96,37.0,143,80,REVIEW,Observation flagged for review,1,True
+P051,2026-11-01T12:00:00,74,98,37.4,115,70,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T13:00:00,96,99,37.7,136,75,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T14:00:00,105,97,37.3,118,76,REVIEW,Observation flagged for review,1,True
+P051,2026-11-01T15:00:00,81,97,36.7,141,71,REVIEW,Observation flagged for review,1,True
+P051,2026-11-01T17:00:00,99,95,36.2,110,74,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T18:00:00,86,96,37.7,140,73,REVIEW,Observation flagged for review,1,True
+P051,2026-11-01T19:00:00,88,97,36.5,125,70,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T20:00:00,77,96,37.0,114,89,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T21:00:00,93,98,37.0,137,78,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T22:00:00,100,99,37.5,133,86,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-01T23:00:00,71,96,36.5,113,74,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-02T01:00:00,80,94,36.6,136,90,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T03:00:00,74,98,36.5,121,94,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-02T04:00:00,76,98,37.4,144,80,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T05:00:00,90,99,37.5,127,91,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-02T06:00:00,93,94,37.1,132,74,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T07:00:00,70,95,37.0,133,94,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-02T08:00:00,101,97,36.7,120,73,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T09:00:00,83,95,37.0,122,95,NORMAL,No prototype threshold breach detected,0,False
+P051,2026-11-02T10:00:00,105,98,37.3,143,87,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T11:00:00,105,99,37.4,117,83,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T12:00:00,99,94,36.4,118,70,REVIEW,Observation flagged for review,1,True
+P051,2026-11-02T13:00:00,100,96,36.7,133,74,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T08:00:00,88,100,36.8,110,65,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T09:00:00,79,96,37.1,103,67,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T10:00:00,68,97,37.0,109,64,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T11:00:00,73,97,37.4,113,82,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T12:00:00,67,96,36.1,115,84,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T13:00:00,87,96,36.4,101,85,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T14:00:00,92,100,36.2,103,68,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T15:00:00,62,96,36.5,100,84,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T16:00:00,66,96,37.3,106,78,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T17:00:00,72,97,37.0,100,62,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T18:00:00,69,98,37.3,111,71,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T19:00:00,70,100,37.1,119,67,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T20:00:00,92,100,36.2,126,78,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T21:00:00,60,100,36.4,106,69,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T22:00:00,70,100,36.1,123,63,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-01T23:00:00,73,100,37.2,115,71,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T00:00:00,71,99,37.0,103,65,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T01:00:00,82,99,36.7,116,67,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T02:00:00,86,96,37.1,110,63,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T03:00:00,89,96,36.8,115,84,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T04:00:00,83,98,36.8,101,62,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T05:00:00,80,99,36.3,109,74,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T06:00:00,79,99,36.4,113,69,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T07:00:00,87,97,37.2,128,85,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T09:00:00,66,99,36.7,121,81,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T10:00:00,65,96,36.3,112,82,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T11:00:00,66,97,36.2,106,70,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T12:00:00,72,100,37.2,112,63,NORMAL,No prototype threshold breach detected,0,False
+P052,2026-11-02T13:00:00,74,99,37.0,108,84,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-01T08:00:00,87,99,37.7,132,85,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-01T09:00:00,95,97,37.0,119,94,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-01T10:00:00,99,94,36.4,141,85,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T12:00:00,73,94,37.0,111,75,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T13:00:00,94,98,37.3,119,79,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-01T14:00:00,76,94,37.3,143,94,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T15:00:00,101,97,36.5,141,85,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T16:00:00,102,96,37.1,144,87,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T17:00:00,71,94,37.8,117,82,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T18:00:00,98,96,37.6,138,84,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-01T19:00:00,72,94,36.5,129,92,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T20:00:00,80,97,36.9,129,92,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-01T21:00:00,94,97,37.4,141,91,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T22:00:00,105,99,37.1,140,85,REVIEW,Observation flagged for review,1,True
+P053,2026-11-01T23:00:00,105,95,37.0,135,78,REVIEW,Observation flagged for review,1,True
+P053,2026-11-02T00:00:00,101,98,37.8,132,94,REVIEW,Observation flagged for review,1,True
+P053,2026-11-02T01:00:00,88,96,36.3,112,74,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T02:00:00,93,96,37.5,111,94,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T03:00:00,91,97,36.4,132,81,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T04:00:00,96,96,36.3,125,77,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T05:00:00,85,99,36.7,115,92,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T06:00:00,74,96,36.4,120,70,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T08:00:00,102,97,36.6,140,88,REVIEW,Observation flagged for review,1,True
+P053,2026-11-02T09:00:00,71,96,36.8,134,80,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T10:00:00,76,97,36.4,123,80,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T11:00:00,101,98,37.5,131,75,REVIEW,Observation flagged for review,1,True
+P053,2026-11-02T12:00:00,89,96,37.8,122,85,NORMAL,No prototype threshold breach detected,0,False
+P053,2026-11-02T13:00:00,74,98,36.5,126,71,NORMAL,No prototype threshold breach detected,0,False
+P054,2026-11-01T08:00:00,104,96,38.1,164,103,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-01T09:00:00,90,91,37.7,142,82,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-01T10:00:00,118,97,37.4,147,105,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T11:00:00,89,94,37.5,144,93,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T12:00:00,119,95,36.9,150,88,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T13:00:00,117,97,37.8,160,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-01T14:00:00,86,92,37.7,138,101,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T15:00:00,114,94,38.4,159,105,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T16:00:00,112,90,37.5,148,94,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-01T17:00:00,94,93,36.8,144,93,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T18:00:00,111,95,38.2,129,100,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T19:00:00,98,96,37.0,143,100,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T20:00:00,95,94,37.9,140,92,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T21:00:00,100,91,36.8,126,87,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-01T22:00:00,104,97,37.5,152,93,REVIEW,Observation flagged for review,1,True
+P054,2026-11-01T23:00:00,87,93,36.8,133,80,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T00:00:00,101,94,37.8,136,100,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T01:00:00,87,97,38.1,128,82,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T02:00:00,105,94,38.2,151,91,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T03:00:00,90,96,38.4,133,87,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T04:00:00,92,91,37.5,162,104,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-02T05:00:00,118,94,37.5,130,87,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T06:00:00,92,95,37.2,162,103,HIGHER_CONCERN,Higher-priority observation review,2,True
+P054,2026-11-02T07:00:00,109,93,38.4,138,84,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T08:00:00,91,92,36.9,142,94,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T09:00:00,111,94,38.2,128,95,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T10:00:00,119,95,37.9,132,90,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T11:00:00,119,96,37.4,140,88,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T12:00:00,94,95,37.5,148,89,REVIEW,Observation flagged for review,1,True
+P054,2026-11-02T13:00:00,86,90,38.2,128,102,HIGHER_CONCERN,Higher-priority observation review,2,True
+P055,2026-11-01T08:00:00,75,98,36.8,109,80,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T09:00:00,83,96,36.8,107,74,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T10:00:00,84,96,37.3,112,68,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T11:00:00,79,96,37.3,124,67,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T12:00:00,79,97,37.2,105,74,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T13:00:00,80,99,37.1,108,62,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T14:00:00,91,99,37.1,129,70,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T15:00:00,87,96,37.2,122,68,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T16:00:00,92,96,36.6,119,83,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T17:00:00,95,98,36.7,100,84,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T18:00:00,63,97,36.9,125,80,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T19:00:00,68,96,36.6,120,69,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T20:00:00,80,100,36.2,105,67,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T21:00:00,93,97,37.2,121,73,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T22:00:00,80,99,36.7,123,64,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-01T23:00:00,76,97,37.0,126,70,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T00:00:00,78,97,36.2,111,65,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T01:00:00,85,99,37.3,128,78,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T02:00:00,74,96,37.3,129,77,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T03:00:00,74,96,37.4,106,68,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T04:00:00,70,96,36.6,113,79,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T05:00:00,76,97,36.2,111,65,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T06:00:00,67,96,37.0,113,84,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T07:00:00,89,99,36.3,122,66,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T08:00:00,72,98,36.5,115,72,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T09:00:00,68,99,37.2,119,66,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T10:00:00,78,97,36.6,113,85,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T11:00:00,69,96,36.5,108,67,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T12:00:00,88,97,36.6,121,80,NORMAL,No prototype threshold breach detected,0,False
+P055,2026-11-02T13:00:00,89,96,36.1,104,70,NORMAL,No prototype threshold breach detected,0,False
+P056,2026-11-01T09:00:00,101,91,36.7,128,81,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-01T11:00:00,87,90,37.0,164,92,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-01T12:00:00,104,96,37.8,133,97,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T13:00:00,87,92,37.0,157,95,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T14:00:00,106,97,36.8,145,102,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T16:00:00,87,92,37.5,142,103,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T17:00:00,108,96,37.1,141,99,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T18:00:00,101,95,37.4,135,90,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T19:00:00,116,92,37.6,165,105,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-01T20:00:00,113,90,36.9,128,87,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-01T21:00:00,96,90,37.4,135,102,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-01T22:00:00,114,96,36.7,156,81,REVIEW,Observation flagged for review,1,True
+P056,2026-11-01T23:00:00,113,95,38.5,160,95,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T00:00:00,114,97,36.7,134,83,REVIEW,Observation flagged for review,1,True
+P056,2026-11-02T01:00:00,107,91,36.9,143,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T02:00:00,95,94,37.6,162,86,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T03:00:00,85,92,37.3,129,87,REVIEW,Observation flagged for review,1,True
+P056,2026-11-02T04:00:00,116,91,38.3,126,89,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T05:00:00,92,96,37.2,131,90,NORMAL,No prototype threshold breach detected,0,False
+P056,2026-11-02T06:00:00,94,90,36.7,155,94,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T07:00:00,102,90,37.2,127,100,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T08:00:00,113,95,38.4,161,84,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T09:00:00,98,90,38.1,143,90,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T10:00:00,88,91,37.6,163,92,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T11:00:00,90,96,37.0,140,104,REVIEW,Observation flagged for review,1,True
+P056,2026-11-02T12:00:00,110,91,36.5,138,85,HIGHER_CONCERN,Higher-priority observation review,2,True
+P056,2026-11-02T13:00:00,109,96,37.1,134,83,REVIEW,Observation flagged for review,1,True
+P057,2026-11-01T08:00:00,79,99,37.1,123,85,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T09:00:00,79,100,36.3,121,63,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T10:00:00,83,100,36.4,114,72,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T11:00:00,90,98,36.8,113,62,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T12:00:00,87,98,36.9,113,80,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T13:00:00,87,96,36.2,110,74,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T14:00:00,74,97,37.3,116,80,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T15:00:00,93,96,36.5,113,62,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T16:00:00,90,98,36.3,104,81,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T17:00:00,79,97,36.8,109,78,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T18:00:00,63,100,36.2,101,76,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T19:00:00,66,100,36.7,103,74,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T20:00:00,76,98,36.4,102,84,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T21:00:00,92,96,36.2,121,74,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T22:00:00,71,97,37.2,101,62,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-01T23:00:00,86,98,36.5,123,74,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T00:00:00,88,100,37.2,110,85,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T01:00:00,71,97,36.3,123,79,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T03:00:00,85,96,36.1,120,75,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T04:00:00,89,99,37.2,130,83,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T05:00:00,91,98,36.9,119,71,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T06:00:00,85,98,36.2,104,60,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T07:00:00,72,96,37.2,122,66,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T08:00:00,61,97,36.7,104,80,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T09:00:00,75,99,37.2,127,85,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T10:00:00,94,97,36.2,124,74,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T11:00:00,69,99,36.6,103,65,NORMAL,No prototype threshold breach detected,0,False
+P057,2026-11-02T13:00:00,88,100,36.4,109,78,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T08:00:00,85,96,36.5,103,80,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T09:00:00,87,99,37.2,123,78,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T10:00:00,95,98,36.1,112,75,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T11:00:00,92,100,37.0,129,81,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T12:00:00,91,97,37.0,116,60,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T13:00:00,87,100,36.5,102,68,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T14:00:00,86,99,36.3,119,80,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T15:00:00,82,99,37.0,100,65,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T16:00:00,78,97,36.7,114,67,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T17:00:00,92,97,36.9,121,70,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T18:00:00,89,97,37.2,123,82,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T19:00:00,84,99,37.2,121,80,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T20:00:00,83,99,37.1,127,65,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T21:00:00,73,98,37.0,102,81,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T22:00:00,90,97,36.3,105,79,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-01T23:00:00,91,96,37.1,130,75,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T00:00:00,79,97,36.4,101,60,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T01:00:00,82,98,36.6,105,65,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T02:00:00,92,96,37.1,110,73,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T03:00:00,67,100,36.4,117,67,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T04:00:00,91,98,37.4,125,71,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T05:00:00,62,100,36.4,104,82,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T06:00:00,92,100,37.0,122,61,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T07:00:00,88,99,37.4,124,63,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T08:00:00,66,100,36.9,127,63,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T10:00:00,67,97,37.3,105,83,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T11:00:00,78,99,37.1,115,83,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T12:00:00,66,97,36.9,110,64,NORMAL,No prototype threshold breach detected,0,False
+P058,2026-11-02T13:00:00,67,97,36.7,113,84,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T08:00:00,60,97,37.2,115,70,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T09:00:00,78,100,36.3,108,71,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T10:00:00,86,98,36.9,107,64,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T11:00:00,93,99,37.1,104,85,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T12:00:00,87,99,37.3,128,74,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T13:00:00,93,98,37.3,114,64,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T14:00:00,60,100,37.3,102,70,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T15:00:00,80,99,37.4,105,73,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T16:00:00,63,99,37.1,121,80,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T17:00:00,69,100,36.2,120,82,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T18:00:00,93,98,36.6,128,81,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T20:00:00,60,98,37.3,119,64,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T21:00:00,85,99,36.9,128,77,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T22:00:00,88,98,37.3,125,80,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-01T23:00:00,85,97,37.2,102,61,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T00:00:00,94,98,36.6,123,83,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T01:00:00,68,100,37.4,109,66,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T02:00:00,65,100,36.8,116,70,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T03:00:00,70,96,36.1,125,77,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T04:00:00,76,97,37.2,109,83,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T05:00:00,87,100,36.2,101,71,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T06:00:00,76,100,36.6,101,84,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T07:00:00,67,99,36.5,123,60,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T09:00:00,94,100,36.4,109,69,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T10:00:00,68,99,36.8,107,63,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T11:00:00,80,100,36.9,126,84,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T12:00:00,83,99,36.2,122,73,NORMAL,No prototype threshold breach detected,0,False
+P059,2026-11-02T13:00:00,86,96,36.2,113,64,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T08:00:00,100,95,36.9,133,91,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T09:00:00,103,97,37.1,143,94,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T10:00:00,95,96,37.1,137,84,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T11:00:00,101,99,37.8,120,74,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T13:00:00,102,98,36.4,123,84,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T14:00:00,100,94,37.4,145,81,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T15:00:00,77,98,37.6,117,73,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T16:00:00,93,98,36.7,143,74,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T17:00:00,77,96,36.7,133,79,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T19:00:00,96,94,37.7,129,79,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T20:00:00,83,95,37.5,141,70,REVIEW,Observation flagged for review,1,True
+P060,2026-11-01T21:00:00,77,98,36.8,112,83,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T22:00:00,100,98,36.7,138,80,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-01T23:00:00,94,97,37.5,118,94,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T00:00:00,78,98,37.2,138,91,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T01:00:00,98,95,37.6,130,72,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T02:00:00,96,97,36.6,135,80,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T03:00:00,104,94,37.7,138,93,REVIEW,Observation flagged for review,1,True
+P060,2026-11-02T04:00:00,87,99,36.3,120,92,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T05:00:00,71,98,37.2,129,87,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T06:00:00,77,99,37.1,122,89,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T07:00:00,104,98,37.4,143,76,REVIEW,Observation flagged for review,1,True
+P060,2026-11-02T08:00:00,100,98,37.6,117,91,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T09:00:00,104,95,37.7,127,95,REVIEW,Observation flagged for review,1,True
+P060,2026-11-02T10:00:00,83,95,37.5,138,72,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T11:00:00,104,98,36.7,112,85,REVIEW,Observation flagged for review,1,True
+P060,2026-11-02T12:00:00,71,96,36.9,136,70,NORMAL,No prototype threshold breach detected,0,False
+P060,2026-11-02T13:00:00,103,96,36.8,115,73,REVIEW,Observation flagged for review,1,True
