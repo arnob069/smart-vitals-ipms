@@ -1,4 +1,4 @@
-# Dashboard checks — 10 and 11 November 2026
+# Dashboard checks — 10, 11 and 13 November 2026
 
 ## Scope
 
@@ -40,7 +40,25 @@ with no connecting line.
 | Select P001 and SpO2 | History table showed seven stored readings | Pass |
 | Display scatter chart | Separate points appeared without a connecting line | Pass |
 | Handle mixed timestamp formats | Additional points appeared after the conversion update | Visual check supports the fix |
-| Verify each of the seven points individually | Several readings are close together and points overlap at the displayed scale | Not yet individually verified |
+| Verify each of the seven points individually | Several readings are close together and points overlap at the displayed scale | Not individually verified on this date |
+
+## Chart data check — 13 November 2026
+
+The dashboard was reopened, and P001's SpO2 chart was selected. The chart's
+data-table view showed seven rows. Their values matched the seven SpO2
+values in the patient history table: 87, 96, 96, 98, 100, 99 and 96.
+
+The chart data table displayed timestamps to the second. It did not display
+the fractional seconds shown for some readings in the patient history table.
+
+| Check | Observed | Outcome |
+|---|---|---|
+| Compare chart data with P001 history | All seven SpO2 values and timestamps to the displayed second matched the history table | Pass for this test case |
+| Inspect overlapping points | The four readings from 10 November appeared close together on the chart | Overlap remains a visual limitation |
+
+This check confirms that the seven values reached the chart data table for
+this test case. It does not prove that every point can be distinguished
+visually at the displayed scale or establish full chart accuracy.
 
 ## Screenshot evidence
 
@@ -50,6 +68,7 @@ with no connecting line.
 - [CL001 dashboard and P002 alerts](results/dashboard_cl001_2026-11-10.png)
 - [Initial P001 scatter chart before timestamp fix](results/dashboard_p001_spo2_scatter_2026-11-11.png)
 - [P001 scatter chart after timestamp fix](results/dashboard_p001_spo2_fixed_2026-11-11.png)
+- [P001 SpO2 chart data table with seven readings](results/dashboard_p001_spo2_chart_data_2026-11-13.png)
 
 The screenshots show synthetic data and do not contain Authorization headers.
 
@@ -58,9 +77,10 @@ The screenshots show synthetic data and do not contain Authorization headers.
 The 10 November line chart connected two readings across a seven-day gap.
 That line must not be interpreted as measurements throughout the interval.
 
-The updated scatter chart avoids that connecting line. The 11 November
-screenshot shows additional points after the timestamp fix, but it does not
-individually verify all seven readings because some points overlap.
+The updated scatter chart avoids that connecting line. The 13 November
+chart data-table check confirms seven values for the P001 SpO2 test case,
+but closely timed readings overlap visually. The data-table display did
+not show fractional seconds.
 
 Automatic refresh, full chart accuracy, dashboard error cases, alert
 acknowledgement, configurable thresholds and notification delivery remain
@@ -78,3 +98,7 @@ On 11 November, Codex inspected the saved dashboard code and screenshots,
 identified the mixed timestamp conversion issue, suggested the updated code,
 and drafted the additional record. I entered and saved the code, reran the
 dashboard, checked the result and saved the new screenshots.
+
+On 13 November, Codex guided the chart data-table check, compared the
+screenshots and drafted this update. I ran the application, selected the
+patient and vital sign, opened the chart data table and saved the screenshot.
