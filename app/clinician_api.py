@@ -97,6 +97,44 @@ def list_my_alerts(
         connection.close()
 
 
+@router.post("/alerts/{event_id}/acknowledge")
+def acknowledge_alert(
+    event_id: str,
+    clinician_id: str = Depends(authenticate_clinician),
+):
+    """Mark an accessible alert as acknowledged."""
+    connection = get_connection()
+
+    try:
+        with connection:
+            result = connection.execute(
+                """
+                UPDATE alerts
+                SET status = 'acknowledged'
+                WHERE event_id = ?
+                  AND clinician_id = ?
+                  AND EXISTS (
+                      SELECT 1
+                      FROM readings AS r
+                      JOIN patients AS p ON p.patient_id = r.patient_id
+                      WHERE r.event_id = alerts.event_id
+                        AND p.clinician_id = ?
+                  )
+                """,
+                (event_id, clinician_id, clinician_id),
+            )
+
+            if result.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Alert not found")
+
+        return {
+            "event_id": event_id,
+            "status": "acknowledged",
+        }
+    finally:
+        connection.close()
+
+
 @router.get("/patients/{patient_id}/history")
 def patient_history(
     patient_id: str,

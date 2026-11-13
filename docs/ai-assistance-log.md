@@ -1,9 +1,14 @@
-# AI assistance log — draft
+# AI assistance log
 
-This log is for transparent disclosure and should be completed according to the university's instructions and tutor guidance. Explain the student's own review, testing, changes and understanding.
+This log records how AI tools have supported the Smart Vitals project and what I have done myself. I will keep it updated and follow my university's guidance on declaring AI assistance.
 
-| Date | Assistance | Student's own work / validation | Evidence |
+| Date | AI assistance | My own work and validation | Evidence |
 |---|---|---|---|
-| 2026-11-05 | Assistant reviewed six teaching resources, proposed architecture, drafted 21-day plan and generated a first-day environment check | **Not yet confirmed** — student to examine files, run scripts, and discuss design choices | `docs/21-day-roadmap.md`, `scripts/day1_check.py`, design draft |
+| 2026-11-05 | The assistant reviewed teaching resources, suggested an architecture, drafted a 21-day plan and generated an initial environment-check script. | I set up and worked in the project environment. In subsequent development, I created and saved project files, ran commands and scripts, checked outputs and discussed the design and next steps with the assistant. | `docs/21-day-roadmap.md`, `scripts/day1_check.py`, design draft and project development records |
+| 2026-11-13 | Codex inspected the assessment brief, project generators, data files and existing test records. It drafted the data card and updated the requirements-to-evidence matrix. | I provided the project handover and agreed to update the matrix. Codex saved the data card and matrix directly in the project. I will review and update them as the project progresses. | `data/DATA_CARD.md`, `docs/requirements-test-matrix.md` |
 
-Do **not** claim AI-generated work is unaided or hide AI use. The assessment brief warns about inappropriate AI use and third-party completion; clarify the allowed level with your tutor and retain your own testing/evaluation records.
+## Further records
+
+Individual test records in `docs/` describe additional AI assistance alongside the code entry, testing, screenshots and checks I carried out. I will add further entries here as needed and ensure my final declaration accurately describes how I used AI and what I did myself.
+
+The assessment brief warns about inappropriate AI use and third-party completion. If I am unsure about the permitted level of assistance or how to declare it, I will ask my tutor.

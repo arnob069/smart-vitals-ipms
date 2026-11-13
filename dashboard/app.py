@@ -25,7 +25,7 @@ def api_request(method, path, clinician_id, password, payload=None):
         return None, "Clinician ID or password was not accepted."
 
     if response.status_code == 404:
-        return None, "The requested patient could not be found."
+        return None, "The requested patient or alert could not be found."
 
     if response.status_code != 200:
         return None, f"The API returned HTTP {response.status_code}."
@@ -80,6 +80,7 @@ with st.sidebar:
 
     if st.button("Sign out"):
         st.session_state.credentials = None
+        st.session_state.pop("acknowledgement_message", None)
         st.rerun()
 
     st.caption("Demonstration only. Do not use real patient data.")
@@ -108,10 +109,51 @@ right.metric("Open alerts", sum(a["status"] == "open" for a in alerts))
 
 st.subheader("Alerts")
 
+if "acknowledgement_message" in st.session_state:
+    st.success(st.session_state.pop("acknowledgement_message"))
+
 if alerts:
     st.dataframe(pd.DataFrame(alerts), hide_index=True, width="stretch")
 else:
     st.info("No alerts are available for this clinician.")
+
+open_alerts = [alert for alert in alerts if alert["status"] == "open"]
+
+if open_alerts:
+    st.caption(
+        "Acknowledging an alert marks it as seen. It does not record treatment."
+    )
+
+    alert_options = {
+        alert["event_id"]: alert
+        for alert in open_alerts
+    }
+
+    selected_alert = st.selectbox(
+        "Select an open alert",
+        options=list(alert_options),
+        format_func=lambda event_id: (
+            f"{alert_options[event_id]['patient_id']} — {event_id}"
+        ),
+    )
+
+    if st.button("Acknowledge alert"):
+        _, error = api_request(
+            "POST",
+            f"/clinician/alerts/{selected_alert}/acknowledge",
+            clinician_id,
+            password,
+        )
+
+        if error:
+            st.error(error)
+        else:
+            st.session_state.acknowledgement_message = (
+                f"Alert {selected_alert} was acknowledged."
+            )
+            st.rerun()
+else:
+    st.info("There are no open alerts to acknowledge.")
 
 st.subheader("Patient history")
 
