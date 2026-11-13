@@ -8,12 +8,14 @@ import streamlit as st
 API_URL = "http://127.0.0.1:8000"
 
 
-def api_get(path, clinician_id, password):
+def api_request(method, path, clinician_id, password, payload=None):
     """Request data from the local API using clinician credentials."""
     try:
-        response = requests.get(
+        response = requests.request(
+            method,
             f"{API_URL}{path}",
             auth=(clinician_id, password),
+            json=payload,
             timeout=10,
         )
     except requests.RequestException:
@@ -32,6 +34,11 @@ def api_get(path, clinician_id, password):
         return response.json(), None
     except ValueError:
         return None, "The API returned an unreadable response."
+
+
+def api_get(path, clinician_id, password):
+    """Read data from the local API."""
+    return api_request("GET", path, clinician_id, password)
 
 
 st.set_page_config(page_title="Smart Vitals", layout="wide")
@@ -114,6 +121,65 @@ if not patients:
 
 patient_ids = [patient["patient_id"] for patient in patients]
 selected_patient = st.selectbox("Select a patient", patient_ids)
+
+threshold_path = f"/clinician/patients/{selected_patient}/thresholds"
+threshold_data, threshold_error = api_get(
+    threshold_path,
+    clinician_id,
+    password,
+)
+
+st.subheader("SpO2 alert threshold")
+st.caption(
+    "Synthetic-data demonstration only. A new reading below the saved "
+    "minimum creates an alert. Model Critical alerts remain active."
+)
+
+if threshold_error:
+    st.error(threshold_error)
+else:
+    current_threshold = threshold_data["spo2_min"]
+
+    if current_threshold is None:
+        st.info(f"No SpO2 minimum is configured for {selected_patient}.")
+    else:
+        st.write(
+            f"Current SpO2 minimum for {selected_patient}: "
+            f"**{current_threshold:g}%**"
+        )
+
+    with st.form(f"threshold_form_{selected_patient}"):
+        new_threshold = st.number_input(
+            "Minimum SpO2 (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=float(current_threshold) if current_threshold is not None else None,
+            step=1.0,
+            format="%.1f",
+            placeholder="Enter a test threshold",
+            key=f"threshold_input_{selected_patient}",
+        )
+        save_threshold = st.form_submit_button("Save threshold")
+
+    if save_threshold:
+        if new_threshold is None:
+            st.error("Enter a threshold before saving.")
+        else:
+            _, error = api_request(
+                "PUT",
+                threshold_path,
+                clinician_id,
+                password,
+                {"spo2_min": new_threshold},
+            )
+
+            if error:
+                st.error(error)
+            else:
+                st.success(
+                    f"Saved the SpO2 minimum for {selected_patient}: "
+                    f"{new_threshold:g}%."
+                )
 
 history_data, history_error = api_get(
     f"/clinician/patients/{selected_patient}/history",

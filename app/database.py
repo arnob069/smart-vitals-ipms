@@ -74,6 +74,23 @@ def initialize_database():
                     FOREIGN KEY (event_id) REFERENCES readings(event_id)
                 )
             """)
+
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS patient_thresholds (
+                    patient_id TEXT PRIMARY KEY,
+                    spo2_min REAL NOT NULL CHECK (spo2_min BETWEEN 0 AND 100),
+                    FOREIGN KEY (patient_id) REFERENCES patients(patient_id)
+                )
+            """)
+
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS threshold_alert_details (
+                    event_id TEXT PRIMARY KEY,
+                    spo2_min_at_alert REAL NOT NULL
+                        CHECK (spo2_min_at_alert BETWEEN 0 AND 100),
+                    FOREIGN KEY (event_id) REFERENCES alerts(event_id)
+                )
+            """)
     finally:
         connection.close()
 

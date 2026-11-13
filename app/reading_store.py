@@ -17,7 +17,7 @@ def get_patient(patient_id):
 
 
 def save_reading(reading):
-    """Save a reading and, if Critical, its alert in one transaction."""
+    """Save a reading and any required alert in one transaction."""
     connection = get_connection()
 
     try:
@@ -58,7 +58,21 @@ def save_reading(reading):
                 reading,
             )
 
-            if reading["prediction"] == "Critical":
+            threshold = connection.execute(
+                """
+                SELECT spo2_min
+                FROM patient_thresholds
+                WHERE patient_id = ?
+                """,
+                (reading["patient_id"],),
+            ).fetchone()
+
+            threshold_breached = (
+                threshold is not None
+                and reading["spo2"] < threshold["spo2_min"]
+            )
+
+            if reading["prediction"] == "Critical" or threshold_breached:
                 patient = connection.execute(
                     "SELECT clinician_id FROM patients WHERE patient_id = ?",
                     (reading["patient_id"],),
@@ -79,5 +93,16 @@ def save_reading(reading):
                         "open",
                     ),
                 )
+
+                if threshold_breached:
+                    connection.execute(
+                        """
+                        INSERT INTO threshold_alert_details (
+                            event_id, spo2_min_at_alert
+                        )
+                        VALUES (?, ?)
+                        """,
+                        (reading["event_id"], threshold["spo2_min"]),
+                    )
     finally:
         connection.close()
