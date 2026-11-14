@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from urllib.error import HTTPError, URLError
 
@@ -24,6 +25,23 @@ def sample_reading(event_id="TEST-EVENT"):
         "temperature": 37.2,
         "glucose": None,
     }
+
+
+class FakeResponse:
+    """Small simulated HTTP response for testing the feed."""
+
+    def __init__(self, status, body):
+        self.status = status
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        return False
+
+    def read(self):
+        return self.body
 
 
 def test_connection_failure_keeps_reading(queue, monkeypatch):
@@ -80,3 +98,74 @@ def test_queue_survives_reopening(queue):
         ).fetchone()
 
     assert row[0] == "TEST-EVENT"
+
+
+def test_confirmed_identical_retry_removes_reading(queue, monkeypatch):
+    feed.queue_reading(sample_reading())
+
+    body = json.dumps(
+        {
+            "event_id": "TEST-EVENT",
+            "stored": True,
+            "already_stored": True,
+        }
+    ).encode("utf-8")
+
+    monkeypatch.setattr(
+        feed,
+        "urlopen",
+        lambda request, timeout: FakeResponse(200, body),
+    )
+
+    feed.retry_pending()
+
+    assert feed.pending_count() == 0
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {
+            "event_id": "OTHER-EVENT",
+            "stored": True,
+            "already_stored": True,
+        },
+        {
+            "event_id": "TEST-EVENT",
+            "stored": True,
+        },
+        {
+            "event_id": "TEST-EVENT",
+            "stored": False,
+            "already_stored": True,
+        },
+    ],
+)
+def test_unconfirmed_retry_stays_queued(queue, monkeypatch, body):
+    feed.queue_reading(sample_reading())
+
+    response_body = json.dumps(body).encode("utf-8")
+
+    monkeypatch.setattr(
+        feed,
+        "urlopen",
+        lambda request, timeout: FakeResponse(200, response_body),
+    )
+
+    feed.retry_pending()
+
+    assert feed.pending_count() == 1
+
+
+def test_unreadable_retry_response_stays_queued(queue, monkeypatch):
+    feed.queue_reading(sample_reading())
+
+    monkeypatch.setattr(
+        feed,
+        "urlopen",
+        lambda request, timeout: FakeResponse(200, b"not-json"),
+    )
+
+    feed.retry_pending()
+
+    assert feed.pending_count() == 1

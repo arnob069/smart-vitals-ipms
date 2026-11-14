@@ -80,7 +80,7 @@ def queue_reading(reading):
 
 
 def send_reading(reading):
-    """Send one reading and return the HTTP status."""
+    """Send a reading and verify any already-stored confirmation."""
     request = Request(
         API_URL,
         data=json.dumps(reading).encode("utf-8"),
@@ -89,11 +89,27 @@ def send_reading(reading):
     )
 
     with urlopen(request, timeout=10) as response:
-        return response.status
+        if response.status != 200:
+            return response.status
+
+        try:
+            body = json.loads(response.read().decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            return None
+
+        if (
+            isinstance(body, dict)
+            and body.get("event_id") == reading["event_id"]
+            and body.get("stored") is True
+            and body.get("already_stored") is True
+        ):
+            return 200
+
+        return None
 
 
 def retry_pending():
-    """Try queued readings once, retaining any without a confirmed 201."""
+    """Try queued readings once, retaining unconfirmed events."""
     with sqlite3.connect(QUEUE_FILE) as connection:
         rows = connection.execute(
             "SELECT event_id, payload FROM pending_readings ORDER BY rowid"
@@ -105,15 +121,22 @@ def retry_pending():
         try:
             status = send_reading(reading)
 
-            if status == 201:
+            if status in (200, 201):
                 with sqlite3.connect(QUEUE_FILE) as connection:
                     connection.execute(
                         "DELETE FROM pending_readings WHERE event_id = ?",
                         (event_id,),
                     )
-                print(f"{event_id}: HTTP 201; removed from queue")
+
+                if status == 201:
+                    print(f"{event_id}: HTTP 201; removed from queue")
+                else:
+                    print(
+                        f"{event_id}: already stored and confirmed; "
+                        "removed from queue"
+                    )
             else:
-                print(f"{event_id}: HTTP {status}; kept in queue")
+                print(f"{event_id}: unconfirmed response; kept in queue")
 
         except HTTPError as error:
             print(f"{event_id}: HTTP {error.code}; kept in queue")

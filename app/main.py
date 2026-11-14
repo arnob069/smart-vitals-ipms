@@ -8,10 +8,11 @@ from typing import Annotated
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
 from app.clinician_api import router as clinician_router
-from app.database import initialize_database
+from app.database import get_connection, initialize_database
 from app.reading_store import get_patient, save_reading
 
 
@@ -95,6 +96,52 @@ def classify_reading(reading: VitalReading):
     return str(model.predict(input_data)[0])
 
 
+def find_matching_stored_reading(reading: IncomingReading):
+    """Return the stored prediction only when all submitted fields match."""
+    connection = get_connection()
+
+    try:
+        stored = connection.execute(
+            """
+            SELECT patient_id, timestamp, heart_rate, spo2, systolic_bp,
+                   diastolic_bp, temperature, glucose, prediction
+            FROM readings
+            WHERE event_id = ?
+            """,
+            (reading.event_id,),
+        ).fetchone()
+    finally:
+        connection.close()
+
+    if stored is None:
+        return None
+
+    try:
+        stored_time = datetime.fromisoformat(stored["timestamp"])
+
+        if stored_time.tzinfo is None or stored_time.utcoffset() is None:
+            return None
+
+        stored_time = stored_time.astimezone(timezone.utc)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+    submitted_time = reading.timestamp.astimezone(timezone.utc)
+
+    matches = (
+        stored["patient_id"] == reading.patient_id
+        and stored_time == submitted_time
+        and stored["heart_rate"] == reading.heart_rate
+        and stored["spo2"] == reading.spo2
+        and stored["systolic_bp"] == reading.systolic_bp
+        and stored["diastolic_bp"] == reading.diastolic_bp
+        and stored["temperature"] == reading.temperature
+        and stored["glucose"] == reading.glucose
+    )
+
+    return stored["prediction"] if matches else None
+
+
 @app.get("/health")
 def health_check():
     return {
@@ -175,9 +222,24 @@ def receive_reading(reading: IncomingReading):
             "SQLITE_CONSTRAINT_PRIMARYKEY",
             "SQLITE_CONSTRAINT_UNIQUE",
         }:
+            stored_prediction = find_matching_stored_reading(reading)
+
+            if stored_prediction is not None:
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        "event_id": reading.event_id,
+                        "patient_id": reading.patient_id,
+                        "prediction": stored_prediction,
+                        "stored": True,
+                        "already_stored": True,
+                        "message": "An identical reading was already stored.",
+                    },
+                )
+
             raise HTTPException(
                 status_code=409,
-                detail="A reading with this event ID already exists",
+                detail="A different reading with this event ID already exists",
             ) from error
 
         raise HTTPException(
