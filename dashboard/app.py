@@ -91,6 +91,9 @@ patients_data, patients_error = api_get(
 alerts_data, alerts_error = api_get(
     "/clinician/alerts", clinician_id, password
 )
+quality_data, quality_error = api_get(
+    "/clinician/data-quality", clinician_id, password
+)
 
 if patients_error:
     st.error(patients_error)
@@ -106,6 +109,36 @@ alerts = alerts_data["alerts"]
 left, right = st.columns(2)
 left.metric("Assigned patients", len(patients))
 right.metric("Open alerts", sum(a["status"] == "open" for a in alerts))
+
+st.subheader("Data-quality issues")
+st.caption(
+    "These readings need review. Some may not have been assessed by "
+    "the model. This section does not replace clinical alerts."
+)
+
+if quality_error:
+    st.error(
+        "Data-quality issues could not be loaded. "
+        f"Do not assume there are none. {quality_error}"
+    )
+else:
+    issues = quality_data["issues"]
+
+    if issues:
+        st.warning(
+            f"{len(issues)} data-quality issue(s) need review "
+            "for your assigned patients."
+        )
+        st.dataframe(
+            pd.DataFrame(issues),
+            hide_index=True,
+            width="stretch",
+        )
+    else:
+        st.info(
+            "No data-quality issues are currently listed "
+            "for your assigned patients."
+        )
 
 st.subheader("Alerts")
 

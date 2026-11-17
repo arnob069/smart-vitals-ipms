@@ -1,4 +1,4 @@
-"""Send synthetic readings and retain unsent events in a local queue."""
+"""Send synthetic readings and retain events that need retry or review."""
 
 import argparse
 import csv
@@ -24,15 +24,40 @@ PATIENT_LIMIT = 3
 ROUNDS = 2
 INTERVAL_SECONDS = 5
 
+GENERIC_REVIEW_REASON = "HTTP 422: reading rejected"
+
+# Only recognised field names may be included in the review reason.
+READING_FIELDS = {
+    "event_id",
+    "patient_id",
+    "timestamp",
+    "heart_rate",
+    "spo2",
+    "systolic_bp",
+    "diastolic_bp",
+    "temperature",
+    "glucose",
+}
+
 
 def initialize_queue():
-    """Create the local queue if it does not exist."""
+    """Create the queue and review tables if they do not exist."""
     with sqlite3.connect(QUEUE_FILE) as connection:
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS pending_readings (
                 event_id TEXT PRIMARY KEY,
                 payload TEXT NOT NULL
+            )
+            """
+        )
+
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS review_readings (
+                event_id TEXT PRIMARY KEY,
+                payload TEXT NOT NULL,
+                reason TEXT NOT NULL
             )
             """
         )
@@ -108,8 +133,101 @@ def send_reading(reading):
         return None
 
 
+def validation_reason(error):
+    """Summarise recognised 422 responses without copying reading values."""
+    try:
+        raw_body = error.read(8193)
+
+        if not raw_body or len(raw_body) > 8192:
+            return GENERIC_REVIEW_REASON
+
+        body = json.loads(raw_body.decode("utf-8"))
+    except (AttributeError, OSError, UnicodeDecodeError, ValueError):
+        return GENERIC_REVIEW_REASON
+
+    if not isinstance(body, dict):
+        return GENERIC_REVIEW_REASON
+
+    detail = body.get("detail")
+
+    if detail == "Glucose is required for a diabetic patient":
+        return "HTTP 422: glucose is required for a diabetic patient"
+
+    if not isinstance(detail, list):
+        return GENERIC_REVIEW_REASON
+
+    missing_fields = set()
+
+    for item in detail:
+        if not isinstance(item, dict) or item.get("type") != "missing":
+            continue
+
+        location = item.get("loc")
+
+        if (
+            isinstance(location, list)
+            and len(location) == 2
+            and location[0] == "body"
+            and isinstance(location[1], str)
+            and location[1] in READING_FIELDS
+        ):
+            missing_fields.add(location[1])
+
+    if missing_fields:
+        fields = ", ".join(sorted(missing_fields))
+        return f"HTTP 422: missing required field(s): {fields}"
+
+    return GENERIC_REVIEW_REASON
+
+
+def move_to_review(event_id, reason):
+    """Move a pending event and its payload to review in one transaction."""
+    with sqlite3.connect(QUEUE_FILE) as connection:
+        result = connection.execute(
+            """
+            INSERT INTO review_readings (event_id, payload, reason)
+            SELECT event_id, payload, ?
+            FROM pending_readings
+            WHERE event_id = ?
+            """,
+            (reason, event_id),
+        )
+
+        if result.rowcount != 1:
+            raise ValueError("Pending event could not be moved to review")
+
+        connection.execute(
+            "DELETE FROM pending_readings WHERE event_id = ?",
+            (event_id,),
+        )
+
+
+def requeue_review(event_id):
+    """Move one review item back to pending without changing its payload."""
+    with sqlite3.connect(QUEUE_FILE) as connection:
+        result = connection.execute(
+            """
+            INSERT INTO pending_readings (event_id, payload)
+            SELECT event_id, payload
+            FROM review_readings
+            WHERE event_id = ?
+            """,
+            (event_id,),
+        )
+
+        if result.rowcount == 0:
+            return False
+
+        connection.execute(
+            "DELETE FROM review_readings WHERE event_id = ?",
+            (event_id,),
+        )
+
+    return True
+
+
 def retry_pending():
-    """Try queued readings once, retaining unconfirmed events."""
+    """Try queued readings once and preserve events needing attention."""
     with sqlite3.connect(QUEUE_FILE) as connection:
         rows = connection.execute(
             "SELECT event_id, payload FROM pending_readings ORDER BY rowid"
@@ -139,7 +257,19 @@ def retry_pending():
                 print(f"{event_id}: unconfirmed response; kept in queue")
 
         except HTTPError as error:
-            print(f"{event_id}: HTTP {error.code}; kept in queue")
+            if error.code == 422:
+                reason = validation_reason(error)
+
+                try:
+                    move_to_review(event_id, reason)
+                    print(f"{event_id}: {reason}; moved to review")
+                except (sqlite3.Error, ValueError) as move_error:
+                    print(
+                        f"{event_id}: could not move to review; "
+                        f"kept in queue ({move_error})"
+                    )
+            else:
+                print(f"{event_id}: HTTP {error.code}; kept in queue")
 
         except (URLError, TimeoutError, OSError) as error:
             print(f"{event_id}: connection error; kept in queue ({error})")
@@ -152,21 +282,91 @@ def pending_count():
         ).fetchone()[0]
 
 
+def review_count():
+    with sqlite3.connect(QUEUE_FILE) as connection:
+        return connection.execute(
+            "SELECT COUNT(*) FROM review_readings"
+        ).fetchone()[0]
+
+
+def show_review_items():
+    """Show synthetic events awaiting operator review."""
+    with sqlite3.connect(QUEUE_FILE) as connection:
+        rows = connection.execute(
+            """
+            SELECT event_id, payload, reason
+            FROM review_readings
+            ORDER BY rowid
+            """
+        ).fetchall()
+
+    if not rows:
+        print("No readings are awaiting review.")
+        return
+
+    for event_id, payload, reason in rows:
+        print(f"\nEvent ID: {event_id}")
+        print(f"Reason: {reason}")
+        print(f"Payload: {payload}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Synthetic timed feed")
-    parser.add_argument(
+
+    mode = parser.add_mutually_exclusive_group()
+
+    mode.add_argument(
         "--retry-only",
         action="store_true",
         help="Retry queued readings without generating new ones",
     )
-    args = parser.parse_args()
 
+    mode.add_argument(
+        "--review-only",
+        action="store_true",
+        help="Show synthetic readings awaiting operator review",
+    )
+
+    mode.add_argument(
+        "--requeue",
+        metavar="EVENT_ID",
+        help="Move one review event back to pending without sending it",
+    )
+
+    args = parser.parse_args()
     initialize_queue()
+
+    if args.review_only:
+        show_review_items()
+        return
+
+    if args.requeue is not None:
+        try:
+            moved = requeue_review(args.requeue)
+        except sqlite3.IntegrityError:
+            print(
+                f"{args.requeue}: could not requeue because the event ID "
+                "already exists in pending; review item preserved"
+            )
+            return
+
+        if moved:
+            print(
+                f"{args.requeue}: moved from review to pending; "
+                "not sent yet"
+            )
+        else:
+            print(f"{args.requeue}: review item not found")
+
+        print(f"Readings still queued: {pending_count()}")
+        print(f"Readings awaiting review: {review_count()}")
+        return
 
     if args.retry_only:
         print(f"Retrying {pending_count()} queued reading(s).")
         retry_pending()
         print(f"Readings still queued: {pending_count()}")
+        print(f"Readings awaiting review: {review_count()}")
         return
 
     patients = load_patients()
@@ -174,6 +374,7 @@ def main():
 
     print(f"Starting feed for {len(patients)} synthetic patients.")
     print(f"Already queued: {pending_count()}")
+    print(f"Awaiting review: {review_count()}")
 
     for round_number in range(1, ROUNDS + 1):
         print(f"\nRound {round_number} of {ROUNDS}")
@@ -190,6 +391,7 @@ def main():
             time.sleep(INTERVAL_SECONDS)
 
     print(f"\nFinished. Readings still queued: {pending_count()}")
+    print(f"Readings awaiting review: {review_count()}")
 
 
 if __name__ == "__main__":

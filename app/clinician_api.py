@@ -1,8 +1,12 @@
+import json
+import sqlite3
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.auth import authenticate_clinician
 from app.database import get_connection
+import simulator.live_feed as feed
 
 
 router = APIRouter(prefix="/clinician", tags=["Clinician"])
@@ -133,6 +137,75 @@ def acknowledge_alert(
         }
     finally:
         connection.close()
+
+
+@router.get("/data-quality")
+def list_data_quality_issues(
+    clinician_id: str = Depends(authenticate_clinician),
+):
+    """Return review items for the clinician's currently assigned patients."""
+    connection = get_connection()
+
+    try:
+        rows = connection.execute(
+            "SELECT patient_id FROM patients WHERE clinician_id = ?",
+            (clinician_id,),
+        ).fetchall()
+
+        assigned_patients = {row["patient_id"] for row in rows}
+    finally:
+        connection.close()
+
+    try:
+        # Read-only mode prevents a missing database from being created
+        # and incorrectly reported as an empty review list.
+        queue_uri = feed.QUEUE_FILE.resolve().as_uri() + "?mode=ro"
+
+        with sqlite3.connect(queue_uri, uri=True) as queue_connection:
+            review_rows = queue_connection.execute(
+                """
+                SELECT event_id, payload, reason
+                FROM review_readings
+                ORDER BY rowid
+                """
+            ).fetchall()
+
+        issues = []
+
+        for event_id, payload_text, reason in review_rows:
+            payload = json.loads(payload_text)
+
+            if not isinstance(payload, dict):
+                raise ValueError("Review payload is not an object")
+
+            patient_id = payload.get("patient_id")
+
+            # Items without a usable assigned patient remain available
+            # to the feed operator, not in a clinician's list.
+            if not isinstance(patient_id, str):
+                continue
+
+            if patient_id not in assigned_patients:
+                continue
+
+            timestamp = payload.get("timestamp")
+
+            issues.append(
+                {
+                    "event_id": event_id,
+                    "patient_id": patient_id,
+                    "timestamp": timestamp if isinstance(timestamp, str) else None,
+                    "reason": reason,
+                }
+            )
+
+        return {"issues": issues}
+
+    except (sqlite3.Error, OSError, ValueError, TypeError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Data-quality review list is unavailable",
+        ) from error
 
 
 @router.get("/patients/{patient_id}/history")
