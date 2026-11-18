@@ -1,8 +1,6 @@
-"""Planned API behaviour for selected incomplete synthetic readings.
+"""API tests for selected incomplete synthetic readings."""
 
-These tests use a temporary database. The intended behaviour has not yet
-been implemented, so the tests are expected to fail initially.
-"""
+import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,7 +10,7 @@ import app.main as main
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch):
+def client(tmp_path, monkeypatch, ingestion_headers):
     """Create an isolated database with one synthetic patient."""
     monkeypatch.setattr(
         database,
@@ -46,7 +44,7 @@ def client(tmp_path, monkeypatch):
 
     monkeypatch.setattr(main, "classify_reading", model_must_not_run)
 
-    with TestClient(main.app) as test_client:
+    with TestClient(main.app, headers=ingestion_headers) as test_client:
         yield test_client
 
 
@@ -97,7 +95,6 @@ def test_incomplete_reading_has_separate_rule_assessment(
 
     response = client.post("/readings", json=incomplete_reading(spo2))
 
-    # Proposed response for a newly stored incomplete event.
     assert response.status_code == 201
 
     body = response.json()
@@ -111,3 +108,76 @@ def test_incomplete_reading_has_separate_rule_assessment(
 
     # A rule-based assessment must not be presented as a model prediction.
     assert "prediction" not in body
+
+
+@pytest.mark.parametrize(
+    ("first_has_null", "retry_has_null"),
+    [
+        (False, True),
+        (True, False),
+    ],
+)
+def test_missing_and_null_vital_are_equivalent_on_retry(
+    client, first_has_null, retry_has_null
+):
+    """Accept equivalent retries while rejecting a changed measurement."""
+    set_threshold(90)
+
+    original = incomplete_reading(85)
+
+    if first_has_null:
+        original["heart_rate"] = None
+
+    retry = incomplete_reading(85)
+
+    if retry_has_null:
+        retry["heart_rate"] = None
+
+    first_response = client.post("/readings", json=original)
+    retry_response = client.post("/readings", json=retry)
+
+    assert first_response.status_code == 201
+    assert retry_response.status_code == 200
+    assert retry_response.json()["stored"] is True
+    assert retry_response.json()["already_stored"] is True
+
+    # Changing an actual measurement must still produce a conflict.
+    changed_retry = dict(retry)
+    changed_retry["spo2"] = 86
+
+    conflict_response = client.post("/readings", json=changed_retry)
+    assert conflict_response.status_code == 409
+
+    connection = database.get_connection()
+
+    try:
+        event_count = connection.execute(
+            "SELECT COUNT(*) FROM incomplete_readings"
+        ).fetchone()[0]
+
+        alert_count = connection.execute(
+            "SELECT COUNT(*) FROM incomplete_rule_alerts"
+        ).fetchone()[0]
+
+        stored_row = connection.execute(
+            """
+            SELECT payload_json
+            FROM incomplete_readings
+            WHERE event_id = ?
+            """,
+            ("INCOMPLETE-TEST-001",),
+        ).fetchone()
+    finally:
+        connection.close()
+
+    assert event_count == 1
+    assert alert_count == 1
+
+    # The first validated payload remains stored as submitted.
+    stored_payload = json.loads(stored_row["payload_json"])
+
+    if first_has_null:
+        assert "heart_rate" in stored_payload
+        assert stored_payload["heart_rate"] is None
+    else:
+        assert "heart_rate" not in stored_payload

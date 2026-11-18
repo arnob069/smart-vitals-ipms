@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from contextlib import closing
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -161,7 +162,7 @@ def list_data_quality_issues(
         # and incorrectly reported as an empty review list.
         queue_uri = feed.QUEUE_FILE.resolve().as_uri() + "?mode=ro"
 
-        with sqlite3.connect(queue_uri, uri=True) as queue_connection:
+        with closing(sqlite3.connect(queue_uri, uri=True)) as queue_connection:
             review_rows = queue_connection.execute(
                 """
                 SELECT event_id, payload, reason
@@ -206,6 +207,37 @@ def list_data_quality_issues(
             status_code=503,
             detail="Data-quality review list is unavailable",
         ) from error
+
+
+@router.post("/incomplete-events/{event_id:path}/acknowledge")
+def acknowledge_incomplete_alert(
+    event_id: str,
+    clinician_id: str = Depends(authenticate_clinician),
+):
+    """Mark a rule-based alert as seen by the current assignee."""
+    connection = get_connection()
+    try:
+        with connection:
+            result = connection.execute(
+                """
+                UPDATE incomplete_rule_alerts
+                SET status = 'acknowledged'
+                WHERE event_id = ?
+                  AND EXISTS (
+                      SELECT 1
+                      FROM incomplete_readings AS i
+                      JOIN patients AS p ON p.patient_id = i.patient_id
+                      WHERE i.event_id = incomplete_rule_alerts.event_id
+                        AND p.clinician_id = ?
+                  )
+                """,
+                (event_id, clinician_id),
+            )
+            if result.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Alert not found")
+        return {"event_id": event_id, "status": "acknowledged"}
+    finally:
+        connection.close()
 
 
 @router.get("/incomplete-events")

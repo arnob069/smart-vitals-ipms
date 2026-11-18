@@ -1,6 +1,5 @@
 """Storage for selected incomplete synthetic readings.
 
-This module is not yet connected to the API or dashboard.
 The caller must validate the event and normalise its timestamp before
 calling this function.
 """
@@ -9,6 +8,28 @@ import json
 
 from app.database import get_connection
 from app.spo2_check import check_spo2_threshold
+
+
+OPTIONAL_VITALS = (
+    "heart_rate",
+    "spo2",
+    "systolic_bp",
+    "diastolic_bp",
+    "temperature",
+    "glucose",
+)
+
+
+def equivalent_payloads(stored_json, submitted):
+    """Compare validated readings, treating missing vital fields as null."""
+    stored = json.loads(stored_json)
+    current = dict(submitted)
+
+    for field in OPTIONAL_VITALS:
+        stored.setdefault(field, None)
+        current.setdefault(field, None)
+
+    return stored == current
 
 
 class EventConflictError(Exception):
@@ -28,7 +49,7 @@ def save_incomplete_reading(payload, missing_fields, received_at):
     patient_id = payload["patient_id"]
     timestamp = payload["timestamp"]
 
-    # Stable JSON lets the function compare identical retry payloads.
+    # Preserve the validated payload as received.
     payload_json = json.dumps(
         payload,
         sort_keys=True,
@@ -69,7 +90,10 @@ def save_incomplete_reading(payload, missing_fields, received_at):
 
             if existing is not None:
                 if (
-                    existing["payload_json"] != payload_json
+                    not equivalent_payloads(
+                        existing["payload_json"],
+                        payload,
+                    )
                     or existing["missing_fields_json"] != missing_fields_json
                 ):
                     raise EventConflictError(

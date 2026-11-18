@@ -6,7 +6,7 @@ import app.main as main
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch):
+def client(tmp_path, monkeypatch, ingestion_headers):
     """Use an isolated database for retry tests."""
     monkeypatch.setattr(
         database,
@@ -39,7 +39,7 @@ def client(tmp_path, monkeypatch):
     # Fix the prediction so the tests focus on retry behaviour.
     monkeypatch.setattr(main, "classify_reading", lambda reading: "Critical")
 
-    with TestClient(main.app) as test_client:
+    with TestClient(main.app, headers=ingestion_headers) as test_client:
         yield test_client
 
 
@@ -158,3 +158,26 @@ def test_equivalent_timezone_retry_is_confirmed(client, reading):
     assert first.status_code == 201
     assert retry.status_code == 200
     assert retry.json()["already_stored"] is True
+def test_ingestion_routes_require_configured_key(client, reading, monkeypatch):
+    key = client.headers["X-Ingestion-Key"]
+    prediction = {
+        **{field: reading[field] for field in (
+            "heart_rate", "spo2", "systolic_bp", "diastolic_bp", "temperature", "glucose"
+        )},
+        "diabetic": 0,
+        "risk_group": "Low",
+    }
+
+    for route, payload in (("/readings", reading), ("/predict", prediction)):
+        client.headers.pop("X-Ingestion-Key", None)
+        assert client.post(route, json=payload).status_code == 401
+        client.headers["X-Ingestion-Key"] = "invalid-test-key"
+        assert client.post(route, json=payload).status_code == 401
+        client.headers["X-Ingestion-Key"] = key
+        with monkeypatch.context() as config:
+            config.delenv("SMART_VITALS_INGESTION_KEY")
+            assert client.post(route, json=payload).status_code == 503
+
+    assert client.get("/health").status_code == 200
+    assert client.post("/predict", json=prediction).status_code == 200
+    assert client.post("/readings", json=reading).status_code == 201

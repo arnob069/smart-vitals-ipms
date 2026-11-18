@@ -159,3 +159,15 @@ def test_reassignment_shows_existing_rule_alert_to_new_clinician(client):
 
     assert previous_clinician.status_code == 200
     assert previous_clinician.json()["events"] == []
+def test_only_current_assignee_can_acknowledge_rule_alert(client):
+    path = "/clinician/incomplete-events/INCOMPLETE-ACCESS-001/acknowledge"
+    assigned = ("CL003", "temporary-test-password-3")
+    other = ("CL001", "temporary-test-password-1")
+
+    assert client.post(path).status_code == 401
+    assert client.post(path, auth=other).status_code == 404
+    assert client.post(path, auth=assigned).json()["status"] == "acknowledged"
+    assert client.post(path, auth=assigned).status_code == 200
+
+    events = client.get("/clinician/incomplete-events", auth=assigned).json()["events"]
+    assert events[0]["rule_alert_status"] == "acknowledged"

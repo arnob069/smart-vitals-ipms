@@ -3,10 +3,12 @@
 import argparse
 import csv
 import json
+import os
 import random
 import sqlite3
 import time
 import uuid
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -42,7 +44,7 @@ READING_FIELDS = {
 
 def initialize_queue():
     """Create the queue and review tables if they do not exist."""
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS pending_readings (
@@ -97,7 +99,7 @@ def make_reading(patient, rng):
 
 def queue_reading(reading):
     """Save a reading locally before attempting to send it."""
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         connection.execute(
             "INSERT INTO pending_readings (event_id, payload) VALUES (?, ?)",
             (reading["event_id"], json.dumps(reading)),
@@ -106,10 +108,15 @@ def queue_reading(reading):
 
 def send_reading(reading):
     """Send a reading and verify any already-stored confirmation."""
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get("SMART_VITALS_INGESTION_KEY")
+    if key:
+        headers["X-Ingestion-Key"] = key
+
     request = Request(
         API_URL,
         data=json.dumps(reading).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers=headers,
         method="POST",
     )
 
@@ -157,9 +164,10 @@ def validation_reason(error):
         return GENERIC_REVIEW_REASON
 
     missing_fields = set()
+    invalid_fields = set()
 
     for item in detail:
-        if not isinstance(item, dict) or item.get("type") != "missing":
+        if not isinstance(item, dict):
             continue
 
         location = item.get("loc")
@@ -171,18 +179,30 @@ def validation_reason(error):
             and isinstance(location[1], str)
             and location[1] in READING_FIELDS
         ):
-            missing_fields.add(location[1])
+            if item.get("type") == "missing":
+                missing_fields.add(location[1])
+            elif item.get("type") in (
+                "greater_than", "greater_than_equal", "less_than",
+                "less_than_equal", "finite_number", "float_parsing", "float_type",
+                "datetime_parsing", "datetime_from_date_parsing",
+                "timezone_aware",
+            ):
+                invalid_fields.add(location[1])
 
     if missing_fields:
         fields = ", ".join(sorted(missing_fields))
         return f"HTTP 422: missing required field(s): {fields}"
+
+    if invalid_fields:
+        fields = ", ".join(sorted(invalid_fields))
+        return f"HTTP 422: invalid measurement or timestamp field(s): {fields}"
 
     return GENERIC_REVIEW_REASON
 
 
 def move_to_review(event_id, reason):
     """Move a pending event and its payload to review in one transaction."""
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         result = connection.execute(
             """
             INSERT INTO review_readings (event_id, payload, reason)
@@ -204,7 +224,7 @@ def move_to_review(event_id, reason):
 
 def requeue_review(event_id):
     """Move one review item back to pending without changing its payload."""
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         result = connection.execute(
             """
             INSERT INTO pending_readings (event_id, payload)
@@ -228,7 +248,7 @@ def requeue_review(event_id):
 
 def retry_pending():
     """Try queued readings once and preserve events needing attention."""
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         rows = connection.execute(
             "SELECT event_id, payload FROM pending_readings ORDER BY rowid"
         ).fetchall()
@@ -240,7 +260,7 @@ def retry_pending():
             status = send_reading(reading)
 
             if status in (200, 201):
-                with sqlite3.connect(QUEUE_FILE) as connection:
+                with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
                     connection.execute(
                         "DELETE FROM pending_readings WHERE event_id = ?",
                         (event_id,),
@@ -276,14 +296,14 @@ def retry_pending():
 
 
 def pending_count():
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         return connection.execute(
             "SELECT COUNT(*) FROM pending_readings"
         ).fetchone()[0]
 
 
 def review_count():
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         return connection.execute(
             "SELECT COUNT(*) FROM review_readings"
         ).fetchone()[0]
@@ -291,7 +311,7 @@ def review_count():
 
 def show_review_items():
     """Show synthetic events awaiting operator review."""
-    with sqlite3.connect(QUEUE_FILE) as connection:
+    with closing(sqlite3.connect(QUEUE_FILE)) as connection, connection:
         rows = connection.execute(
             """
             SELECT event_id, payload, reason
@@ -334,6 +354,10 @@ def main():
     )
 
     args = parser.parse_args()
+    if not (args.review_only or args.requeue is not None):
+        if not os.environ.get("SMART_VITALS_INGESTION_KEY"):
+            parser.error("Set SMART_VITALS_INGESTION_KEY before sending readings.")
+
     initialize_queue()
 
     if args.review_only:

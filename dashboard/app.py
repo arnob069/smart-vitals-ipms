@@ -1,11 +1,23 @@
 """Local demonstration dashboard for synthetic Smart Vitals data."""
 
+import os
+from urllib.parse import quote
+
 import pandas as pd
 import requests
 import streamlit as st
 
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.environ.get("SMART_VITALS_API_URL", "http://127.0.0.1:8000")
+
+
+def with_receipt_delay(events):
+    """Show upload delay alongside the original measurement timestamp."""
+    table = pd.DataFrame(events)
+    measured = pd.to_datetime(table["timestamp"], format="ISO8601", utc=True, errors="coerce")
+    received = pd.to_datetime(table["received_at"], format="ISO8601", utc=True, errors="coerce")
+    table["receipt_delay_seconds"] = (received - measured).dt.total_seconds().round(1)
+    return table
 
 
 def api_request(method, path, clinician_id, password, payload=None):
@@ -149,7 +161,10 @@ else:
 st.subheader("Stored incomplete events")
 st.caption(
     "These events have missing data and have not received a full-model "
-    "prediction. Any SpO2 alert shown here is a separate rule-based "
+    "prediction. Only SpO2 may be checked against a configured "
+    "demonstration threshold; other available vital signs are not assessed "
+    "by this check. An SpO2 result at or above the threshold does not "
+    "mean the event is safe. Any SpO2 alert is a separate rule-based "
     "demonstration alert."
 )
 
@@ -162,14 +177,15 @@ else:
     incomplete_events = incomplete_data["events"]
 
     if incomplete_events:
-        open_rule_alerts = sum(
-            event["rule_alert_status"] == "open"
+        open_rule_alerts = {
+            event["event_id"]: event["patient_id"]
             for event in incomplete_events
-        )
+            if event["rule_alert_status"] == "open"
+        }
 
         if open_rule_alerts:
             st.warning(
-                f"{open_rule_alerts} open rule-based SpO2 alert(s) "
+                f"{len(open_rule_alerts)} open rule-based SpO2 alert(s) "
                 "are listed for incomplete events."
             )
         else:
@@ -179,10 +195,31 @@ else:
             )
 
         st.dataframe(
-            pd.DataFrame(incomplete_events),
+            with_receipt_delay(incomplete_events),
             hide_index=True,
             width="stretch",
         )
+
+        if open_rule_alerts:
+            selected_rule_alert = st.selectbox(
+                "Select an open rule-based SpO2 alert",
+                options=list(open_rule_alerts),
+                format_func=lambda event_id: f"{open_rule_alerts[event_id]} - {event_id}",
+            )
+            if st.button("Acknowledge rule-based alert"):
+                _, error = api_request(
+                    "POST",
+                    f"/clinician/incomplete-events/{quote(selected_rule_alert, safe='')}/acknowledge",
+                    clinician_id,
+                    password,
+                )
+                if error:
+                    st.error(error)
+                else:
+                    st.session_state.acknowledgement_message = (
+                        f"Rule-based alert {selected_rule_alert} was acknowledged."
+                    )
+                    st.rerun()
     else:
         st.info(
             "No stored incomplete events are currently listed "
@@ -256,7 +293,8 @@ threshold_data, threshold_error = api_get(
 st.subheader("SpO2 alert threshold")
 st.caption(
     "Synthetic-data demonstration only. A new complete reading below "
-    "the saved minimum creates an alert. Model Critical alerts remain active."
+    "the saved minimum creates an alert. A stored incomplete event with "
+    "valid SpO2 can produce a separate rule alert. Model Critical alerts remain active."
 )
 
 if threshold_error:
@@ -320,7 +358,7 @@ readings = history_data["readings"]
 if not readings:
     st.info("No stored readings are available for this patient.")
 else:
-    history = pd.DataFrame(readings)
+    history = with_receipt_delay(readings)
     st.dataframe(history, hide_index=True, width="stretch")
 
     chart_data = history.copy()

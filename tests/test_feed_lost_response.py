@@ -8,7 +8,7 @@ import simulator.live_feed as feed
 
 
 def test_lost_response_retry_confirms_one_reading_and_alert(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, ingestion_headers
 ):
     """Simulate a stored reading whose first response is lost."""
     monkeypatch.setattr(
@@ -59,7 +59,7 @@ def test_lost_response_retry_confirms_one_reading_and_alert(
     feed.queue_reading(reading)
     responses = []
 
-    with TestClient(main.app) as client:
+    with TestClient(main.app, headers=ingestion_headers) as client:
 
         def simulate_delivery(payload):
             response = client.post("/readings", json=payload)

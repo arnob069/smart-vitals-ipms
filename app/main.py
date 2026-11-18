@@ -7,13 +7,14 @@ from typing import Annotated
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
 from app.clinician_api import router as clinician_router
 from app.database import get_connection, initialize_database
 from app.incomplete_store import EventConflictError, save_incomplete_reading
+from app.ingestion_auth import require_ingestion_key
 from app.reading_store import get_patient, save_reading
 
 
@@ -230,7 +231,7 @@ def health_check():
     }
 
 
-@app.post("/predict")
+@app.post("/predict", dependencies=[Depends(require_ingestion_key)])
 def predict_reading(reading: VitalReading):
     return {
         "prediction": classify_reading(reading),
@@ -238,7 +239,7 @@ def predict_reading(reading: VitalReading):
     }
 
 
-@app.post("/readings", status_code=201)
+@app.post("/readings", status_code=201, dependencies=[Depends(require_ingestion_key)])
 def receive_reading(reading: IncomingReading):
     # Capture receipt time once so validation and storage use the same time.
     received_at = datetime.now(timezone.utc)

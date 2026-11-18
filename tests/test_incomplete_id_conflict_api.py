@@ -8,7 +8,7 @@ from app.incomplete_store import save_incomplete_reading
 
 
 def test_complete_event_conflicting_with_incomplete_event_returns_409(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, ingestion_headers
 ):
     # Use a temporary database instead of the local application database.
     monkeypatch.setattr(
@@ -58,7 +58,7 @@ def test_complete_event_conflicting_with_incomplete_event_returns_409(
     # Fix the prediction so this test focuses on event-ID handling.
     monkeypatch.setattr(main, "classify_reading", lambda reading: "Normal")
 
-    with TestClient(main.app) as client:
+    with TestClient(main.app, headers=ingestion_headers) as client:
         response = client.post("/readings", json=complete)
 
     assert response.status_code == 409
