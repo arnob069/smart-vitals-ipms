@@ -31,8 +31,3 @@ A clinician dashboard, notification delivery, alert acknowledgement,
 configurable thresholds and broader end-to-end reliability checks also
 remain unfinished. Complete application security and clinical validity have
 not been established.
-
-## AI assistance
-
-Codex suggested the test command and drafted this record from the terminal
-output I provided. I ran the tests and checked the displayed results.

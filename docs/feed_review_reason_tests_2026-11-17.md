@@ -47,9 +47,3 @@ The SpO2 value was used for synthetic testing and is not clinical guidance.
 - The earlier unexplained disappearance of a live review item remains documented in `docs/feed_review_tests_2026-11-17.md`.
 - These checks provide partial evidence for R9, not proof that the requirement is complete.
 - The prototype uses synthetic data and is not clinically validated.
-
-## AI assistance
-
-Codex suggested the reason-handling approach and tests, supplied the replacement feed code and live-check commands, and drafted this record from the reported results.
-
-I saved the code and tests, ran the automated tests and live commands, checked the output, removed the deliberate test item and saved this record.

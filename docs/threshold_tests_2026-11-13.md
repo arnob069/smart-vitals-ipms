@@ -62,10 +62,3 @@ validated.
 
 The alert is stored and displayed in the local prototype. External
 notification delivery and alert acknowledgement remain unfinished.
-
-## AI assistance
-
-Codex suggested the implementation and tests, inspected the project files
-and test results, checked the saved synthetic alert record, and drafted
-this document. I entered and saved the code, ran the tests, operated the
-dashboard, submitted the synthetic reading and saved the screenshot.

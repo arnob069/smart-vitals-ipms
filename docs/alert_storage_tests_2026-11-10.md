@@ -36,7 +36,3 @@ The example was selected from the existing synthetic CSV. Its membership in mode
 ## Limitations
 
 Alert creation is partial evidence for R4 and R6. The current checks do not show that a clinician can view or receive an alert, that access is restricted to assigned patients, or that alert history and acknowledgement are available. Delayed-reading handling and broader R9 reliability remain unfinished. Normal and Warning cases were checked in temporary-database tests, not in this live API check.
-
-## AI assistance
-
-Codex reviewed the existing design, suggested the alert table, storage code, automated tests and manual checks, and drafted this record from the reported output. It supplied the initial future-dated test timestamp in error; I observed the 422 response and ran the corrected request. I entered the code, executed the tests and database queries, and checked the displayed results.

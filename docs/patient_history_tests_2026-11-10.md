@@ -28,7 +28,3 @@ Using the project database and Swagger UI:
 ## Limitations
 
 These checks are partial evidence for R5 and R6. They do not establish complete security or a finished dashboard. The policy for historical alerts when a patient is reassigned remains unresolved. The live screenshot showed part of the history and was not a full independent comparison of all stored rows. No real patient data was used.
-
-## AI assistance
-
-Codex suggested the history endpoint and tests, guided the manual checks and drafted this record from my reported results. I entered the code, ran the tests and checked the displayed responses.

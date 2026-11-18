@@ -86,19 +86,3 @@ Automatic refresh, full chart accuracy, dashboard error cases, alert
 acknowledgement, configurable thresholds and notification delivery remain
 untested or unfinished. The application is a local prototype and must use
 synthetic data only.
-
-## AI assistance
-
-Codex suggested the dashboard code and checks, prepared copies of the
-10 November screenshots, and drafted the original record from my screenshots
-and reported results. I entered the code, ran the application, performed the
-checks and reviewed the displayed results.
-
-On 11 November, Codex inspected the saved dashboard code and screenshots,
-identified the mixed timestamp conversion issue, suggested the updated code,
-and drafted the additional record. I entered and saved the code, reran the
-dashboard, checked the result and saved the new screenshots.
-
-On 13 November, Codex guided the chart data-table check, compared the
-screenshots and drafted this update. I ran the application, selected the
-patient and vital sign, opened the chart data table and saved the screenshot.

@@ -36,9 +36,3 @@ Screenshot: [P004 glucose retry reading in dashboard history](results/glucose_re
 - The Normal prediction and absence of an alert do not demonstrate clinical validity.
 - Patient-profile changes, broader retry policies and other reliability cases remain to be evaluated.
 - This provides partial evidence for R2 and R9, not proof that either requirement is complete.
-
-## AI assistance
-
-Codex suggested the test, supplied the commands, reviewed the dashboard screenshot and drafted this record from the reported results.
-
-I ran the commands, checked the API and database output, checked the dashboard history, and saved the screenshot and this record.

@@ -48,9 +48,3 @@ The SpO2 value was selected for synthetic testing and is not clinical guidance.
 - These results provide partial evidence for R9 and do not prove that missing readings are handled without missed alerts.
 - The unexplained disappearance of an earlier live review item remains recorded in `docs/feed_review_tests_2026-11-17.md`; this requeue test does not resolve it.
 - The prototype uses synthetic data and is not clinically validated.
-
-## AI assistance
-
-Codex suggested the requeue design and tests, supplied the replacement code and live-check commands, and drafted this record from the reported outputs.
-
-I updated and saved the code and tests, ran the automated and live checks, inspected the output, removed the deliberate test item, and saved this record.

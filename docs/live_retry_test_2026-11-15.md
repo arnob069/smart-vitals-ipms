@@ -63,9 +63,3 @@ Screenshot: [P001 live retry reading in dashboard history](results/live_retry_hi
 - A Normal prediction and no alert were observed for this reading; this is not evidence of clinical validity.
 - The broader retry, security and reliability limitations in the earlier test record still apply.
 - This is partial evidence for R2 and R9, not proof that either requirement is complete.
-
-## AI assistance
-
-Codex suggested the live test procedures, supplied the commands, reviewed the dashboard screenshot and drafted this record from the reported outputs.
-
-I ran the local API and commands, checked the responses, queue and database output, removed the deliberate queue test item, checked the dashboard history, and saved the screenshot and this record.

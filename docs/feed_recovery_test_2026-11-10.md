@@ -47,9 +47,3 @@ response after the server stored a reading was not tested end to end.
 
 The local queue and API are prototype components for synthetic data; the
 system has not been clinically validated.
-
-## AI assistance
-
-Codex suggested the queue implementation and tests, guided the outage and
-recovery checks, and drafted this record from my reported results. I entered
-the code, ran the commands and checked the displayed output.

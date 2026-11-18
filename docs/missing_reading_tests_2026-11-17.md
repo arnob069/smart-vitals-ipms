@@ -77,9 +77,3 @@ The API rejected the incomplete event before it was stored. No alert was created
 - A missing glucose value for a non-diabetic patient is not applicable in this prototype and must not automatically be treated as a sensor fault.
 - A missing-data reporting and follow-up policy still needs to be designed and tested.
 - These checks provide partial evidence for R9; they do not establish that missing readings are handled without missed alerts.
-
-## AI assistance
-
-Codex suggested the test cases, supplied the commands and drafted this record from the reported outputs.
-
-I ran the local API and commands, checked the responses, queue and database counts, removed the deliberate queue test item, and saved this record.

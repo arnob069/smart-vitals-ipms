@@ -23,7 +23,3 @@ A demonstration credential was exposed in a screenshot containing a Basic Author
 ## Limitations
 
 These checks provide partial evidence for R4, R5 and R6. A clinician dashboard and notification delivery, acknowledgement, broader history retrieval, and comprehensive security controls remain unfinished. The existing `/predict` and `/readings` routes are not protected by clinician authentication. No claim is made that the system is suitable for real patient data. The historical-alert policy after patient reassignment remains unresolved.
-
-## AI assistance
-
-Codex suggested the authentication and endpoint code, tests and manual checks, and drafted this record from the reported outputs. I entered the code, created demonstration accounts, ran the tests and checked the results. Codex also guided the password reset after the credential appeared in a screenshot.

@@ -67,9 +67,3 @@ The CL003 and CL001 screenshots below were captured before the wording update. F
 - The unexplained disappearance of an earlier review item remains documented in `docs/feed_review_tests_2026-11-17.md`.
 - These checks provide partial evidence for R5 and R9; they do not establish that either requirement is complete.
 - The prototype uses synthetic data and is not clinically validated.
-
-## AI assistance
-
-Codex suggested the endpoint, dashboard changes and tests, supplied replacement code and live-check commands, reviewed the screenshots, and drafted this record from the reported results.
-
-I created and saved the test files, replaced and saved the API and dashboard code, ran the tests and live checks, signed in as the demonstration clinicians, saved the screenshots, removed the deliberate review item and saved this record.

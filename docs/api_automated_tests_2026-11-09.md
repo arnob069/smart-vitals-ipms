@@ -50,7 +50,3 @@ The existing tests checked that the saved model returns a known label and handle
 ## Limitations
 
 The seven passing tests above are not the full project test suite. They do not establish complete ingestion, alerting, access control, history retrieval, dashboard functionality, or full R9 reliability.
-
-## AI assistance
-
-Codex suggested the test files and the identifier-validation fix. I created the files, updated the application code, ran the commands and checked the results. The initial identifier-test failures and subsequent passing results were observed in the terminal.

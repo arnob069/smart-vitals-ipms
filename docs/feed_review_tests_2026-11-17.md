@@ -66,9 +66,3 @@ The recheck showed that the second item persisted across separate commands and c
 - The disappearance of the first live test item remains unexplained.
 - This is partial evidence for R9, not proof that missing readings are handled without missed alerts.
 - These checks used synthetic data and do not establish clinical validity.
-
-## AI assistance
-
-Codex suggested the review-list design and tests, supplied the feed code and live-check commands, and drafted this record from the reported outputs.
-
-I created and saved the test file, replaced and saved the feed code, ran the tests and live commands, checked the displayed results and removed the second deliberate test item.

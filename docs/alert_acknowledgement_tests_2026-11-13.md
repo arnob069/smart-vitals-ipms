@@ -67,9 +67,3 @@ The screenshot shows the open-alert count of 1, the acknowledged alert, the rema
 - Patient-reassignment and historical-alert access policies remain unresolved.
 - Acknowledgement does not demonstrate external notification delivery.
 - The Starlette/httpx test warning remains unresolved.
-
-## AI assistance
-
-Codex inspected the existing alert code, suggested the acknowledgement tests, API and dashboard changes, guided the manual check, and drafted this record from the observed results.
-
-I created and saved the test file, replaced and saved the API and dashboard code, ran the tests, operated the dashboard, acknowledged the synthetic alert, checked the displayed result and saved the screenshot.

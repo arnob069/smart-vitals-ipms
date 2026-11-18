@@ -33,8 +33,3 @@ Clinician-specific patient, alert and history endpoints have been tested,
 but complete application security has not been established. The policy for
 historical alerts after patient reassignment remains unresolved. The model
 and system use synthetic data and have not been clinically validated.
-
-## AI assistance
-
-Codex suggested the test command and drafted this record from the terminal
-output I provided. I ran the tests and checked the displayed results.

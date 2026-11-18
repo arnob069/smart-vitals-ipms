@@ -63,9 +63,3 @@ The warning concerns Starlette TestClient's deprecated use of `httpx`. It remain
 - Broader retry limits, queue monitoring, delayed-reading policy and long-term reliability remain unfinished.
 - The `/readings` endpoint remains unprotected. This local synthetic-data prototype is not suitable for real patient data.
 - These results provide partial evidence for R2 and R9; they do not demonstrate completion of either requirement.
-
-## AI assistance
-
-Codex inspected the feed and API, suggested the retry approach and tests, supplied replacement code, helped identify that the earlier feed version was still saved after a test failure, and drafted this record from the reported results.
-
-I created and saved the test files, replaced and saved the API and feed code, ran the tests, reported the results and checked the output.

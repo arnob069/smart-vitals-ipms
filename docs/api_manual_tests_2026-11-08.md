@@ -90,15 +90,3 @@ The tests above do not verify the exact five-minute boundary. Policies and
 tests for delayed and missing readings, other anomalies, outages, and alert
 behaviour remain outstanding. The duplicate check does not establish
 complete alert deduplication. R9 remains unfinished.
-
-## AI assistance
-
-On 8 November, ChatGPT helped translate existing CSV rows into API requests,
-suggested validation checks, and drafted the original prediction-test record.
-I executed the tests and checked the responses in Swagger UI.
-
-On 9 November, Codex helped guide the server restart and database checks,
-suggested the future-timestamp validation code and test commands, and
-drafted this updated record from my reported results. I chose the
-five-minute prototype allowance, entered the code, ran the tests and checked
-the displayed results.

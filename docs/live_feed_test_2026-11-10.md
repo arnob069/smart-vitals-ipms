@@ -36,9 +36,3 @@ It does not establish continuous operation or completion of R2 or R9.
 
 The alert was verified in SQLite; this test did not independently verify
 notification delivery or the dashboard.
-
-## AI assistance
-
-Codex reviewed the existing generator, suggested the timed feed and database
-query, and drafted this record from the reported results. I entered the code,
-ran the feed and query, and checked the displayed output.
