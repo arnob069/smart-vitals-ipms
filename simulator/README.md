@@ -1,10 +1,9 @@
-# simulator/ (R2, R9)
+# Synthetic feed and data generation
 
-Your IoT-style sensor feed. Real hardware is not required: the brief allows readings to be simulated in software.
+From the repository root, `python -m simulator.live_feed` sends a finite set of rounds for a subset of profiles in `data/synthetic_patients.csv` to the local API. The feed stores pending readings and selected rejected events in a local SQLite queue and review list.
 
-Start from your Week 4 and Week 6 code:
-- one stream per patient, for example one reading a minute, with the five vital signs (glucose only for patients with diabetes) and each patient's risk group (R1)
-- problems built in on purpose, so you can test R9: dropouts, delayed readings, impossible values and duplicate messages
-- send readings to your API (Week 8), or publish them over MQTT (Week 6)
+- Retry pending readings with `python -m simulator.live_feed --retry-only`.
+- List review items with `python -m simulator.live_feed --review-only`.
+- Move one item back to pending with `python -m simulator.live_feed --requeue EVENT_ID`. Run retry separately to send it.
 
-Record how it works, and its limits, in `data/DATA_CARD.md`.
+The [data card](../data/DATA_CARD.md) describes the offline generation and fault scripts. The [missing-data policy](../docs/missing-data-policy.md) describes live handling and its limits.

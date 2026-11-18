@@ -1,3 +1,3 @@
-# models/
+# Saved model
 
-Saved models and their description files, written by the notebooks. GitHub refuses files over 100 MB and warns above 50 MB: keep big models out of the repository (add them to `.gitignore`) and say in the README how to rebuild them.
+`first_model.joblib` contains the Random Forest pipeline loaded by the API. `first_model.json` records the inputs, class labels and an example reading. The [completed notebook](../notebooks/Smart_Vitals_First_Model_Completed.ipynb) documents training and export. The [model comparison](../docs/results/model_comparison_2026-11-18.md) records the evaluation command, file hashes and package versions.

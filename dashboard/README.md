@@ -1,5 +1,5 @@
-# dashboard/ (R5, R8, R10)
+# Clinician dashboard
 
-The clinician-facing dashboard: log in, see only your own patients, view each patient's vital-sign trends and alerts, and set alert thresholds for a patient.
+`app.py` runs in Streamlit and uses the local FastAPI service on port 8000. Sign in with an assigned synthetic clinician account to view patient trends, acknowledge complete-reading alerts, review feed issues and stored incomplete events, or manage an SpO2 minimum.
 
-Your Week 5 charts are the starting point. A Python dashboard framework (for example Streamlit or Dash) talking to your API is a quick route; say in an ADR why you chose yours.
+See the [local setup](../README.md#run-the-local-prototype) and [dashboard test record](../docs/dashboard_tests_2026-11-10.md).

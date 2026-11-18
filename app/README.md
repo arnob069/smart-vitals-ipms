@@ -1,7 +1,5 @@
-# app/ (R4, R5, R6, R11)
+# FastAPI application
 
-From Week 8: your API. It receives each reading, classifies it with your saved model, stores readings and alerts for each patient, and raises an alert when a reading is Critical.
+`main.py` validates reading submissions and uses the saved model for complete readings. `reading_store.py` stores readings and alerts, while `incomplete_store.py` records selected incomplete events and their separate SpO2 assessments. `clinician_api.py` serves authenticated patient history, alerts, thresholds and data-quality views. `database.py` defines the SQLite schema.
 
-Notebook 01 already saved what the API needs:
-- `models/first_model.joblib`: the trained pipeline
-- `models/first_model.json`: the column names, the labels and one example reading
+The sensor routes use a shared ingestion key, while the clinician routes use individual demonstration accounts. See the [local setup](../README.md#run-the-local-prototype) and [missing-data policy](../docs/missing-data-policy.md).
