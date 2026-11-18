@@ -94,6 +94,9 @@ alerts_data, alerts_error = api_get(
 quality_data, quality_error = api_get(
     "/clinician/data-quality", clinician_id, password
 )
+incomplete_data, incomplete_error = api_get(
+    "/clinician/incomplete-events", clinician_id, password
+)
 
 if patients_error:
     st.error(patients_error)
@@ -108,12 +111,15 @@ alerts = alerts_data["alerts"]
 
 left, right = st.columns(2)
 left.metric("Assigned patients", len(patients))
-right.metric("Open alerts", sum(a["status"] == "open" for a in alerts))
+right.metric(
+    "Open complete-reading alerts",
+    sum(alert["status"] == "open" for alert in alerts),
+)
 
-st.subheader("Data-quality issues")
+st.subheader("Data-quality issues from the feed")
 st.caption(
-    "These readings need review. Some may not have been assessed by "
-    "the model. This section does not replace clinical alerts."
+    "These feed review items need attention. Some readings may not have "
+    "been assessed by the model. This section does not replace alerts."
 )
 
 if quality_error:
@@ -126,7 +132,7 @@ else:
 
     if issues:
         st.warning(
-            f"{len(issues)} data-quality issue(s) need review "
+            f"{len(issues)} feed data-quality issue(s) need review "
             "for your assigned patients."
         )
         st.dataframe(
@@ -136,11 +142,54 @@ else:
         )
     else:
         st.info(
-            "No data-quality issues are currently listed "
+            "No feed data-quality issues are currently listed "
             "for your assigned patients."
         )
 
-st.subheader("Alerts")
+st.subheader("Stored incomplete events")
+st.caption(
+    "These events have missing data and have not received a full-model "
+    "prediction. Any SpO2 alert shown here is a separate rule-based "
+    "demonstration alert."
+)
+
+if incomplete_error:
+    st.error(
+        "Stored incomplete events could not be loaded. "
+        f"Do not assume there are none. {incomplete_error}"
+    )
+else:
+    incomplete_events = incomplete_data["events"]
+
+    if incomplete_events:
+        open_rule_alerts = sum(
+            event["rule_alert_status"] == "open"
+            for event in incomplete_events
+        )
+
+        if open_rule_alerts:
+            st.warning(
+                f"{open_rule_alerts} open rule-based SpO2 alert(s) "
+                "are listed for incomplete events."
+            )
+        else:
+            st.info(
+                "No open rule-based SpO2 alerts are listed for these "
+                "incomplete events."
+            )
+
+        st.dataframe(
+            pd.DataFrame(incomplete_events),
+            hide_index=True,
+            width="stretch",
+        )
+    else:
+        st.info(
+            "No stored incomplete events are currently listed "
+            "for your assigned patients."
+        )
+
+st.subheader("Complete-reading alerts")
 
 if "acknowledgement_message" in st.session_state:
     st.success(st.session_state.pop("acknowledgement_message"))
@@ -148,7 +197,7 @@ if "acknowledgement_message" in st.session_state:
 if alerts:
     st.dataframe(pd.DataFrame(alerts), hide_index=True, width="stretch")
 else:
-    st.info("No alerts are available for this clinician.")
+    st.info("No complete-reading alerts are available for this clinician.")
 
 open_alerts = [alert for alert in alerts if alert["status"] == "open"]
 
@@ -163,10 +212,10 @@ if open_alerts:
     }
 
     selected_alert = st.selectbox(
-        "Select an open alert",
+        "Select an open complete-reading alert",
         options=list(alert_options),
         format_func=lambda event_id: (
-            f"{alert_options[event_id]['patient_id']} — {event_id}"
+            f"{alert_options[event_id]['patient_id']} - {event_id}"
         ),
     )
 
@@ -186,7 +235,7 @@ if open_alerts:
             )
             st.rerun()
 else:
-    st.info("There are no open alerts to acknowledge.")
+    st.info("There are no open complete-reading alerts to acknowledge.")
 
 st.subheader("Patient history")
 
@@ -206,8 +255,8 @@ threshold_data, threshold_error = api_get(
 
 st.subheader("SpO2 alert threshold")
 st.caption(
-    "Synthetic-data demonstration only. A new reading below the saved "
-    "minimum creates an alert. Model Critical alerts remain active."
+    "Synthetic-data demonstration only. A new complete reading below "
+    "the saved minimum creates an alert. Model Critical alerts remain active."
 )
 
 if threshold_error:

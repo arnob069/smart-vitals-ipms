@@ -13,6 +13,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstrai
 
 from app.clinician_api import router as clinician_router
 from app.database import get_connection, initialize_database
+from app.incomplete_store import EventConflictError, save_incomplete_reading
 from app.reading_store import get_patient, save_reading
 
 
@@ -49,6 +50,8 @@ app.include_router(clinician_router)
 
 
 class VitalReading(BaseModel):
+    """Complete set of values passed to the saved model."""
+
     diabetic: int = Field(ge=0, le=1)
     heart_rate: float = Field(gt=0)
     spo2: float = Field(ge=0, le=100)
@@ -67,17 +70,20 @@ ReadingIdentifier = Annotated[
 
 
 class IncomingReading(BaseModel):
+    """A synthetic event that may have missing vital-sign values."""
+
     # Reject unexpected fields and non-finite numbers.
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     event_id: ReadingIdentifier
     patient_id: ReadingIdentifier
     timestamp: AwareDatetime
-    heart_rate: float = Field(gt=0)
-    spo2: float = Field(ge=0, le=100)
-    systolic_bp: float = Field(gt=0)
-    diastolic_bp: float = Field(gt=0)
-    temperature: float
+
+    heart_rate: float | None = Field(default=None, gt=0)
+    spo2: float | None = Field(default=None, ge=0, le=100)
+    systolic_bp: float | None = Field(default=None, gt=0)
+    diastolic_bp: float | None = Field(default=None, gt=0)
+    temperature: float | None = None
     glucose: float | None = Field(default=None, gt=0)
 
 
@@ -142,6 +148,79 @@ def find_matching_stored_reading(reading: IncomingReading):
     return stored["prediction"] if matches else None
 
 
+def find_missing_fields(reading: IncomingReading, patient):
+    """Identify required values missing under the prototype's assumptions."""
+    required_vitals = (
+        "heart_rate",
+        "spo2",
+        "systolic_bp",
+        "diastolic_bp",
+        "temperature",
+    )
+
+    missing = [
+        field
+        for field in required_vitals
+        if getattr(reading, field) is None
+    ]
+
+    # Glucose is required for a diabetic patient in this prototype.
+    if patient["diabetic"] == 1 and reading.glucose is None:
+        missing.append("glucose")
+
+    return missing
+
+
+def store_incomplete_event(
+    reading: IncomingReading,
+    missing_fields,
+    measurement_time,
+    received_at,
+):
+    """Store an incomplete event without calling the model."""
+    # Preserve the submitted fields after API validation. Values are
+    # normalised, including the timestamp, to support consistent retries.
+    payload = reading.model_dump(mode="json", exclude_unset=True)
+    payload["timestamp"] = measurement_time.isoformat()
+
+    try:
+        result = save_incomplete_reading(
+            payload=payload,
+            missing_fields=missing_fields,
+            received_at=received_at.isoformat(),
+        )
+    except EventConflictError as error:
+        raise HTTPException(
+            status_code=409,
+            detail="Event ID already belongs to a different stored event",
+        ) from error
+    except (sqlite3.Error, ValueError, TypeError) as error:
+        # Do not report success if the event or its alert could not be saved.
+        raise HTTPException(
+            status_code=503,
+            detail="Incomplete event could not be stored",
+        ) from error
+
+    content = {
+        "event_id": reading.event_id,
+        "patient_id": reading.patient_id,
+        "reading_status": "incomplete",
+        "missing_fields": missing_fields,
+        "spo2_assessment": result["spo2_assessment"],
+        "rule_alert_created": result["rule_alert_created"],
+        "stored": True,
+        "already_stored": result["already_stored"],
+        "message": (
+            "Incomplete synthetic event stored without a model prediction."
+        ),
+    }
+
+    # The feed recognises an identical stored retry using this 200 response.
+    status_code = 200 if result["already_stored"] else 201
+
+    return JSONResponse(status_code=status_code, content=content)
+
+
 @app.get("/health")
 def health_check():
     return {
@@ -161,7 +240,7 @@ def predict_reading(reading: VitalReading):
 
 @app.post("/readings", status_code=201)
 def receive_reading(reading: IncomingReading):
-    # Capture the receipt time once so validation and storage use the same time.
+    # Capture receipt time once so validation and storage use the same time.
     received_at = datetime.now(timezone.utc)
     measurement_time = reading.timestamp.astimezone(timezone.utc)
 
@@ -179,20 +258,24 @@ def receive_reading(reading: IncomingReading):
             detail="Patient not found",
         )
 
-    # Glucose is required for diabetic patients in this prototype.
-    if patient["diabetic"] == 1 and reading.glucose is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Glucose is required for a diabetic patient",
-        )
-
+    # This remains a project assumption for synthetic patient profiles.
     if patient["diabetic"] == 0 and reading.glucose is not None:
         raise HTTPException(
             status_code=422,
             detail="Glucose must be null for a non-diabetic patient",
         )
 
-    # Patient characteristics come from the stored profile.
+    missing_fields = find_missing_fields(reading, patient)
+
+    if missing_fields:
+        return store_incomplete_event(
+            reading=reading,
+            missing_fields=missing_fields,
+            measurement_time=measurement_time,
+            received_at=received_at,
+        )
+
+    # Only complete events reach the saved model.
     model_reading = VitalReading(
         diabetic=patient["diabetic"],
         risk_group=patient["risk_group"],
@@ -218,7 +301,19 @@ def receive_reading(reading: IncomingReading):
     try:
         save_reading(record)
     except sqlite3.IntegrityError as error:
-        if error.sqlite_errorname in {
+        # The event ID is already used by an incomplete reading.
+        if (
+            getattr(error, "sqlite_errorname", None)
+            == "SQLITE_CONSTRAINT_TRIGGER"
+            and str(error)
+            == "Event ID already belongs to an incomplete reading"
+        ):
+            raise HTTPException(
+                status_code=409,
+                detail="Event ID already belongs to an incomplete reading",
+            ) from error
+
+        if getattr(error, "sqlite_errorname", None) in {
             "SQLITE_CONSTRAINT_PRIMARYKEY",
             "SQLITE_CONSTRAINT_UNIQUE",
         }:

@@ -208,6 +208,64 @@ def list_data_quality_issues(
         ) from error
 
 
+@router.get("/incomplete-events")
+def list_incomplete_events(
+    clinician_id: str = Depends(authenticate_clinician),
+):
+    """Return incomplete events for currently assigned patients."""
+    connection = get_connection()
+
+    try:
+        rows = connection.execute(
+            """
+            SELECT i.event_id, i.patient_id, i.timestamp, i.received_at,
+                   i.missing_fields_json, i.spo2_assessment,
+                   a.status AS rule_alert_status,
+                   a.spo2_value,
+                   a.spo2_min_at_alert
+            FROM incomplete_readings AS i
+            JOIN patients AS p ON p.patient_id = i.patient_id
+            LEFT JOIN incomplete_rule_alerts AS a
+                ON a.event_id = i.event_id
+            WHERE p.clinician_id = ?
+            ORDER BY i.received_at DESC, i.event_id
+            """,
+            (clinician_id,),
+        ).fetchall()
+
+        events = []
+
+        for row in rows:
+            missing_fields = json.loads(row["missing_fields_json"])
+
+            if not isinstance(missing_fields, list):
+                raise ValueError("Stored missing fields must be a list")
+
+            events.append(
+                {
+                    "event_id": row["event_id"],
+                    "patient_id": row["patient_id"],
+                    "timestamp": row["timestamp"],
+                    "received_at": row["received_at"],
+                    "missing_fields": missing_fields,
+                    "spo2_assessment": row["spo2_assessment"],
+                    "rule_alert_status": row["rule_alert_status"],
+                    "spo2_value": row["spo2_value"],
+                    "spo2_min_at_alert": row["spo2_min_at_alert"],
+                }
+            )
+
+        return {"events": events}
+
+    except (sqlite3.Error, ValueError, TypeError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Incomplete events are unavailable",
+        ) from error
+    finally:
+        connection.close()
+
+
 @router.get("/patients/{patient_id}/history")
 def patient_history(
     patient_id: str,
