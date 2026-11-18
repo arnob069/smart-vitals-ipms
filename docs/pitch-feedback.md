@@ -1,12 +1,3 @@
-# Pitch feedback (Week 7)
+# Week 7 pitch feedback
 
-## What I heard more than once
-- ...
-
-## Three actions
-1. ... (by dd/mm)
-2. ... (by dd/mm)
-3. ... (by dd/mm)
-
-## Decisions that changed
-- ADR 000x: ...
+The repository contains no recorded comments from the pitch. Add feedback from the original notes or tutor before attributing any actions or design decisions to it.

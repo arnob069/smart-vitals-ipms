@@ -1,15 +1,12 @@
-# Report outline (Output 5)
+# Technical report outline and evidence
 
-Start this now and add to it every week: each ADR, result and reflection has a place here. The headings follow the assessment brief; the brief's learning outcome for each part is in brackets. Use **Harvard referencing** throughout (`references.md`).
+Use the original assessment brief to confirm the required structure and length before submission. The links below identify evidence for the technical report. The [reference list](references.md) contains the external sources for the Harvard citations.
 
-1. **Introduction:** MedLink's problem, the aim of your IPMS, and its scope.
-2. **Critical evaluation of approaches (Output 1, LO1):** at least two approaches compared with evidence; your choice justified against the alternatives (`docs/approaches.md`).
-3. **Requirements, assumptions and data:** how you meet R1 to R11 (`requirements-checklist.md`); your assumptions (`assumptions.md`); your data and how labels were made (`DATA_CARD.md`).
-4. **System design and architecture (LO2):** the architecture diagram; edge/cloud split, APIs, containers; key decisions as ADRs (R11).
-5. **Implementation (Output 2, LO2):** ingestion pipeline, model, alerts, storage, access control, dashboard.
-6. **Testing and evaluation (Output 4):** test cases and screenshots (`test-plan.md`); model metrics (accuracy, precision, recall, F1, confusion matrix) on unseen patients; what the results mean.
-7. **Ethical, security, privacy, sustainability and societal implications (Output 3, LO3):** from your checklist, and how your design addresses each.
-8. **Limitations and critical reflection (LO4):** what works, what does not, what you would change, and what a real deployment would need.
-9. **References** (Harvard).
-
-**Appendices:** user guide (how to run it), extra test evidence, progress log.
+1. **Introduction.** Describe MedLink's monitoring scenario, the clinician's task and the synthetic-only scope. Explain that this is a local educational prototype.
+2. **Approach comparison.** Explain the baseline, Decision Tree and Random Forest, and why the forest was retained for this demonstration. Include Critical recall, macro F1 and the missed and extra classifications. [Comparison](../results/model_comparison_2026-11-18.md)
+3. **Requirements and data.** Summarise the source of patient profiles, the risk groups and rule-based labels. Explain that the saved Random Forest was fitted on 45 synthetic patients and that all 15 test patients were held out during fitting. The split may have influenced model selection. Present the scores as results from one synthetic patient-held-out evaluation. [Data card](../../data/DATA_CARD.md), [provenance audit](../results/model_comparison_2026-11-18.md#saved-model-training-provenance) and [requirements matrix](../requirements-test-matrix.md)
+4. **Architecture and implementation.** Trace the queued feed, FastAPI validation, local inference, SQLite storage and Streamlit dashboard. Explain the separate ingestion and clinician credentials. Use the local architecture diagram and state the deployment boundary. [Design](../design-plan.md)
+5. **Testing and evaluation.** Separate saved-model scores from software checks. Discuss the confusion matrix, the latest full suite and the fresh-database rehearsal. Include one example each of a complete alert, a stored incomplete event, and a feed review item. [First model](../results/first_model.md) and [demo evidence](../demo-rehearsal-2026-11-18.md)
+6. **Ethics, security, privacy, sustainability and societal impact.** Discuss missed alerts, clinician workload, access, inclusion and the costs that have yet to be measured. [Impact assessment](../ethics-security-checklist.md)
+7. **Limitations and reflection.** Explain what the tests cover and what remains open. Priorities include silent sensors, alert policy for delayed events, broader anomaly handling, auditing, encrypted transport and external delivery. [Missing-data policy](../missing-data-policy.md)
+8. **References and appendices.** Include cited sources, local setup and dated evidence relevant to claims. [References](references.md) and [setup](../../README.md#run-the-local-prototype)

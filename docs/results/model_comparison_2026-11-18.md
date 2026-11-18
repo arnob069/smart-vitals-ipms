@@ -48,12 +48,15 @@ The most-frequent baseline did not flag Normal readings, but it also missed all 
 
 These results support retaining the Random Forest for the current prototype, subject to the limitations below.
 
+## Saved-model training provenance
+
+A read-only audit verified that the 15 test patients were held out when the saved Random Forest was fitted. Reconstructing the notebook split from the fingerprinted dataset gave 45 training patients (1,350 readings) and 15 test patients (450 readings), with zero overlap. The notebook fits the imputer and forest on the training partition. The saved imputer medians matched that partition, and the saved bootstrap samples reproduced the node counts and class proportions at all 37,718 nodes across 200 trees using those training rows. The metadata example matched the first held-out row. The model and dataset fingerprints above matched the audited files.
+
 ## Limitations
 
 - This comparison used one patient-grouped holdout, not repeated evaluation.
 - The Decision Tree used one chosen depth and was not comprehensively tuned.
-- The saved Random Forest was evaluated on the notebook's recorded split. The dataset and model training provenance should be confirmed before describing this as an independent holdout.
-- Comparing models on this test set can inform the project discussion, but selecting or tuning a model using the same test set limits its value as a final unbiased evaluation.
+- The 15 test patients were excluded from fitting. Results from this split were available during project development and may have influenced model selection. Treat this as a patient-held-out evaluation on one synthetic split. A fresh patient group would be needed for an evaluation independent of that selection.
 - The labels were generated using synthetic rules rather than clinical ground truth.
 - The scores do not establish clinical validity or safety.
 - The comparison did not alter the saved model or dataset.

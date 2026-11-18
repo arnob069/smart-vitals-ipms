@@ -1,166 +1,238 @@
 # Missing-data policy for Smart Vitals
 
-**Status:** Proposed design for an educational prototype  
-**Date:** 17 November 2026  
+**Status:** Partially implemented and tested
+
+**Last updated:** 18 November 2026
+
 **Data:** Synthetic only
 
-## 1. Purpose
+## 1. Purpose and scope
 
-This document records the proposed approach for handling incomplete synthetic vital-sign readings in Smart Vitals.
+This document explains how the Smart Vitals prototype handles selected
+incomplete synthetic readings and identifies work that remains unfinished.
 
-The aim is to make missing information visible while considering whether other values in the same event can be checked separately.
+Smart Vitals is an educational prototype. It is not clinically validated
+and must not be used for real patient monitoring or clinical decisions.
 
-This policy is a design proposal. It does not mean that the proposed behaviour has been implemented or tested.
+A single available value being checked does not mean that the whole event
+has been assessed. Missing or unusual values can still represent important
+information that the prototype does not fully evaluate.
 
-Smart Vitals is not clinically validated and must not be used for real patient monitoring or clinical decisions.
+## 2. Historical behaviour
 
-## 2. Current behaviour and known gap
+On 17 November 2026, an earlier version of the API rejected a synthetic
+P001 reading that had no heart-rate field and had an SpO2 value of 85.
+The response was HTTP 422, and no reading or linked alert was stored.
 
-The `/readings` API currently requires heart rate, SpO2, systolic blood pressure, diastolic blood pressure and temperature. Glucose is required for a patient whose stored profile has the diabetes flag.
+That historical result is recorded in
+`docs/missing_reading_tests_2026-11-17.md`. It describes the behaviour
+at the time and should not be changed to imply that the earlier system
+behaved differently.
 
-In a local synthetic test on 17 November 2026, a reading for P001 had no heart-rate field and had an SpO2 value of 85. The API returned HTTP 422. No reading or linked alert was stored for that event.
+The implementation was subsequently changed to accept and separately
+store selected identifiable incomplete events.
 
-The SpO2 value was chosen for testing and is not clinical guidance.
+## 3. Current handling of incomplete events
 
-This demonstrates a gap: rejecting the whole event means the available SpO2 value was not assessed for an alert.
+For an event with a valid event ID, known patient ID and accepted timestamp,
+the API identifies missing required vital-sign values.
 
-Evidence: `docs/missing_reading_tests_2026-11-17.md`.
+Required values under the prototype's assumptions are:
 
-## 3. Current review workflow
+- Heart rate.
+- SpO2.
+- Systolic blood pressure.
+- Diastolic blood pressure.
+- Temperature.
+- Glucose for a patient whose stored profile has the diabetes flag.
 
-When the timed feed receives HTTP 422 for a queued event, it can move the event and its original payload to a local review list.
+Glucose is treated as not applicable when the stored profile does not have
+the diabetes flag. This is a prototype assumption, not general clinical
+guidance.
 
-The protected clinician endpoint and dashboard can show selected review items for currently assigned patients. These appear as data-quality issues, separate from model alerts.
+Selected incomplete events are stored separately from complete readings.
+The missing fields are recorded. The saved payload represents the validated
+event, with values and timestamp normalised by the API; it should not be
+described as a byte-for-byte copy of the original request.
 
-This workflow has limitations:
+An incomplete event does not receive a full-model prediction. Missing
+required sensor measurements are not silently filled in and presented
+as a complete assessment.
 
-- A direct API request rejected with HTTP 422 does not necessarily enter the feed review list.
-- A review item does not mean the incomplete reading was assessed for deterioration.
-- Events without a usable assigned patient need an operator workflow.
-- Requeueing does not correct the event.
-- A complete correction, resolution and audit workflow is unfinished.
-- An earlier live review item disappeared for an unknown reason. A later controlled recheck persisted across commands, but did not explain the earlier disappearance.
+The protected clinician endpoint and dashboard can show stored incomplete
+events for assigned patients. Access and display have been tested for
+selected cases; they have not been established for every possible case.
 
-Evidence:
+## 4. Separate SpO2 demonstration check
 
-- `docs/feed_review_tests_2026-11-17.md`
-- `docs/feed_requeue_tests_2026-11-17.md`
-- `docs/feed_review_reason_tests_2026-11-17.md`
-- `docs/data_quality_dashboard_tests_2026-11-17.md`
+When an incomplete event contains an accepted SpO2 value, the prototype
+can compare it with the patient's configured SpO2 minimum:
 
-## 4. Proposed policy for incomplete events
+- If the value is below the configured minimum, the system creates a
+  separate rule-based SpO2 alert.
+- If the value is equal to or above the minimum, this particular rule
+  does not create an alert.
+- If no minimum is configured, the assessment records that there is no
+  configured threshold.
+- If SpO2 is missing, the assessment records that SpO2 is missing.
 
-### 4.1 Preserve and identify the event
+The current assigned clinician can acknowledge an open rule-based alert from the dashboard. Acknowledgement marks the alert as seen. Repeating the action leaves the alert acknowledged.
 
-Where the system can accept an event for review, it should preserve the original payload and identify which required values are missing.
+The rule-based alert is separate from a model prediction. It does not assess
+the other available vital signs. An SpO2 value at or above the configured
+minimum does not mean the incomplete event is safe or fully assessed.
 
-The event should be clearly labelled **incomplete**. Missing values should not be silently replaced with invented measurements.
+The values used in tests, including SpO2 85 and a threshold of 90, are
+synthetic demonstration values. They are not clinical recommendations.
 
-The design must specify what happens when the event ID, patient ID or timestamp is missing or invalid. These cases cannot automatically be treated in the same way as a valid, identified patient event.
+## 5. Validation and unusual values
 
-### 4.2 Full-model classification
+The incoming-reading API checks selected data constraints, including
+identifiers, an aware timestamp, finite numbers and an SpO2 value within
+the accepted 0–100 range. Some other numeric fields must be greater than
+zero.
 
-An incomplete event should not receive a full-model classification under this policy.
+These checks are not a complete sensor-fault or clinical-plausibility
+assessment. For example, accepting a number does not prove that it is
+plausible or clinically safe. An unusual value alone does not prove that
+a sensor is faulty.
 
-The existing model pipeline can impute some missing values, including glucose for non-diabetic patients, but one reported example is not enough to establish that imputation of missing sensor measurements is reliable.
+The prototype should distinguish these concepts in its documentation:
 
-Any future use of imputation for missing required sensor values would need a separate justification and evaluation.
+- **Missing:** an expected value is absent or null.
+- **Malformed or rejected:** the value does not meet an API format or
+  validation constraint.
+- **Unusual:** a measurement may be unexpected but could still be meaningful.
+- **Suspected sensor fault:** a possible equipment or data problem that
+  requires investigation; it is not established by an unusual value alone.
 
-### 4.3 Separate checks on available values
+The existing batch fault-detection scripts are not evidence that the live
+API handles every anomalous reading safely. Broader anomaly handling
+remains unfinished.
 
-A value that is present may be checked separately if it passes the relevant format and validity checks.
+When the feed receives a selected validation error, such as an SpO2 value
+outside the API's 0 to 100 range, the review list names the invalid field
+without including the value in the reason. The event stays in review and
+does not reach the model. Values within the accepted range may still be
+unusual. Review is a signal for investigation and does not assess patient
+deterioration.
 
-For the first investigation, consider using a patient's configured SpO2 minimum as an explicitly labelled **synthetic demonstration rule**:
+## 6. Retries and event identity
 
-- If the present SpO2 value meets the documented rule, a separate rule-based alert could be created.
-- The missing-data issue would still be shown.
-- The rule-based alert must not be presented as a model prediction.
-- The event must not be described as fully assessed.
+Each accepted event has an event ID. For selected incomplete-event retries:
 
-The exact comparison, behaviour when no threshold is configured, storage design and handling of invalid values must be decided and tested before implementation.
+- An identical retry is recognised as already stored and does not create
+  a second event or alert.
+- An omitted optional vital field and that same field explicitly set to
+  `null` are treated as equivalent when comparing retries.
+- A changed measurement with the same event ID is treated as a conflict;
+  the existing stored event is not overwritten.
+- An event ID already used by a complete reading cannot also be used for
+  an incomplete event.
 
-Existing thresholds and test values in the prototype are not validated clinical thresholds. No clinical threshold is established by this document.
+The first validated payload remains stored. Equivalence for retry
+comparison does not rewrite that stored payload.
 
-### 4.4 Non-diabetic glucose
+Selected API tests cover omitted-to-null and null-to-omitted retries,
+a changed SpO2 conflict, and the resulting event and alert counts.
+These tests do not prove that every possible retry or conflict is handled.
 
-Under the current prototype assumption, glucose is not applicable for a patient whose stored profile does not have the diabetes flag. A null glucose value in this case must not automatically be treated as a sensor fault.
+## 7. Feed review and incomplete events
 
-This is a project assumption, not a general statement about clinical practice.
+The feed maintains a local queue for readings awaiting confirmation.
+Selected HTTP 422 responses can move an event to a separate local review
+list. The dashboard can show selected feed review items for assigned
+patients as data-quality issues.
 
-## 5. Anomalous and faulty values
+A direct API request rejected with HTTP 422 does not necessarily enter
+the feed review list. A review item does not by itself mean that a
+reading was assessed for deterioration. Requeueing an item does not
+correct it.
 
-A value can be unusual without proving that a sensor is faulty. The system should distinguish:
+The earlier disappearance of one live review item remains unexplained.
+A later controlled item persisted and was explicitly removed; that later
+check did not establish why the earlier item disappeared.
 
-- A missing value.
-- A malformed value or a value outside the accepted data format.
-- An unusual but potentially meaningful measurement.
-- A suspected sensor fault requiring review.
+An incomplete event accepted by the API is stored separately from feed
+review items. The current feed normally generates complete readings; it
+does not automatically generate incomplete readings for its regular run.
 
-The existing batch fault-detection scripts contain educational rules, but these are not evidence that the live API safely handles every anomalous value.
+On 18 November 2026, one incomplete synthetic event was manually placed
+in an isolated copy of the feed queue and sent to a local API. It appeared
+in the dashboard as an incomplete event with an open rule-based SpO2 alert.
+An identical queued retry was confirmed and removed without creating a
+second event or alert. This was one controlled demonstration, not proof
+of reliable handling for all feed or network failures.
 
-Validity ranges, units, assumptions and the treatment of uncertain values need to be justified and tested before they are used in the proposed workflow.
+## 8. Delayed readings, silent sensors and unresolved work
 
-## 6. Duplicates, delayed events and silent sensors
+The dashboard shows receipt time minus measurement time in seconds for accepted complete and incomplete events. Delay is visible alongside the original timestamp and does not change model or rule-alert decisions. The API still rejects timestamps more than five minutes in the future. A complete policy for delayed readings,
+including how old events affect alerts, remains unfinished.
 
-These cases require separate policies and tests:
+A silent sensor cannot be identified from an individual event that never
+arrives. Detecting an expected but absent event requires a separate
+monitoring policy, which is not demonstrated here.
 
-- **Identical duplicate:** check that a retry does not create another reading or alert.
-- **Conflicting duplicate:** preserve the evidence and identify the conflict rather than silently overwriting the original event.
-- **Delayed event:** record measurement and receipt times and define how an older event affects history and alerts.
-- **Silent sensor:** define when a missing expected event becomes a data-quality issue. A missing event cannot be detected from an individual incomplete request alone.
+Other outstanding work includes:
 
-Selected retry and duplicate cases have already been tested, but these results do not prove that all cases are handled correctly.
+- A complete operator workflow for missing, invalid or unknown identifiers.
+- Broader handling of anomalous but potentially meaningful values.
+- A correction, review, resolution and audit workflow.
+- A separate audit trail for who acknowledged an alert and when.
+- Additional investigation of the unexplained feed-review discrepancy.
+- More evidence for interrupted operation and recovery.
 
-## 7. Proposed first test cases
+## 9. Evidence and test results
 
-These are planned tests, not passed tests.
+Existing evidence includes:
 
-| Case | Proposed outcome to investigate |
-|---|---|
-| Missing heart rate; valid SpO2 crosses an explicitly configured synthetic threshold | Record an incomplete-data issue and a separate rule-based alert; do not create a full-model prediction. |
-| Missing heart rate; valid SpO2 does not cross the configured threshold | Record an incomplete-data issue; do not create a threshold alert or full-model prediction. |
-| Missing heart rate; no SpO2 threshold configured | Record an incomplete-data issue; explicitly show that no threshold assessment was available. |
-| Missing heart rate and missing SpO2 | Record the missing fields; do not pretend SpO2 was assessed. |
-| Missing required glucose for a diabetic synthetic patient | Record a data-quality issue; consider other available values under the same policy. |
-| Null glucose for a non-diabetic synthetic patient | Treat it as not applicable under the current project assumption. |
-| Present but malformed or invalid SpO2 | Flag the value for review; do not treat it as a valid threshold measurement. |
-| Identical retry of an incomplete event | Define and test that it does not create duplicate issues or alerts. |
-| Conflicting event with the same ID | Identify the conflict and preserve the existing record. |
-| Delayed incomplete event | Preserve measurement and receipt times; apply the agreed delayed-event policy. |
-| Missing or unknown patient ID | Preserve or report the issue through an operator workflow without exposing it to an unrelated clinician. |
+- `docs/missing_reading_tests_2026-11-17.md`: historical rejected-reading
+  checks from the earlier implementation.
+- `docs/feed_review_tests_2026-11-17.md`: selected feed-review checks.
+- `docs/feed_requeue_tests_2026-11-17.md`: selected requeue checks.
+- `docs/feed_review_reason_tests_2026-11-17.md`: selected review-reason checks.
+- `docs/data_quality_dashboard_tests_2026-11-17.md`: selected dashboard and
+  access checks.
+- `docs/incomplete_event_tests_2026-11-18.md`: the earlier direct
+  API-to-dashboard incomplete-event check and recorded 135-test run.
+- `tests/test_incomplete_reading_api.py`: selected incomplete-event and
+  retry tests, including omitted and explicit-null fields.
 
-The storage design, response codes, alert wording and expected outcomes must be agreed before these cases are implemented as automated tests.
+After the retry comparison and dashboard wording changes on 18 November
+2026, a full suite run on an isolated copy reported **137 passed,
+1 warning in 69.74 seconds**. A temporary test-folder fixture was used
+to work around permissions in the assistant's environment. Python later
+reported a temporary-folder cleanup permission error. The warning concerns
+Starlette TestClient's deprecated use of `httpx`.
 
-## 8. Sources and assumptions
+A subsequent [fresh-database rehearsal](demo-rehearsal-2026-11-18.md) checked the protected feed, omitted-to-null retry, invalid SpO2 review, delay display and incomplete-alert acknowledgement together.
 
-The following sources provide context about the limitations and risks of pulse-oximeter measurements. They do not validate a threshold or this prototype's proposed design.
+These results are evidence for the cases tested. They do not establish
+that all missing, delayed or anomalous readings are handled without
+false or missed alerts.
 
-Medicines and Healthcare products Regulatory Agency (MHRA) (2021) *The use and regulation of pulse oximeters (information for healthcare professionals)*. Available at: https://www.gov.uk/guidance/the-use-and-regulation-of-pulse-oximeters-information-for-healthcare-professionals (Accessed: 17 November 2026).
+## 10. Sources and assumptions
 
-NHS England (2018) *Risk of harm from inappropriate placement of pulse oximeter probes*. Available at: https://www.england.nhs.uk/2018/12/risk-of-harm-from-inappropriate-placement-of-pulse-oximeter-probes/ (Accessed: 17 November 2026).
+The following sources provide context about pulse-oximeter measurement
+limitations. They do not validate the demonstration threshold or this
+prototype.
 
-The proposed separate rule-based check is a project design choice. Its rules and assumptions must be documented and evaluated against synthetic examples before implementation.
+Medicines and Healthcare products Regulatory Agency (MHRA) (2021)
+*The use and regulation of pulse oximeters (information for healthcare
+professionals)*. Available at:
+https://www.gov.uk/guidance/the-use-and-regulation-of-pulse-oximeters-information-for-healthcare-professionals
+(Accessed: 17 November 2026).
 
-## 9. Open decisions
+NHS England (2018) *Risk of harm from inappropriate placement of pulse
+oximeter probes*. Available at:
+https://www.england.nhs.uk/2018/12/risk-of-harm-from-inappropriate-placement-of-pulse-oximeter-probes/
+(Accessed: 17 November 2026).
 
-Before implementation, decide and document:
+## 11. Requirement status
 
-1. How incomplete events are received and stored, including direct API requests.
-2. How to preserve event identity and prevent duplicate issues or alerts.
-3. How a valid patient and current clinician assignment are established.
-4. How invalid, missing or unknown identifiers are routed to an operator.
-5. What happens when the patient has no configured SpO2 threshold.
-6. How incomplete-event alerts are displayed and distinguished from model alerts.
-7. How review, correction and resolution are recorded.
-8. How old events and failed storage are handled.
-9. Whether existing database structures can represent these cases without losing information.
+**R9 remains partially implemented and partially tested.**
 
-## 10. Requirement status
-
-R9 remains **partially implemented and partially tested**. This policy is a proposal and does not demonstrate that incomplete, delayed or anomalous readings are handled without missed or false alerts.
-
-## 11. AI assistance
-
-Codex inspected the project files, suggested the missing-data policy and drafted this document.
-
-I reviewed and saved the document. The proposed policy has not yet been implemented or tested.
+The work above improves visibility of selected incomplete readings and
+demonstrates a separate SpO2 rule, but it does not establish complete,
+reliable or clinically safe handling of missing, delayed or anomalous
+readings.

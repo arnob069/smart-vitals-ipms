@@ -1,3 +1,5 @@
-# Results
+# Results and screenshots
 
-The notebooks write their results here, for example `first_model.md` from notebook 01. Add screenshots (confusion matrix, dashboard, alerts) as evidence for Output 4, and commit them.
+- [First model evaluation](first_model.md) and [confusion matrix](first_model_confusion_matrix.png).
+- [Random Forest, Decision Tree and baseline comparison](model_comparison_2026-11-18.md).
+- [Requirements matrix](../requirements-test-matrix.md) for live and automated evidence. Dated screenshots in this folder support the associated test records.

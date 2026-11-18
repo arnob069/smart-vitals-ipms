@@ -1,34 +1,23 @@
-# Design plan
+# Smart Vitals design
 
-**Name:** · **Student ID:**
+The local prototype uses only synthetic profiles and readings. Profiles record conditions and history, which inform an educational Low, Medium or High risk score. The [data card](../data/DATA_CARD.md) documents the generators and labels.
 
-Hand this in before your Week 8 session (or use the design plan form). Short answers are fine.
+## Architecture
 
-## 1. Your two comparisons (Output 1)
-What will you compare (for example, two model types, or edge versus cloud processing), and how will you judge them?
+```mermaid
+flowchart LR
+    Feed["Python synthetic feed and local queue"] -->|"HTTP JSON"| API["FastAPI"]
+    API --> Model["Saved Random Forest"]
+    API --> DB["SQLite readings, alerts and profiles"]
+    Dashboard["Streamlit clinician dashboard"] -->|"HTTP API requests"| API
+```
 
-## 2. Data (R2, R7, R9)
-Your simulator or open dataset; how readings and labels are made; how you will create dropouts, delays, glitches and duplicates to test R9.
+The simulator acts as the reading source. Validation, inference and storage run locally on the API side. The queue supports selected retry and review cases. Running locally keeps the demonstration self-contained. Containerisation and remote deployment remain outside the demonstrated architecture.
 
-## 3. Your model (R3, Output 4)
-Inputs; the model types you will try; your main measure and your target (for example, recall for Critical of at least 0.90).
+## Classification and alerts
 
-## 4. Architecture (R11)
-Edge/cloud split, API, containers: what runs where, and why.
+The API classifies complete readings as Normal, Warning or Critical. Critical readings can create stored alerts for the assigned clinician. A configurable SpO2 minimum also contributes to alert decisions. Selected incomplete events are recorded separately and can trigger a separate SpO2 rule. The [model comparison](results/model_comparison_2026-11-18.md) and [missing-data policy](missing-data-policy.md) document the evidence and limits.
 
-## 5. Alerts, history and dashboard (R4, R6, R8, R10)
-How a Critical reading becomes an alert; where readings and alerts are stored; what the clinician sees; how thresholds are set per patient.
+## Access, trade-offs and next work
 
-## 6. Security and privacy (R5, R7)
-How you will control access, and protect the data.
-
-## 7. The tension (Output 3)
-The ethical, privacy or sustainability trade-off you will have to argue.
-
-## 8. Key assumptions
-The assumptions you are making about MedLink, its patients and its clinicians (log them in `docs/assumptions.md`).
-
-## 9. Architecture sketch
-Save it as `docs/architecture.png`.
-
-## 10. Biggest risk and plan B
+The dashboard requests patient data through authenticated clinician endpoints with ownership checks. The feed and prediction routes use a shared key. The clinician routes use individual demo accounts. Both services use loopback HTTP for a local demonstration. The model missed two Critical-labelled readings on the recorded split, and lowering missed detections can increase clinician workload from false alarms. The [requirements matrix](requirements-test-matrix.md) tracks evidence and unresolved work.
