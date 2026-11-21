@@ -1,6 +1,14 @@
 # Smart Vitals Intelligent Patient Monitoring System
 
-CMS22301 Intelligent Systems and Emerging Technologies, Ravensbourne University London.
+## Project details
+
+- **Project:** Smart Vitals — Intelligent Patient Monitoring System
+- **Student:** Md Akiduzzaman Arnob
+- **Student ID:** 98088024
+- **University:** Ravensbourne University London
+- **Module:** Intelligent System and Emerging Technologies
+- **Module code:** CMS22301
+- **Tutor:** Dr Saima Abdullah
 
 Smart Vitals is a local educational prototype for MedLink Community Health Trust. A Python feed sends synthetic readings to FastAPI. Complete readings pass through a saved Random Forest for Normal, Warning or Critical classification. SQLite stores readings and alerts. Clinicians sign in to Streamlit to review their assigned patients, trends, alerts and per-patient SpO2 thresholds.
 
