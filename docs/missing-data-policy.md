@@ -188,12 +188,12 @@ of reliable handling for all feed or network failures.
 
 ## 8. Delayed readings, silent sensors and unresolved work
 
-The live simulator waits five seconds between rounds. The demonstration
-allows three feed intervals for delivery and short retries. A reading
-is labelled delayed when its first receipt is **more than 15 seconds**
-after measurement. Exactly 15 seconds is within the window. The policy
-follows the simulator's configured interval. The window measures delivery
-delay and carries no clinical meaning.
+The live simulator waits five seconds between rounds. The small local
+demonstration uses a fixed 15-second window for delivery and short retries,
+independent of the simulator interval. A reading is labelled delayed when
+its first receipt is **more than 15 seconds** after measurement. Exactly
+15 seconds is within the window. The window measures delivery delay and
+carries no clinical meaning.
 
 On 21 November, two-round runs against an isolated local API measured
 7.05 to 7.12 seconds between samples for each of the default three

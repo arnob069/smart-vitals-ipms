@@ -9,7 +9,7 @@ import app.database as database
 import app.main as api
 from app.auth import hash_password
 from app.main import app
-from app.reading_quality import FRESHNESS_WINDOW, reading_review_flags, receipt_timing
+from app.reading_quality import reading_review_flags, receipt_timing
 import simulator.live_feed as feed
 
 
@@ -282,9 +282,10 @@ def test_delayed_complete_normal_and_critical_remain_visible(client, clock, inge
 def test_freshness_boundary_uses_original_receipt_even_after_late_retry(
     client, clock, ingestion_headers,
 ):
+    boundary = timedelta(seconds=15)
     for event_id, elapsed, expected in [
-        ("on-boundary", FRESHNESS_WINDOW, "within_window"),
-        ("past-boundary", FRESHNESS_WINDOW + timedelta(microseconds=1), "delayed"),
+        ("on-boundary", boundary, "within_window"),
+        ("past-boundary", boundary + timedelta(microseconds=1), "delayed"),
     ]:
         timestamp = (AUDIT_RECEIPT - elapsed).isoformat()
         reading = audit_reading(event_id, timestamp=timestamp, **CRITICAL_EXAMPLE)

@@ -2,11 +2,9 @@
 
 from datetime import datetime, timedelta
 
-from simulator.live_feed import INTERVAL_SECONDS
 
-
-# Allow three feed intervals to absorb short waits and retries.
-FRESHNESS_WINDOW = timedelta(seconds=3 * INTERVAL_SECONDS)
+# Allow time for delivery and short retries in the local demo.
+FRESHNESS_WINDOW = timedelta(seconds=15)
 
 # Broad single-field screening ranges from the earlier batch fault exercise.
 # Crossing a range creates a review flag only.
