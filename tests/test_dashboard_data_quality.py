@@ -20,7 +20,10 @@ class FakeResponse:
         return self.body
 
 
-def run_dashboard(monkeypatch, quality_response, incomplete_response):
+def run_dashboard(
+    monkeypatch, quality_response, incomplete_response,
+    accepted_issues=(), alerts=(),
+):
     """Sign in using simulated API responses and return the dashboard."""
 
     def fake_request(method, url, **kwargs):
@@ -28,10 +31,13 @@ def run_dashboard(monkeypatch, quality_response, incomplete_response):
             return FakeResponse(200, {"patients": []})
 
         if url.endswith("/clinician/alerts"):
-            return FakeResponse(200, {"alerts": []})
+            return FakeResponse(200, {"alerts": list(alerts)})
 
         if url.endswith("/clinician/data-quality"):
             return quality_response
+
+        if url.endswith("/clinician/reading-quality"):
+            return FakeResponse(200, {"issues": list(accepted_issues)})
 
         if url.endswith("/clinician/incomplete-events"):
             return incomplete_response
@@ -107,6 +113,8 @@ def test_dashboard_shows_incomplete_event_with_rule_alert(monkeypatch):
         "patient_id": "P001",
         "timestamp": "2026-11-17T00:00:00+00:00",
         "received_at": "2026-11-17T00:00:01+00:00",
+        "arrival_status": "within_window",
+        "receipt_delay_seconds": 1,
         "missing_fields": ["heart_rate"],
         "spo2_assessment": "below_threshold",
         "rule_alert_status": "open",
@@ -140,3 +148,28 @@ def test_dashboard_shows_incomplete_event_with_rule_alert(monkeypatch):
     assert displayed_events.iloc[0]["event_id"] == "DASH-INCOMPLETE-001"
     assert displayed_events.iloc[0]["patient_id"] == "P001"
     assert displayed_events.iloc[0]["rule_alert_status"] == "open"
+
+
+def test_dashboard_shows_delayed_and_on_time_alerts_with_accepted_review(monkeypatch):
+    dashboard = run_dashboard(
+        monkeypatch,
+        quality_response=FakeResponse(503, {"detail": "Feed unavailable"}),
+        incomplete_response=FakeResponse(200, {"events": []}),
+        accepted_issues=[{
+            "event_id": "READING-001",
+            "field": "temperature",
+            "value": -50,
+            "reason": "Outside the demo review range of 25 to 45 degrees Celsius",
+            "arrival_status": "within_window",
+        }],
+        alerts=[
+            {"event_id": "LATE", "patient_id": "P001", "status": "open", "arrival_status": "delayed"},
+            {"event_id": "FRESH", "patient_id": "P001", "status": "open", "arrival_status": "within_window"},
+        ],
+    )
+
+    assert not dashboard.exception
+    review, alerts = [table.value for table in dashboard.dataframe]
+    assert review.iloc[0]["field"] == "temperature"
+    assert review.iloc[0]["value"] == -50
+    assert alerts["Arrival status"].tolist() == ["Delayed", "On time"]

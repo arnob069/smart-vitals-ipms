@@ -2,7 +2,7 @@
 
 **Status:** Partially implemented and tested
 
-**Last updated:** 18 November 2026
+**Last updated:** 20 November 2026
 
 **Data:** Synthetic only
 
@@ -106,16 +106,38 @@ The prototype should distinguish these concepts in its documentation:
 - **Suspected sensor fault:** a possible equipment or data problem that
   requires investigation; it is not established by an unusual value alone.
 
-The existing batch fault-detection scripts are not evidence that the live
-API handles every anomalous reading safely. Broader anomaly handling
-remains unfinished.
+The dashboard has a separate review list for accepted readings. It shows
+the event, field, recorded value and reason for each selected unusual
+measurement. The API preserves the values and keeps the usual model and
+rule-alert behaviour. A Normal prediction leaves the flag visible.
+Incomplete events can be flagged for the fields that are present.
 
-When the feed receives a selected validation error, such as an SpO2 value
-outside the API's 0 to 100 range, the review list names the invalid field
-without including the value in the reason. The event stays in review and
-does not reach the model. Values within the accepted range may still be
-unusual. Review is a signal for investigation and does not assess patient
-deterioration.
+The prototype reuses the single-field screening ranges from the earlier
+synthetic batch exercise in `simulator/detect_faults.py`. The ranges
+include the simulator's generated examples, including deliberately severe
+examples. This leaves room to demonstrate genuine model alerts while
+calling attention to values outside the reference range. Both endpoints
+are included. The ranges are review criteria for this demonstration and
+have no clinical validation or authority as sensor limits.
+
+| Field | Unit in this project | Inclusive demonstration review range |
+|---|---|---|
+| Heart rate | beats per minute | 20 to 250 |
+| SpO2 | percent | 50 to 100 |
+| Systolic blood pressure | mmHg | 40 to 300 |
+| Diastolic blood pressure | mmHg | 20 to 200 |
+| Temperature | degrees Celsius | 25 to 45 |
+
+The input contract is documented in the [data card](../data/DATA_CARD.md).
+The review checks cover single measurements. Glucose, unit conversion,
+relationships between measurements and change over time remain outside
+these checks.
+
+A reading rejected by the API, such as SpO2 above 100%, follows the existing
+feed review path and does not reach the model. A value can still be accepted
+by the API and flagged for review, as with SpO2 below 50%. The accepted and
+rejected lists load independently. A feed queue problem does not hide the
+accepted items.
 
 ## 6. Retries and event identity
 
@@ -166,8 +188,48 @@ of reliable handling for all feed or network failures.
 
 ## 8. Delayed readings, silent sensors and unresolved work
 
-The dashboard shows receipt time minus measurement time in seconds for accepted complete and incomplete events. Delay is visible alongside the original timestamp and does not change model or rule-alert decisions. The API still rejects timestamps more than five minutes in the future. A complete policy for delayed readings,
-including how old events affect alerts, remains unfinished.
+The live simulator waits five seconds between rounds. The demonstration
+allows three feed intervals for delivery and short retries. A reading
+is labelled delayed when its first receipt is **more than 15 seconds**
+after measurement. Exactly 15 seconds is within the window. The policy
+follows the simulator's configured interval. The window measures delivery
+delay and carries no clinical meaning.
+
+On 21 November, two-round runs against an isolated local API measured
+7.05 to 7.12 seconds between samples for each of the default three
+patients. All six readings arrived within 1.70 seconds and none was
+flagged as delayed. With all 60 synthetic profiles, per-patient spacing
+was 22.36 to 34.05 seconds and first-receipt delay reached 33.76 seconds.
+The queue drained, but 108 of 120 readings were flagged. Another reading
+placed in the queue with a measurement time 20 seconds earlier was stored
+as Normal and flagged as delayed at 20.03 seconds.
+
+The feed sleeps after it has tried the queued sends for the round. As
+patient count, send time or retries increase, the same 15-second window
+can add review items for normal delivery under load. Keep this window
+for the small demonstration. A larger deployment needs measurements of
+ordinary delivery and backlog recovery before choosing its review window.
+
+The measurement and first receipt times remain stored. The dashboard
+shows both times, elapsed seconds and arrival status. Older records with
+unusable timestamps show an unknown arrival status. The existing
+five-minute future clock allowance continues to apply.
+
+- **Delayed complete reading:** stored and classified as usual, listed
+  for review and marked delayed in history. A Normal prediction by itself
+  creates no alert. The existing configurable SpO2 rule can still create
+  one if the measured value is below the configured minimum.
+- **Delayed Critical or threshold alert:** saved and available for
+  acknowledgement. The alert list marks it as delayed at arrival, even
+  though its creation time is recent.
+- **Delayed incomplete reading:** stored in the incomplete-events list
+  and flagged for delay. It skips the full model. If the existing SpO2
+  rule creates an alert, it remains available and carries the event's
+  delayed label.
+
+The accepted-reading list derives flags from the saved values and original
+timestamps. A retry does not add another issue, change the first receipt
+time or duplicate the alert. There is no separate review-resolution record.
 
 A silent sensor cannot be identified from an individual event that never
 arrives. Detecting an expected but absent event requires a separate
@@ -176,7 +238,7 @@ monitoring policy, which is not demonstrated here.
 Other outstanding work includes:
 
 - A complete operator workflow for missing, invalid or unknown identifiers.
-- Broader handling of anomalous but potentially meaningful values.
+- Anomaly checks beyond the selected demonstration ranges and monitoring across readings.
 - A correction, review, resolution and audit workflow.
 - A separate audit trail for who acknowledged an alert and when.
 - Additional investigation of the unexplained feed-review discrepancy.
@@ -207,6 +269,41 @@ Starlette TestClient's deprecated use of `httpx`.
 
 A subsequent [fresh-database rehearsal](demo-rehearsal-2026-11-18.md) checked the protected feed, omitted-to-null retry, invalid SpO2 review, delay display and incomplete-alert acknowledgement together.
 
+On 20 November 2026, the full suite on the final working-tree code based
+on `dac72fa` reported **151 passed, 1 warning in 75.25 seconds**. The
+Windows runner used accessible workspace temporary folders. The warning
+was Starlette TestClient's existing httpx deprecation. A focused run
+passed 33 tests, and the isolated local HTTP and Streamlit AppTest
+rehearsal passed all ten checks. A 21 November full-suite rerun on the
+same R9 Python files reported **151 passed, 1 warning in 149.93 seconds**.
+The measured SHA-256 fingerprint across the five Python files matched
+the code prepared for commit.
+
+The new [API regressions](../tests/test_clinician_data_quality.py) use
+the saved model and a synthetic patient. Heart rate 400, temperature 900
+and systolic pressure 5000 are stored, flagged and retain their Critical
+alerts. Heart rate 0.1 and temperature minus 50 are stored and flagged
+even though the model predicts Normal. SpO2 150 still returns HTTP 422.
+The audit timestamp from November 2020 produces a delay flag whether
+the prediction is Normal or Critical. The Critical alert remains open
+and can be acknowledged. The tests also cover boundary values, both kinds
+of retries, the delayed incomplete rule alert and clinician access.
+A [dashboard test](../tests/test_dashboard_data_quality.py) confirms
+that accepted flags are visible independently of feed review and that
+complete alerts show their arrival status.
+
+### Browser verification on 21 November 2026
+
+Brave displayed the following cases using an isolated database and a
+synthetic clinician assigned to P001. One screenshot shows all three
+cases together. [View the browser screenshot](results/r9-browser-review-2026-11-21.png).
+
+| Case | Observed dashboard result |
+|---|---|
+| `R9-UNUSUAL` | Accepted-reading review listed temperature minus 50 and the demonstration range reason. Patient history still showed a Normal model prediction. |
+| `R9-DELAYED-CRITICAL` | The complete-reading alert stayed open and displayed Delayed beside an on-time Critical control. |
+| `R9-DELAYED-INCOMPLETE` | The stored incomplete event displayed Delayed and identified the missing heart rate. Its open SpO2 rule alert appeared separately from the complete-reading list. |
+
 These results are evidence for the cases tested. They do not establish
 that all missing, delayed or anomalous readings are handled without
 false or missed alerts.
@@ -232,7 +329,7 @@ https://www.england.nhs.uk/2018/12/risk-of-harm-from-inappropriate-placement-of-
 
 **R9 remains partially implemented and partially tested.**
 
-The work above improves visibility of selected incomplete readings and
-demonstrates a separate SpO2 rule, but it does not establish complete,
-reliable or clinically safe handling of missing, delayed or anomalous
-readings.
+The prototype demonstrates selected review and freshness checks for
+complete and incomplete synthetic readings and retains delayed alerts.
+Silent sensors, wider anomaly checks and review resolution remain open.
+Clinical safety and real-world reliability remain unverified.

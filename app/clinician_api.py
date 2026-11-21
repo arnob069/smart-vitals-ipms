@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.auth import authenticate_clinician
 from app.database import get_connection
+from app.reading_quality import reading_review_flags, receipt_timing
 import simulator.live_feed as feed
 
 
@@ -60,6 +61,11 @@ def list_my_patients(
         connection.close()
 
 
+def with_receipt_timing(row):
+    """Add freshness using timestamps saved when the event first arrived."""
+    return {**dict(row), **receipt_timing(row["timestamp"], row["received_at"])}
+
+
 @router.get("/alerts")
 def list_my_alerts(
     clinician_id: str = Depends(authenticate_clinician),
@@ -71,7 +77,7 @@ def list_my_alerts(
         rows = connection.execute(
             """
             SELECT a.event_id, a.clinician_id, a.created_at, a.status,
-                   r.patient_id, r.timestamp, r.prediction,
+                   r.patient_id, r.timestamp, r.received_at, r.prediction,
                    r.heart_rate, r.spo2, r.systolic_bp, r.diastolic_bp,
                    r.temperature, r.glucose,
                    d.spo2_min_at_alert,
@@ -97,7 +103,7 @@ def list_my_alerts(
             (clinician_id, clinician_id),
         ).fetchall()
 
-        return {"alerts": [dict(row) for row in rows]}
+        return {"alerts": [with_receipt_timing(row) for row in rows]}
     finally:
         connection.close()
 
@@ -209,6 +215,45 @@ def list_data_quality_issues(
         ) from error
 
 
+@router.get("/reading-quality")
+def list_accepted_reading_quality(
+    clinician_id: str = Depends(authenticate_clinician),
+):
+    """Return review flags for accepted readings belonging to assigned patients."""
+    with closing(get_connection()) as connection:
+        rows = connection.execute(
+            """
+            SELECT r.event_id, r.patient_id, r.timestamp, r.received_at,
+                   'complete' AS reading_status,
+                   json_object(
+                       'heart_rate', r.heart_rate, 'spo2', r.spo2,
+                       'systolic_bp', r.systolic_bp, 'diastolic_bp', r.diastolic_bp,
+                       'temperature', r.temperature
+                   ) AS payload_json
+            FROM readings AS r
+            JOIN patients AS p ON p.patient_id = r.patient_id
+            WHERE p.clinician_id = ?
+            UNION ALL
+            SELECT i.event_id, i.patient_id, i.timestamp, i.received_at,
+                   'incomplete' AS reading_status, i.payload_json
+            FROM incomplete_readings AS i
+            JOIN patients AS p ON p.patient_id = i.patient_id
+            WHERE p.clinician_id = ?
+            ORDER BY received_at DESC, event_id
+            """,
+            (clinician_id, clinician_id),
+        )
+
+        issues = []
+        for row in rows:
+            event = with_receipt_timing(row)
+            values = json.loads(event.pop("payload_json"))
+            flags = reading_review_flags(values, event["arrival_status"])
+            issues.extend({**event, **flag} for flag in flags)
+
+    return {"issues": issues}
+
+
 @router.post("/incomplete-events/{event_id:path}/acknowledge")
 def acknowledge_incomplete_alert(
     event_id: str,
@@ -284,6 +329,7 @@ def list_incomplete_events(
                     "rule_alert_status": row["rule_alert_status"],
                     "spo2_value": row["spo2_value"],
                     "spo2_min_at_alert": row["spo2_min_at_alert"],
+                    **receipt_timing(row["timestamp"], row["received_at"]),
                 }
             )
 
@@ -343,7 +389,7 @@ def patient_history(
 
         return {
             "patient_id": patient_id,
-            "readings": [dict(row) for row in rows],
+            "readings": [with_receipt_timing(row) for row in rows],
         }
     finally:
         connection.close()

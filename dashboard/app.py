@@ -11,12 +11,15 @@ import streamlit as st
 API_URL = os.environ.get("SMART_VITALS_API_URL", "http://127.0.0.1:8000")
 
 
-def with_receipt_delay(events):
-    """Show upload delay alongside the original measurement timestamp."""
+def arrival_table(events):
+    """Put arrival status first so delayed items are visible in wide tables."""
     table = pd.DataFrame(events)
-    measured = pd.to_datetime(table["timestamp"], format="ISO8601", utc=True, errors="coerce")
-    received = pd.to_datetime(table["received_at"], format="ISO8601", utc=True, errors="coerce")
-    table["receipt_delay_seconds"] = (received - measured).dt.total_seconds().round(1)
+    status = table.pop("arrival_status").map({
+        "within_window": "On time",
+        "delayed": "Delayed",
+        "unknown": "Unknown",
+    }).fillna("Unknown")
+    table.insert(0, "Arrival status", status)
     return table
 
 
@@ -106,6 +109,9 @@ alerts_data, alerts_error = api_get(
 quality_data, quality_error = api_get(
     "/clinician/data-quality", clinician_id, password
 )
+reading_quality, reading_quality_error = api_get(
+    "/clinician/reading-quality", clinician_id, password
+)
 incomplete_data, incomplete_error = api_get(
     "/clinician/incomplete-events", clinician_id, password
 )
@@ -158,6 +164,19 @@ else:
             "for your assigned patients."
         )
 
+st.subheader("Data-quality review for accepted readings")
+st.caption(
+    "Review flags mark unusual values or delayed arrivals. They remain visible "
+    "regardless of the model prediction. An unusual value needs investigation "
+    "and does not confirm a sensor fault."
+)
+if reading_quality_error:
+    st.error(f"Accepted-reading review could not be loaded. {reading_quality_error}")
+elif reading_quality["issues"]:
+    st.dataframe(arrival_table(reading_quality["issues"]), hide_index=True, width="stretch")
+else:
+    st.info("No accepted readings currently match the demonstration review rules.")
+
 st.subheader("Stored incomplete events")
 st.caption(
     "These events have missing data and have not received a full-model "
@@ -195,7 +214,7 @@ else:
             )
 
         st.dataframe(
-            with_receipt_delay(incomplete_events),
+            arrival_table(incomplete_events),
             hide_index=True,
             width="stretch",
         )
@@ -232,7 +251,11 @@ if "acknowledgement_message" in st.session_state:
     st.success(st.session_state.pop("acknowledgement_message"))
 
 if alerts:
-    st.dataframe(pd.DataFrame(alerts), hide_index=True, width="stretch")
+    st.caption(
+        "Delayed alerts are retained for review. Arrival status compares the "
+        "measurement time with the first receipt time."
+    )
+    st.dataframe(arrival_table(alerts), hide_index=True, width="stretch")
 else:
     st.info("No complete-reading alerts are available for this clinician.")
 
@@ -358,7 +381,7 @@ readings = history_data["readings"]
 if not readings:
     st.info("No stored readings are available for this patient.")
 else:
-    history = with_receipt_delay(readings)
+    history = arrival_table(readings)
     st.dataframe(history, hide_index=True, width="stretch")
 
     chart_data = history.copy()
