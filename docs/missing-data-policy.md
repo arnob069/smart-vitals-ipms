@@ -279,6 +279,15 @@ same R9 Python files reported **151 passed, 1 warning in 149.93 seconds**.
 The measured SHA-256 fingerprint across the five Python files matched
 the code prepared for commit.
 
+Later on 21 November 2026, the full suite ran from a clean checkout of
+`4bd97caaaa31a92cb2c14219fddc0310aa38b7c1` (the fixed 15-second delay
+policy) and reported **151 passed, 1 warning in 88.00 seconds**. There
+were zero failures and pytest exited with code 0. The Windows runner
+redirected pytest temporary folders to a disposable directory under
+the ignored `data/private/` path to work around folder permissions.
+The directory was removed successfully after the run. The warning was
+`StarletteDeprecationWarning` for using `httpx` with `starlette.testclient`.
+
 The new [API regressions](../tests/test_clinician_data_quality.py) use
 the saved model and a synthetic patient. Heart rate 400, temperature 900
 and systolic pressure 5000 are stored, flagged and retain their Critical
