@@ -4,20 +4,25 @@
 |---|---|
 | 1 minute | Introduce MedLink's monitoring problem and the synthetic scope. |
 | 2 minutes | Trace the feed, local API, model, SQLite and clinician dashboard using the [design diagram](../design-plan.md#architecture). Explain the model choice and local architecture. |
-| 4 minutes | Show the feed and clinician dashboard. Show a stored complete-reading alert and assignment filtering. If prepared, show a separately stored incomplete event with an open demonstration SpO2 alert. Describe the controlled retry result and selected access checks using the [evidence matrix](../requirements-test-matrix.md). |
-| 2 minutes | Present the [comparison](../results/model_comparison_2026-11-18.md), including 33 of 35 Critical-labelled readings caught and the two missed. Summarise the latest recorded suite and its environment caveat. |
+| 4 minutes | Show the dashboard, P005’s saved threshold, and the complete and incomplete alert workflows. Use the [student’s 25 November captures](../results/manual-rehearsal-2026-11-25/README.md) as prepared evidence. Use the [evidence matrix](../requirements-test-matrix.md) for the separate retry and access checks. |
+| 2 minutes | Present the [comparison](../results/model_comparison_2026-11-18.md), including 33 of 35 Critical-labelled readings caught and the two missed. Summarise the [automated regression run](../final-audit-verification.md) separately from the live walkthrough. |
 | 1 minute | Explain limitations in alert delivery, security and handling missing or delayed data. |
 
 ## Rehearsal
 
-From the repository root, run `python -m scripts.demo_check`. It opens a fresh synthetic database and runs the feed and dashboard against a local HTTP API. Look for the PASS lines for authentication, Critical classification, review, retries, access, receipt delay and acknowledgement. [Observed results](../demo-rehearsal-2026-11-18.md)
+From the repository root, run `python -m scripts.demo_check`. It opens a fresh synthetic database and runs the feed and dashboard against a local HTTP API. Look for the PASS lines for authentication, Critical classification, review, retries, access, receipt delay and acknowledgement. This script is a separate integration check. See the [final audit verification](../final-audit-verification.md) and the [earlier rehearsal](../demo-rehearsal-2026-11-18.md).
 
 ## P005 browser walkthrough
 
-The [25 November manual rehearsal](../results/manual-rehearsal-2026-11-25/README.md)
-shows this complete-reading workflow and the separate P005 incomplete
-rule alert. It also includes the final Overview counts and the older
-P002 alert that was left open.
+Use the [student’s 25 November laptop rehearsal](../results/manual-rehearsal-2026-11-25/README.md)
+as the primary P005 evidence. The recorded complete event
+`DEMO-P005-461082ff` was classified Critical at 88% SpO₂ against the
+saved 90% minimum. The separately stored `INCOMPLETE-P005-f4c7cd77`
+had no `heart_rate`, skipped full-model prediction and produced its own
+SpO₂ rule alert. Both submissions returned HTTP 201 in the student’s
+rehearsal notes and both alerts were acknowledged. The screenshots
+also show four historical delay flags and the older P002 alert left open.
+Use the event IDs printed by the live commands for a new walkthrough.
 
 1. Start the API and dashboard using the [Windows setup](../../README.md#run-the-local-prototype). Use synthetic profiles and a local clinician account. In the standard profiles, P005 is assigned to CL001.
 2. Sign in as the assigned clinician. Open **Patient details**, select **P005**, enter **90** in **Minimum SpO2 (%)**, and click **Save threshold**.
@@ -39,6 +44,7 @@ print(reading["event_id"], "HTTP", live_feed.send_reading(reading))
 
 4. When it returns **HTTP 201**, reselect P005 or reopen **Patient details**. Show **88%**, the saved **90%** threshold, the UTC measurement time and the stored model result.
 5. Open **Alert centre**, find that event ID under **Complete-reading alerts**, show the recorded reason and click **Acknowledge alert** for the selected event. Explain that acknowledgement marks the alert as seen.
+6. To demonstrate the separate incomplete path, rerun the feed block with `del reading["heart_rate"]` added immediately before `print(...)`. The block generates a new event ID and keeps the 88% SpO₂ value. After HTTP 201, find the new event in **Data quality** and show the missing heart rate. In **Alert centre**, select and acknowledge it under **Incomplete-event rule alerts**. Keep the historical P002 alert untouched if it is present.
 
 ## Extended data-quality walkthrough
 

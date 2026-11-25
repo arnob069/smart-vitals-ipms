@@ -11,4 +11,6 @@
 
 The Overview loads history for the selected patient. The authorised API returns profiles in the roster and history through a separate patient-specific request. Wide record tables scroll independently. The educational prototype uses simulated patient data.
 
+On Windows, run `python -m streamlit run dashboard/app.py --server.address 127.0.0.1` from the repository root. This lets Python resolve `dashboard.presentation` from the project's namespace package. The dashboard loads its local CSS through `st.html` and uses Altair for the vitals charts. See the [verified versions and startup check](../docs/final-audit-verification.md).
+
 See the [Windows setup](../README.md#run-the-local-prototype), [P005 walkthrough](../docs/report/presentation-plan.md#p005-browser-walkthrough), and [redesign decisions](../docs/dashboard-redesign.md). The [earlier dashboard test record](../docs/dashboard_tests_2026-11-10.md) documents the baseline interface.

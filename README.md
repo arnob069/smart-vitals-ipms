@@ -66,7 +66,7 @@ with open("data/synthetic_patients.csv", encoding="utf-8", newline="") as profil
 
 Run `python -m app.create_clinician` to create a local account for an assigned clinician ID such as `CL001` for P005 or `CL003` for P001. Choose the password locally in the prompt.
 
-With the API still running, start the dashboard in a third terminal and open [the dashboard](http://127.0.0.1:8501).
+With the API still running, start the dashboard from the repository root in a third terminal and open [the dashboard](http://127.0.0.1:8501).
 
 ```powershell
 python -m streamlit run dashboard/app.py --server.address 127.0.0.1
@@ -84,7 +84,7 @@ The feed sends a finite set of rounds. See the [simulator guide](simulator/READM
 
 Run `python -m scripts.demo_check` from the repository root. The script starts a loopback API on a free port, uses fresh synthetic databases, and drives the Streamlit dashboard in its test runner. It generates temporary credentials locally and prints only the results. See the [presentation plan](docs/report/presentation-plan.md) for the browser walkthrough and what to explain.
 
-The [25 November manual rehearsal](docs/results/manual-rehearsal-2026-11-25/README.md) records the P005 threshold change and both alert acknowledgement workflows, with ten screenshots. The [Stage 4 verification record](docs/dashboard-verification-2026-11-25.md) documents the separately run automated suite.
+Use the student's [25 November laptop rehearsal](docs/results/manual-rehearsal-2026-11-25/README.md) as the primary P005 evidence for the presentation and report. The [Stage 4 verification record](docs/dashboard-verification-2026-11-25.md) separately documents the 152-test run on the archived redesign and its controlled browser and integration checks. The student did not rerun the suite during the laptop rehearsal. See the [final audit verification](docs/final-audit-verification.md) for the release dependency and regression checks.
 
 ## Model and evidence
 

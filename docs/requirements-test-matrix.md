@@ -25,9 +25,10 @@ All tests described here use synthetic data. Passing individual tests does not e
 ## Dashboard verification on 25 November 2026
 
 The [final verification record](dashboard-verification-2026-11-25.md)
-documents 152 passing tests on the archived redesign, ten integrated
-checks, and desktop and narrow browser captures. It supplements the
-earlier records above.
+documents 152 passing tests in 75.75 seconds on archived redesign tree
+`7b6287a561ba66f1b2df86bd32821d536284d1a5`, ten integrated checks and
+desktop and narrow browser captures. The [final audit verification](final-audit-verification.md)
+records the separate dependency, full-suite, integration and browser checks.
 
 | Requirements | Added evidence |
 |---|---|
@@ -36,12 +37,13 @@ earlier records above.
 | R8 | All six chart choices rendered with units and a UTC time axis. An unavailable glucose value appeared as unavailable. |
 | R9 | The browser showed invalid, unusual, delayed and incomplete cases separately. The incomplete rule alert could be acknowledged. An unavailable feed review response appeared as an error. The 60-patient timing limitation remains. |
 
-The [separate manual laptop rehearsal](results/manual-rehearsal-2026-11-25/README.md)
-adds evidence for R4–R6 and R8–R10. CL001 viewed patient profiles and
-trends, saved the P005 threshold at 90%, acknowledged the complete and
-incomplete alerts, and reviewed four historical delayed readings.
-The historical P002 alert remained open. The automated suite result
-above is from Stage 4.
+The [student’s manual laptop rehearsal](results/manual-rehearsal-2026-11-25/README.md)
+is the primary P005 presentation and report evidence, supporting R4–R6
+and R8–R10. CL001 saved the P005 threshold at 90% and acknowledged
+the complete alert for `DEMO-P005-461082ff` and the separate rule alert
+for `INCOMPLETE-P005-f4c7cd77`. Four historical delayed-reading flags
+remained visible, and the historical P002 alert remained open. The
+student did not rerun the automated suite during this rehearsal.
 
 ## Required outputs
 

@@ -9,3 +9,4 @@ fastapi
 uvicorn
 bcrypt
 streamlit
+altair>=6.3,<7
