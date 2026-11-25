@@ -1,6 +1,6 @@
 # Requirements-to-evidence matrix
 
-**Working evidence snapshot: 21 November 2026.**
+**Working evidence snapshot: 25 November 2026.**
 
 The official assessment brief is authoritative. This matrix records the current prototype and selected evidence. A requirement marked **partial** has some implementation or test evidence, but the whole requirement has not been demonstrated.
 
@@ -21,6 +21,20 @@ All tests described here use synthetic data. Passing individual tests does not e
 | R9 | Handle missing, delayed and anomalous readings without false or missed alerts | The [missing-data policy](missing-data-policy.md) records complete and incomplete ingestion, duplicate handling and selected quality review. Accepted unusual values remain stored and are flagged by field and reason. First receipt more than 15 seconds after measurement is flagged. Delayed Critical and rule-based alerts stay visible with their arrival status. The unusual, delayed Critical and delayed incomplete cases are documented in the [browser evidence](missing-data-policy.md#browser-verification-on-21-november-2026) and visible in one [synthetic dashboard screenshot](results/r9-browser-review-2026-11-21.png). Regression cases include the November audit values, old Normal and Critical readings, boundary times, retries and clinician access. | **Partially implemented and tested.** The selected ranges are for synthetic demonstrations. The 15-second window flagged 0 of 6 readings at three patients and 108 of 120 at 60 patients, even though both queues drained. Broader anomaly detection, silent sensors, clinical validation, correction and audit workflows remain open. |
 | R10 | Configure per-patient alert thresholds | `docs/threshold_tests_2026-11-13.md` records automated authentication, ownership, boundary, separate-patient, alert-reason and retention checks. A live P001 reading triggered both model Critical and below-threshold rules. | **Partially implemented and tested.** Only an SpO2 minimum is configurable. Threshold-only behaviour has automated but not live demonstration evidence. Dashboard removal, changes, errors and usability need work. Test values are not clinical guidance. |
 | R11 | Use and justify an emerging-technology architecture | FastAPI, a simulated feed, a saved model, SQLite and Streamlit are present. Short integration checks are recorded in the feed and dashboard test records. | **Prototype integration partially tested.** The [design](design-plan.md) explains the local architecture and its trade-offs. The [rehearsal](demo-rehearsal-2026-11-18.md) links the feed, API, model, SQLite and dashboard. Containers and remote deployment remain undemonstrated. |
+
+## Dashboard verification on 25 November 2026
+
+The [final verification record](dashboard-verification-2026-11-25.md)
+documents 152 passing tests on the archived redesign, ten integrated
+checks, and desktop and narrow browser captures. It supplements the
+earlier records above.
+
+| Requirements | Added evidence |
+|---|---|
+| R4, R6, R10 | The isolated P005 demonstration stored an 88% synthetic reading against a 90% demonstration minimum and displayed and acknowledged the linked complete alert. The identical retry preserved a single reading and alert. |
+| R5, R7 | Both local clinician accounts were verified against isolated synthetic records. Each roster showed its own assignments, and a cross-assignment history request returned HTTP 404. |
+| R8 | All six chart choices rendered with units and a UTC time axis. An unavailable glucose value appeared as unavailable. |
+| R9 | The browser showed invalid, unusual, delayed and incomplete cases separately. The incomplete rule alert could be acknowledged. An unavailable feed review response appeared as an error. The 60-patient timing limitation remains. |
 
 ## Required outputs
 

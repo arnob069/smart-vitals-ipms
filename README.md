@@ -14,9 +14,19 @@ Smart Vitals is a local educational prototype for MedLink Community Health Trust
 
 Selected incomplete events appear separately in the dashboard. An available SpO2 value below the configured demonstration threshold can create a separate rule-based alert. See the [missing-data policy](docs/missing-data-policy.md).
 
+The redesigned Streamlit workspace has four views: Overview, Patient details, Alert centre and Data quality. The [dashboard guide](dashboard/README.md) explains the controls and the [presentation plan](docs/report/presentation-plan.md) includes the P005 walkthrough.
+
 ## Run the local prototype
 
-Run commands from the repository root in your Python environment. The local API and the feed need the same `SMART_VITALS_INGESTION_KEY` environment variable. Generate a fresh key in PowerShell, then open child PowerShell terminals from that session so they inherit it. Keep it out of screenshots and files.
+On Windows, open PowerShell in the repository root. If this is a fresh checkout, create and activate a virtual environment, then install the dependencies.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+If activation is unavailable, run the commands with `.\.venv\Scripts\python.exe` in place of `python` from the repository root. The API and feed need the same `SMART_VITALS_INGESTION_KEY`. Generate it in PowerShell and open two child windows so both inherit it. Keep the key out of screenshots and files.
 
 ```powershell
 $env:SMART_VITALS_INGESTION_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
@@ -24,10 +34,9 @@ Start-Process powershell
 Start-Process powershell
 ```
 
-Use one child for the API and one for the feed. Activate your virtual environment in each if needed. For a direct API check, put the same key in the `X-Ingestion-Key` header. Clinician sign-in uses its own credentials.
+Use one child for the API and one for the feed. Activate your virtual environment in each if needed. Clinician sign-in uses its own credentials.
 
 ```powershell
-python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -55,12 +64,17 @@ with open("data/synthetic_patients.csv", encoding="utf-8", newline="") as profil
 "@ | python -
 ```
 
-Run `python -m app.create_clinician` to create a local account for an assigned clinician ID such as `CL003`.
+Run `python -m app.create_clinician` to create a local account for an assigned clinician ID such as `CL001` for P005 or `CL003` for P001. Choose the password locally in the prompt.
 
-With the API running, start the dashboard and feed in separate terminals.
+With the API still running, start the dashboard in a third terminal and open [the dashboard](http://127.0.0.1:8501).
 
 ```powershell
 python -m streamlit run dashboard/app.py --server.address 127.0.0.1
+```
+
+Run the feed in the child terminal that inherited the key.
+
+```powershell
 python -m simulator.live_feed
 ```
 

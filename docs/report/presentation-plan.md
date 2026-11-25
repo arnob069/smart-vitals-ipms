@@ -12,7 +12,32 @@
 
 From the repository root, run `python -m scripts.demo_check`. It opens a fresh synthetic database and runs the feed and dashboard against a local HTTP API. Look for the PASS lines for authentication, Critical classification, review, retries, access, receipt delay and acknowledgement. [Observed results](../demo-rehearsal-2026-11-18.md)
 
-For the browser walkthrough, start the services with the [README](../../README.md#run-the-local-prototype). Sign in as the clinician assigned to P001 and save a demonstration SpO2 minimum of 90 for P001. In the keyed feed terminal, queue the same three synthetic cases used in the rehearsal. Each run generates new IDs.
+## P005 browser walkthrough
+
+1. Start the API and dashboard using the [Windows setup](../../README.md#run-the-local-prototype). Use synthetic profiles and a local clinician account. In the standard profiles, P005 is assigned to CL001.
+2. Sign in as the assigned clinician. Open **Patient details**, select **P005**, enter **90** in **Minimum SpO2 (%)**, and click **Save threshold**.
+3. In the feed PowerShell window that inherited the ingestion key, send one complete synthetic P005 event. The command prints its event ID and status. If using an unactivated virtual environment, replace the final `python` with `.\.venv\Scripts\python.exe`.
+
+```powershell
+@"
+import csv
+import random
+from simulator import live_feed
+
+with live_feed.PATIENT_FILE.open(encoding="utf-8", newline="") as profiles:
+    patient = next(row for row in csv.DictReader(profiles) if row["patient_id"] == "P005")
+reading = live_feed.make_reading(patient, random.Random(42))
+reading["spo2"] = 88
+print(reading["event_id"], "HTTP", live_feed.send_reading(reading))
+"@ | python -
+```
+
+4. When it returns **HTTP 201**, reselect P005 or reopen **Patient details**. Show **88%**, the saved **90%** threshold, the UTC measurement time and the stored model result.
+5. Open **Alert centre**, find that event ID under **Complete-reading alerts**, show the recorded reason and click **Acknowledge alert** for the selected event. Explain that acknowledgement marks the alert as seen.
+
+## Extended data-quality walkthrough
+
+Sign in as the clinician assigned to P001 and save a demonstration SpO2 minimum of 90 for P001. In the keyed feed terminal, queue the same three synthetic cases used in the rehearsal. Each run generates new IDs.
 
 ```powershell
 @"
@@ -37,7 +62,7 @@ for label, reading in (
 python -m simulator.live_feed --retry-only
 ```
 
-Refresh the dashboard and select P001. Match the complete and incomplete alerts to their separate headings. Show the delay column and the invalid SpO2 review reason, then acknowledge the incomplete alert. Use the automated rehearsal output to explain why a retry clears without duplicating the alert. Keep credentials out of screenshots.
+Open **Alert centre** to compare the complete alert with the separate incomplete-event rule alert. Open **Data quality** to show the delayed labels, the missing heart rate and the invalid SpO₂ review reason. Acknowledge the incomplete rule alert in either view. Use the rehearsal output to explain why an identical retry clears without duplicating the alert. Keep credentials out of screenshots.
 
 ## Explain the decisions
 

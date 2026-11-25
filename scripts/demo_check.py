@@ -129,10 +129,11 @@ def send_and_check(url, assigned, other):
 
 def check_dashboard(assigned):
     page = AppTest.from_file(str(ROOT / "dashboard" / "app.py")).run(timeout=30)
-    page.text_input[0].set_value(assigned[0])
-    page.text_input[1].set_value(assigned[1])
-    page.button[0].click().run(timeout=30)
+    page.text_input(key="login_id").set_value(assigned[0])
+    page.text_input(key="login_password").set_value(assigned[1])
+    next(item for item in page.button if item.label == "Sign in").click().run(timeout=30)
     check(not page.exception and not page.error, "dashboard signed in and loaded from the live local API")
+    page.radio(key="clinician_view").set_value("Data quality").run(timeout=30)
     check(
         any("open rule-based SpO2 alert(s)" in item.value for item in page.warning),
         "dashboard showed the open incomplete SpO2 alert",

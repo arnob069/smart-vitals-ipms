@@ -49,9 +49,11 @@ def run_dashboard(
     dashboard = AppTest.from_file(str(DASHBOARD_PATH))
     dashboard.run(timeout=30)
 
-    dashboard.text_input[0].set_value("CL003")
-    dashboard.text_input[1].set_value("test-only-password")
-    dashboard.button[0].click().run(timeout=30)
+    dashboard.text_input(key="login_id").set_value("CL003")
+    dashboard.text_input(key="login_password").set_value("test-only-password")
+    next(button for button in dashboard.button if button.label == "Sign in").click().run(timeout=30)
+    assert not dashboard.exception
+    dashboard.radio(key="clinician_view").set_value("Data quality").run(timeout=30)
 
     return dashboard
 
@@ -169,7 +171,50 @@ def test_dashboard_shows_delayed_and_on_time_alerts_with_accepted_review(monkeyp
     )
 
     assert not dashboard.exception
-    review, alerts = [table.value for table in dashboard.dataframe]
+    assert len(dashboard.dataframe) == 1
+    review = dashboard.dataframe[0].value
     assert review.iloc[0]["field"] == "temperature"
     assert review.iloc[0]["value"] == -50
+
+    dashboard.radio(key="clinician_view").set_value("Alert centre").run(timeout=30)
+    assert not dashboard.exception
+    assert len(dashboard.dataframe) == 1
+    alerts = dashboard.dataframe[0].value
     assert alerts["Arrival status"].tolist() == ["Delayed", "On time"]
+
+
+def test_overview_fetches_only_selected_patient_history(monkeypatch):
+    patients = [
+        {"patient_id": "P001", "age": 32, "risk_group": "Low"},
+        {"patient_id": "P003", "age": 48, "risk_group": "High"},
+    ]
+    histories = []
+
+    def fake_request(method, url, **kwargs):
+        assert method == "GET"
+        assert kwargs["auth"] == ("CL003", "test-only-password")
+        if url.endswith("/clinician/patients"):
+            return FakeResponse(200, {"patients": patients})
+        if url.endswith("/clinician/alerts"):
+            return FakeResponse(200, {"alerts": []})
+        if url.endswith("/clinician/incomplete-events"):
+            return FakeResponse(200, {"events": []})
+        if url.endswith(("/clinician/reading-quality", "/clinician/data-quality")):
+            return FakeResponse(200, {"issues": []})
+        if url.endswith("/history"):
+            histories.append(url.split("/")[-2])
+            return FakeResponse(200, {"readings": []})
+        raise AssertionError(f"Unexpected API request: {url}")
+
+    monkeypatch.setattr(requests, "request", fake_request)
+    page = AppTest.from_file(str(DASHBOARD_PATH)).run(timeout=30)
+    page.text_input(key="login_id").set_value("CL003")
+    page.text_input(key="login_password").set_value("test-only-password")
+    next(button for button in page.button if button.label == "Sign in").click().run(timeout=30)
+    assert not page.exception
+    assert histories == ["P001"]
+    assert any("No stored complete readings" in item.value for item in page.info)
+
+    page.selectbox(key="preview_patient").set_value("P003").run(timeout=30)
+    assert not page.exception
+    assert histories == ["P001", "P003"]
