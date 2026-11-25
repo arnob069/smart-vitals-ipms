@@ -14,6 +14,11 @@ From the repository root, run `python -m scripts.demo_check`. It opens a fresh s
 
 ## P005 browser walkthrough
 
+The [25 November manual rehearsal](../results/manual-rehearsal-2026-11-25/README.md)
+shows this complete-reading workflow and the separate P005 incomplete
+rule alert. It also includes the final Overview counts and the older
+P002 alert that was left open.
+
 1. Start the API and dashboard using the [Windows setup](../../README.md#run-the-local-prototype). Use synthetic profiles and a local clinician account. In the standard profiles, P005 is assigned to CL001.
 2. Sign in as the assigned clinician. Open **Patient details**, select **P005**, enter **90** in **Minimum SpO2 (%)**, and click **Save threshold**.
 3. In the feed PowerShell window that inherited the ingestion key, send one complete synthetic P005 event. The command prints its event ID and status. If using an unactivated virtual environment, replace the final `python` with `.\.venv\Scripts\python.exe`.

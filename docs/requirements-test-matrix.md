@@ -36,6 +36,13 @@ earlier records above.
 | R8 | All six chart choices rendered with units and a UTC time axis. An unavailable glucose value appeared as unavailable. |
 | R9 | The browser showed invalid, unusual, delayed and incomplete cases separately. The incomplete rule alert could be acknowledged. An unavailable feed review response appeared as an error. The 60-patient timing limitation remains. |
 
+The [separate manual laptop rehearsal](results/manual-rehearsal-2026-11-25/README.md)
+adds evidence for R4–R6 and R8–R10. CL001 viewed patient profiles and
+trends, saved the P005 threshold at 90%, acknowledged the complete and
+incomplete alerts, and reviewed four historical delayed readings.
+The historical P002 alert remained open. The automated suite result
+above is from Stage 4.
+
 ## Required outputs
 
 | Output | Current evidence and next work |
@@ -45,7 +52,7 @@ earlier records above.
 | 3 - Ethical, security, privacy, sustainability and societal implications | The [impact assessment](ethics-security-checklist.md) discusses errors, access, infrastructure and inclusion. Resource use and subgroup performance remain unmeasured. |
 | 4 - Thorough testing and model evaluation | The 20 November full suite on the final working-tree code based on `dac72fa` reported **151 passed, 1 warning in 75.25 seconds** using a workspace temporary-folder workaround. The local HTTP and Streamlit AppTest rehearsal passed all ten checks. A 21 November full-suite rerun on the same R9 Python files reported **151 passed, 1 warning in 149.93 seconds**. A later full run on 21 November from clean commit `4bd97ca` reported **151 passed, 1 warning in 88.00 seconds** with zero failures. The warning was the Starlette TestClient `httpx` deprecation. The Windows runner used a temporary workspace folder for pytest and removed it successfully. See the [policy and test evidence](missing-data-policy.md#9-evidence-and-test-results) and earlier [140-pass record](demo-rehearsal-2026-11-18.md). |
 | 5 - Technical report and Harvard references | `docs/report/` contains planning material. Develop and review the report, references, decisions, assumptions, evidence and limitations. |
-| 6 - Ten-minute presentation and demonstration | `docs/report/presentation-plan.md` contains planning material. The [fresh-database rehearsal](demo-rehearsal-2026-11-18.md) passed. Rehearse the human-led browser presentation and its timing. |
+| 6 - Ten-minute presentation and demonstration | `docs/report/presentation-plan.md` contains the walkthrough. The [fresh-database rehearsal](demo-rehearsal-2026-11-18.md) passed. The [25 November manual rehearsal](results/manual-rehearsal-2026-11-25/README.md) records the P005 walkthrough on the laptop. Rehearse the timing of the full presentation. |
 
 ## Evidence and maintenance notes
 

@@ -89,3 +89,12 @@ at a time because the roster endpoint returns profile information.
 The checks used selected local synthetic cases. External alert delivery,
 silent-sensor detection, production deployment and clinical validation
 remain outside the demonstrated scope.
+
+## Separate manual rehearsal
+
+The student conducted a separate laptop rehearsal on application
+revision `de15889` on 25 November. It exercised the P005 threshold
+change and both acknowledgement paths as CL001, with the historical
+P002 alert left open. The [manual rehearsal record and ten screenshots](results/manual-rehearsal-2026-11-25/README.md)
+give the event IDs and final counters. This rehearsal adds browser
+evidence and leaves the automated results above as recorded.

@@ -84,6 +84,8 @@ The feed sends a finite set of rounds. See the [simulator guide](simulator/READM
 
 Run `python -m scripts.demo_check` from the repository root. The script starts a loopback API on a free port, uses fresh synthetic databases, and drives the Streamlit dashboard in its test runner. It generates temporary credentials locally and prints only the results. See the [presentation plan](docs/report/presentation-plan.md) for the browser walkthrough and what to explain.
 
+The [25 November manual rehearsal](docs/results/manual-rehearsal-2026-11-25/README.md) records the P005 threshold change and both alert acknowledgement workflows, with ten screenshots. The [Stage 4 verification record](docs/dashboard-verification-2026-11-25.md) documents the separately run automated suite.
+
 ## Model and evidence
 
 | Measure | Most-frequent baseline | Decision Tree | Saved Random Forest |
