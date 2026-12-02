@@ -1,16 +1,34 @@
 digraph SmartVitals {
-  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.65", fontname="Arial", labelloc=t, label="Smart Vitals — proposed local prototype architecture", fontsize=18];
-  node [shape=box, style="rounded,filled", color="#cad4e0", fillcolor="#f3f7fb", fontname="Arial", fontsize=11, margin="0.18,0.12"];
-  edge [color="#526579", arrowsize=0.7, fontname="Arial", fontsize=9];
-  subgraph cluster_edge { label="Simulated edge (same laptop)"; color="#97b3cc"; style="rounded"; patients [label="Synthetic patient profiles\nLow / Medium / High risk"]; sensor [label="Python IoT simulator\nheart rate / SpO2 / BP / temp / glucose"]; patients -> sensor [label="profiles + faults"]; }
-  subgraph cluster_services { label="Local backend (FastAPI; container optional)"; color="#97b3cc"; style="rounded"; api [label="POST readings / clinician API\nvalidation + dedup + access control"]; model [label="scikit-learn model\nNormal / Warning / Critical"]; alert [label="Alert + thresholds engine\nroute to assigned clinician"]; api -> model [label="valid features"]; model -> alert [label="classification"]; }
-  db [label="SQLite database\npatients, readings, users, alerts, thresholds", fillcolor="#fff5e8", color="#f0c77a"];
-  dash [label="Streamlit clinician dashboard\nlogin, patients, charts, alerts, thresholds", fillcolor="#e8f6ef", color="#9fc9b0"];
-  sensor -> api [label="timestamped JSON over HTTP"];
-  api -> db [label="persist + query"];
-  alert -> db [label="write Critical alert"];
-  dash -> api [label="authenticated requests", constraint=false];
-  api -> dash [label="authorised results", constraint=false];
-  note [shape=note, label="Educational prototype • Synthetic data only\nNot clinically validated", fillcolor="#fff8e4", color="#f0c77a"];
-  db -> note [style=invis];
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.45", ranksep="0.7",
+    fontname="Arial", labelloc=t, fontsize=19,
+    label="Smart Vitals local architecture\nEducational prototype. Synthetic data only. No clinical validation."];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11,
+    fontcolor="#172B42", margin="0.19,0.14"];
+  edge [color="#436078", arrowsize=0.75];
+
+  feed [fillcolor="#EDF4FC", color="#A2B5CA",
+    label="Synthetic feed\lFictional profiles and vitals\lPython simulator\lLocal retry queue\l"];
+  ingestion [fillcolor="#EDF4FC", color="#A2B5CA",
+    label="FastAPI ingestion\lKeyed JSON via local HTTP\lValidate incoming readings\lHandle duplicate event IDs\l"];
+  complete [fillcolor="#EAF5FC", color="#91B0C7",
+    label="Complete reading\lSaved Random Forest predicts\lNormal, Warning or Critical.\lOpen a complete alert if Critical or SpO₂ is\lbelow the patient-specific minimum.\l"];
+  incomplete [fillcolor="#F0EBF8", color="#B8A8CE",
+    label="Accepted incomplete event\lStore the event with its missing fields.\lSkip the model.\lOpen a separate rule alert only if valid SpO₂\lis below the patient-specific minimum.\l"];
+  storage [fillcolor="#FFF4E1", color="#CDB487",
+    label="SQLite storage\lComplete and incomplete records\lAlerts and acknowledgement status\lPatient assignments and thresholds\l"];
+  dashboard [fillcolor="#E9F5EF", color="#96BCA7",
+    label="Streamlit dashboard\lClinician sign-in\lTrends and data quality\lAcknowledge alerts\l"];
+  clinician [fillcolor="#E9F5EF", color="#96BCA7",
+    label="FastAPI clinician endpoints\lHTTP Basic and patient assignment checks\lRead authorised records and save thresholds\lMark either type of alert as acknowledged\l"];
+
+  { rank=same; ingestion; dashboard; }
+  { rank=same; complete; incomplete; clinician; }
+
+  feed -> ingestion;
+  ingestion -> complete;
+  ingestion -> incomplete;
+  complete -> storage;
+  incomplete -> storage;
+  dashboard -> clinician [dir=both];
+  clinician -> storage [dir=both];
 }

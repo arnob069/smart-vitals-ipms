@@ -1,10 +1,12 @@
 # Data card — Smart Vitals synthetic data
 
-Status: working draft based on the generators and CSV files inspected on 13 November 2026. Review the provenance note and confirm any sources used when choosing ranges and rules. This prototype is educational and is not clinically validated.
+This card documents the repository generators, the CSVs inspected on 13 November 2026 and the subsequently recorded model provenance. Smart Vitals is an educational prototype and lacks clinical validation.
 
 ## Purpose and provenance
 
-The project uses artificial patient profiles and simulated observations to develop and test a remote-monitoring prototype. The files described below are produced by project scripts; they are not described as measurements collected from patients. The assessment prohibits real patient data. The inspected generators do not identify an external dataset as an input. This does not establish where the range choices or rules were originally inspired: the author must check their development history and cite any sources actually used. No external-dataset licence is claimed here.
+The prototype uses synthetic patient profiles and synthetic vital-sign readings. The repository's [profile generator](../simulator/generate_patients.py), [batch reading generator](../simulator/generate_readings.py) and [ML reading generator](../simulator/generate_ml_readings.py) define the generated fields, ranges and rules. The reading generators take the project’s synthetic profiles as input. The assessment prohibits real patient data.
+
+The [starter audit](../docs/starter-audit.md) identifies `demo_vitals.csv` as a synthetic practice file supplied with the university starter materials. The saved model was trained on the project-generated `ml_readings.csv`. The starter file's original generation method and licence are unverified.
 
 ## Patient profiles
 
@@ -27,7 +29,7 @@ The ML generator assigns `Critical` if any of its educational critical rules is 
 
 The separate batch script `src/risk_assessment.py` uses different educational rules and the labels `NORMAL`, `REVIEW`, `HIGHER_CONCERN` and `INSUFFICIENT_DATA`; these are not the ML training labels.
 
-The saved results in `docs/results/first_model.md` report a patient-grouped test split: 450 observations from 15 held-out patients, with accuracy 0.969, macro F1 0.968 and Critical recall 0.943. These are results against synthetic rule-generated labels under that split, not clinical validation. Refer to the results file and confusion matrix for the full evaluation and errors.
+The [recorded model comparison](../docs/results/model_comparison_2026-11-18.md#saved-model-training-provenance) links the saved model and training CSV to their hashes. Its patient-grouped test split contains 450 observations from 15 held-out patients. The Random Forest achieved 96.9% accuracy, 96.8% macro F1 and 94.3% Critical recall (33 of 35). These results measure agreement with synthetic labels on one split, which informed model selection. The [earlier evaluation](../docs/results/first_model.md) records the confusion matrix.
 
 ## Fields and units
 
@@ -51,10 +53,9 @@ The saved results in `docs/results/first_model.md` report a patient-grouped test
 
 The CSV files are local project data; the application also stores operational records in local SQLite databases. See `.gitignore` and the project documentation for repository and database handling. Generated data and manually added test events may differ, so counts above apply to the CSV files inspected on 13 November 2026, not necessarily to the live database.
 
-## Limitations and follow-up
+## Limitations
 
 - Random samples and simple independent ranges do not represent physiological relationships, patient diversity, sensor behaviour or changes over time adequately for clinical use.
 - The model can learn the same artificial rules used to create its labels; strong scores on this synthetic dataset do not establish real-world generalisation, safety or clinical usefulness.
 - The profile score, vital ranges, anomaly rate, labels and any demonstration thresholds are educational assumptions, not clinical guidance.
-- Confirm and cite any resources that informed the generators and thresholds; document any other practice datasets separately with their source, licence, fields and actual use. Their provenance has not been established by this inspection.
-- Keep the student’s AI-assistance record current and describe the student’s own review and verification accurately.
+- The verified project records establish how the data and labels were generated. The origins of individual range and rule choices beyond their documented implementation remain unverified.
