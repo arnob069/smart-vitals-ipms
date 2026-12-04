@@ -16,6 +16,10 @@ Selected incomplete events appear separately in the dashboard. An available SpO2
 
 The redesigned Streamlit workspace has four views: Overview, Patient details, Alert centre and Data quality. The [dashboard guide](dashboard/README.md) explains the controls and the [presentation plan](docs/report/presentation-plan.md) includes the P005 walkthrough.
 
+## Contribution and AI use
+
+I designed and developed this educational prototype. AI tools supported my learning, research and documentation drafting.
+
 ## Run the local prototype
 
 On Windows, open PowerShell in the repository root. If this is a fresh checkout, create and activate a virtual environment, then install the dependencies.
